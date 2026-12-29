@@ -1,0 +1,12 @@
+# Numerical and data dependencies used for the published runs with Python 3.12.
+# The FLAML git commit is pinned in pyproject.toml.
+joblib==1.6.0
+liac-arff==2.5.0
+lightgbm==4.7.0
+numpy==2.6.0
+pandas==3.1.2
+requests==2.34.2
+scikit-learn==1.10.0
+scipy==1.18.1
+threadpoolctl==3.8.0
+xgboost==2.1.4

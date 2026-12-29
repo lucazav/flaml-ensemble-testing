@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flaml-caruana"
+version = "0.1.0"
+description = "Caruana ensemble selection over FLAML 3.1.0 trial predictions"
+requires-python = ">=3.10"
+dependencies = [
+    # Microsoft's v3.1.0 git tag. Some package indexes still serve only FLAML 2.x.
+    "flaml[automl] @ git+https://github.com/microsoft/FLAML.git@5f950e814dcd1773e0fe0d4383c32da13586cdcd",
+    "numpy>=1.24",
+    "pandas>=2",
+    "scikit-learn>=1.4,<1.11",
+]
+
+[project.optional-dependencies]
+benchmark = ["requests>=2.31", "liac-arff>=2.5"]
+test = ["pytest>=8", "ruff>=0.9"]
+
+[tool.setuptools]
+packages = ["flaml_ensemble"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
