@@ -1,0 +1,2334 @@
+{
+  "version": 1,
+  "reserved_inputs": {
+    "benchmarks/manifest.json": "83a26ce44adfe61f01ce178c1db962f448a105d5361db7058c139862e2f501b8",
+    "benchmarks/validation_panel.json": "cda2a97f11a917d1193b77f70e9217e92e313ac88d8ea3dd41eac53b6771c88d",
+    "research/automl/overlap.csv": "43ebac1c57054f7f1fb5956db42e8a7e7e276bde863ec317a56513facc1afd9e"
+  },
+  "candidate_catalogs": {
+    "269": {
+      "url": "https://www.openml.org/api/v1/json/task/list/suite/269",
+      "sha256": "3cb45b47b2e4911a685ae1adf6b3843fc7f9f5b6e6c2d516a0849cf34e2f2e25"
+    },
+    "271": {
+      "url": "https://www.openml.org/api/v1/json/task/list/suite/271",
+      "sha256": "7f77a6fbf4399936e9b88d52fa7ce2c6c22e2a25ea9fe40431d714ac492967df"
+    }
+  },
+  "reserved": [
+    {
+      "panel": "original",
+      "task_id": 146818,
+      "dataset_id": 40981,
+      "name": "Australian",
+      "origin": "openml/australian",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/Statlog+(Australian+Credit+Approval)",
+      "data_sha256": "ede7221ff0bb55cdb0ba4bdeb8a71caa8b147d817826101cd9dc30428715f63b",
+      "data_md5": "920e2419a28215109651fcc5cbd1662e"
+    },
+    {
+      "panel": "original",
+      "task_id": 359955,
+      "dataset_id": 1464,
+      "name": "blood-transfusion-service-center",
+      "origin": "uci/blood-transfusion-service-center",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/Blood+Transfusion+Service+Center",
+      "data_sha256": "ee1304cac4a650ac31afe7395a100536a165f935bbe718a4643757c1a842316a",
+      "data_md5": "c3242468edab8c2e7a907674122dc851"
+    },
+    {
+      "panel": "original",
+      "task_id": 359959,
+      "dataset_id": 23,
+      "name": "cmc",
+      "origin": "openml/cmc",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/Contraceptive+Method+Choice",
+      "data_sha256": "9d8694d39e05d9d2963fccbe4f71e2af04c72c13de45f5dcbe775a586f214567",
+      "data_md5": "3149646ecff276abac3e892d1556655f"
+    },
+    {
+      "panel": "original",
+      "task_id": 359960,
+      "dataset_id": 40975,
+      "name": "car",
+      "origin": "openml/car",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/car+evaluation",
+      "data_sha256": "0a9d54851efdfd38878c900ca46d959e911d3ef118ab7999c4eae8ff62eb2ba4",
+      "data_md5": "baf70f94f550c2ba489422bb742c54ae"
+    },
+    {
+      "panel": "original",
+      "task_id": 359930,
+      "dataset_id": 550,
+      "name": "quake",
+      "origin": "openml/quake",
+      "origin_reference": "https://www.openml.org/d/550",
+      "data_sha256": "73b599c906cc2b6ff39c99513679db5f6a9d3802b4a5da1dfabac4386b77ee92",
+      "data_md5": "5a7bad1bd4dad233e2d86fa89eb72561"
+    },
+    {
+      "panel": "original",
+      "task_id": 359931,
+      "dataset_id": 546,
+      "name": "sensory",
+      "origin": "openml/sensory",
+      "origin_reference": "https://www.openml.org/d/546",
+      "data_sha256": "158968b205cce12fa1b58da519aece8a1e396a633ce5fbf6a960be4413b93d56",
+      "data_md5": "90a4c323a5a44133825833c302bfcc94"
+    },
+    {
+      "panel": "original",
+      "task_id": 359933,
+      "dataset_id": 507,
+      "name": "space_ga",
+      "origin": "openml/spacega",
+      "origin_reference": "https://www.openml.org/d/507",
+      "data_sha256": "2ec8a4ea375118b249f592e440d99cfde435a67fae1574db6328ef3f7eccbea3",
+      "data_md5": "a16906e4afb9b12a3d8d8a8672b53041"
+    },
+    {
+      "panel": "original",
+      "task_id": 359935,
+      "dataset_id": 287,
+      "name": "wine_quality",
+      "origin": "uci/cortez-wine-quality",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/wine+quality",
+      "data_sha256": "a06ffbd99a40aaf09315f914a3a681f7d6d757a614c5d414410a4877f5709093",
+      "data_md5": "166e5bf23c0004b07d27985816bdb27d"
+    },
+    {
+      "panel": "original",
+      "task_id": 168757,
+      "dataset_id": 31,
+      "name": "credit-g",
+      "origin": "uci/german-credit",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/statlog+(german+credit+data)",
+      "data_sha256": "768be84ef749110d5fcac109a6541f2df190e8c6987e1dc432c0a4f29d0642f5",
+      "data_md5": "9a475053fed0c26ee95cd4525e50074c"
+    },
+    {
+      "panel": "original",
+      "task_id": 359956,
+      "dataset_id": 1494,
+      "name": "qsar-biodeg",
+      "origin": "uci/qsar-biodegradation",
+      "origin_reference": "https://www.openml.org/d/1494",
+      "data_sha256": "959bdf9d436405525d63b01c85d8d5f6f9d5f8ff90f9b1d163ef8b5d7255722c",
+      "data_md5": "a2c189cd65511103fa540d7186155c24"
+    },
+    {
+      "panel": "original",
+      "task_id": 359958,
+      "dataset_id": 1049,
+      "name": "pc4",
+      "origin": "nasa/metrics-data-program",
+      "origin_reference": "http://openscience.us/repo/defect/mccabehalsted/pc4.html",
+      "data_sha256": "a257bbf9d05df9b6a12675e5a74da2b138c59591f24bc3866c68f8abc67624c1",
+      "data_md5": "907e332da09127c2b25620051ff7dbd3"
+    },
+    {
+      "panel": "original",
+      "task_id": 359965,
+      "dataset_id": 3,
+      "name": "kr-vs-kp",
+      "origin": "openml/krvskp",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/Chess+(King-Rook+vs.+King-Pawn)",
+      "data_sha256": "b22a8a12bd40648400b000bad0545683b8ecd33ac84f2c265dd5c309c832fd69",
+      "data_md5": "ad6eb32b7492524d4382a40e23cdbb8e"
+    },
+    {
+      "panel": "original",
+      "task_id": 190146,
+      "dataset_id": 54,
+      "name": "vehicle",
+      "origin": "openml/vehicle",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/Statlog+(Vehicle+Silhouettes)",
+      "data_sha256": "727ab4eb1bf76c0f01adccea696a07c690b5f1e25e15b3defc68c015360edf36",
+      "data_md5": "fbba18157b188f309d772f9ca4e578f5"
+    },
+    {
+      "panel": "original",
+      "task_id": 168784,
+      "dataset_id": 40982,
+      "name": "steel-plates-fault",
+      "origin": "openml/steelplatesfault",
+      "origin_reference": "https://www.openml.org/d/40982",
+      "data_sha256": "635644c094456648c14501b2b565df6eb4bf436f63145ce7bf0421ee2b7f9531",
+      "data_md5": "7ccdabeb01749cce9fa3b1d4a702fb8c"
+    },
+    {
+      "panel": "original",
+      "task_id": 359963,
+      "dataset_id": 40984,
+      "name": "segment",
+      "origin": "openml/segment",
+      "origin_reference": "http://archive.ics.uci.edu/ml/datasets/image+segmentation",
+      "data_sha256": "b76c6dd73f9fdbf0cbc9cf76faacd65847bd7dc16a79894cc0a554dbf9210297",
+      "data_md5": "dc39e654f66a5a4007012e74ef3f1435"
+    },
+    {
+      "panel": "original",
+      "task_id": 359969,
+      "dataset_id": 1475,
+      "name": "first-order-theorem-proving",
+      "origin": "openml/firstordertheoremproving",
+      "origin_reference": "https://www.openml.org/d/1475",
+      "data_sha256": "8ada14230e4df0a3eb12aafd9af2bff99ee83bbb539c97d4fef169d981ca8c51",
+      "data_md5": "18085f8fa7a64f3870327ae4d9ff4123"
+    },
+    {
+      "panel": "original",
+      "task_id": 359932,
+      "dataset_id": 541,
+      "name": "socmob",
+      "origin": "openml/socmob",
+      "origin_reference": "https://www.openml.org/d/541",
+      "data_sha256": "916596f2d502f61c7a80081b9bd7beaadf1431b6bb1ef21dfbb8d9eefb44a4e4",
+      "data_md5": "392666ed2d784e711a627f61ca076734"
+    },
+    {
+      "panel": "original",
+      "task_id": 359951,
+      "dataset_id": 42563,
+      "name": "house_prices_nominal",
+      "origin": "de-cock/ames-housing",
+      "origin_reference": "https://www.kaggle.com/c/house-prices-advanced-regression-techniques",
+      "data_sha256": "1e83c38ec2f33615fc3308a641e6f3a1fe4a7b4fbb8dd54913c6082799602bdc",
+      "data_md5": "4d441dfaf1c681e131831087e76b20fa"
+    },
+    {
+      "panel": "original",
+      "task_id": 359944,
+      "dataset_id": 42726,
+      "name": "abalone",
+      "origin": "openml/abalone",
+      "origin_reference": "https://www.openml.org/d/42726",
+      "data_sha256": "6322bf335a2e220dd15d96b41fa3a616b6effe1f0032364ac09664a8771c7bd7",
+      "data_md5": "a34fefb4f7f8667c14bb2a786c3076e4"
+    },
+    {
+      "panel": "original",
+      "task_id": 359942,
+      "dataset_id": 42727,
+      "name": "colleges",
+      "origin": "openml/colleges",
+      "origin_reference": "https://beachpartyserver.azurewebsites.net/VueBigData/DataFiles/Colleges.txt",
+      "data_sha256": "bfbc44bcf7518dbc0c54a887dd4120122e4d96b7ed7fd59b5598d564e1f5babf",
+      "data_md5": "5ee87ed76d9374a7c8e3689af0a44f14"
+    },
+    {
+      "panel": "validation",
+      "task_id": 168350,
+      "dataset_id": 1489,
+      "name": "phoneme",
+      "origin": "openml/phoneme",
+      "origin_reference": "https://sci2s.ugr.es/keel/dataset.php?cod=105#sub2",
+      "data_sha256": "8dcd1c5236cea66cdc4e75cb84fbb4da7a4b1e8b1fe5ad5cd3fd825a1ae4c48b",
+      "data_md5": "902ff27649dbfb512f3fb01fc05c6b24"
+    },
+    {
+      "panel": "validation",
+      "task_id": 359971,
+      "dataset_id": 4534,
+      "name": "PhishingWebsites",
+      "origin": "uci/phishing-websites",
+      "origin_reference": "https://www.openml.org/d/4534",
+      "data_sha256": "3bcf93b1612306537ee2737751f1bac185b2a77886ab376644c3bf0c7f7cb3e6",
+      "data_md5": "fa52215c3e8caba4b765afa33bc92657"
+    },
+    {
+      "panel": "validation",
+      "task_id": 359982,
+      "dataset_id": 1461,
+      "name": "bank-marketing",
+      "origin": "uci/bank-marketing",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/bank+marketing",
+      "data_sha256": "7381f5eec0cfcd20b70e70988ead1cff758fa1e9402e1f800ee8a4b59529e4b2",
+      "data_md5": "b29d2eb78e508569fd41172c97bda00e"
+    },
+    {
+      "panel": "validation",
+      "task_id": 359954,
+      "dataset_id": 188,
+      "name": "eucalyptus",
+      "origin": "openml/eucalyptus",
+      "origin_reference": "http://www.cs.waikato.ac.nz/ml/weka/datasets.html",
+      "data_sha256": "59a2fe2cb13540ea64a01faba34048209e096bb75a105b9c053950df4f6d678c",
+      "data_md5": "adaf2938bd76922c010d3d32592bdb80"
+    },
+    {
+      "panel": "validation",
+      "task_id": 359970,
+      "dataset_id": 4538,
+      "name": "GesturePhaseSegmentationProcessed",
+      "origin": "openml/gesturephasesegmentationprocessed",
+      "origin_reference": "https://www.openml.org/d/4538",
+      "data_sha256": "939a5a0dda808213908be1f2385fc1bbb13e9df68ca7d64d1466f2da3f9824e2",
+      "data_md5": "31a6e4f8cdae2b8141c1f754e0366007"
+    },
+    {
+      "panel": "validation",
+      "task_id": 359981,
+      "dataset_id": 41027,
+      "name": "jungle_chess_2pcs_raw_endgame_complete",
+      "origin": "openml/junglechess2pcsrawendgamecomplete",
+      "origin_reference": "https://www.openml.org/d/41027",
+      "data_sha256": "647f9cded1b34558bd4587106bfabcb908e706194e78d3014fea6d594e909d75",
+      "data_md5": "25ca110c24c9dc3ffdcb5c2453382778"
+    },
+    {
+      "panel": "validation",
+      "task_id": 167210,
+      "dataset_id": 41021,
+      "name": "Moneyball",
+      "origin": "openml/moneyball",
+      "origin_reference": "https://www.openml.org/d/41021",
+      "data_sha256": "1ef7013b57ff2ce89a0b8b25dc643ce7eca4b24d6b93785c2945983b2e8364e2",
+      "data_md5": "02c4e8eebda23a22df68cde0ec53c9de"
+    },
+    {
+      "panel": "validation",
+      "task_id": 359936,
+      "dataset_id": 216,
+      "name": "elevators",
+      "origin": "openml/elevators",
+      "origin_reference": "https://www.openml.org/d/216",
+      "data_sha256": "dbf7a8f4531b11a3b295a5f0e84503032c66a64986d74dd673112a0da5cd41f2",
+      "data_md5": "dff17dfd0e44dcd867a0097b26241027"
+    },
+    {
+      "panel": "validation",
+      "task_id": 233211,
+      "dataset_id": 42225,
+      "name": "diamonds",
+      "origin": "ggplot2/diamonds",
+      "origin_reference": "https://www.openml.org/d/42225",
+      "data_sha256": "0bbef7a24061e5cc4e8591eea59417948a2d2286401675b57163a555e1849b40",
+      "data_md5": "ad048e0eed26e539e61d209f4f99cb14"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363612,
+      "dataset_id": 46904,
+      "name": "airfoil_self_noise",
+      "origin": "tabarena/airfoilselfnoise",
+      "origin_reference": "https://doi.org/10.24432/C5VW2C",
+      "data_md5": "0737b5bf94931984f808b9149fcbb3cd"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363613,
+      "dataset_id": 46905,
+      "name": "Amazon_employee_access",
+      "origin": "tabarena/amazonemployeeaccess",
+      "origin_reference": "https://www.kaggle.com/c/amazon-employee-access-challenge",
+      "data_md5": "608cd52013f708e4d565451425be6e24"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363614,
+      "dataset_id": 46906,
+      "name": "anneal",
+      "origin": "tabarena/anneal",
+      "origin_reference": "https://doi.org/10.24432/C5RW2F",
+      "data_md5": "4283e8f3207343097da8a264038a8224"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363615,
+      "dataset_id": 46907,
+      "name": "Another-Dataset-on-used-Fiat-500",
+      "origin": "tabarena/anotherdatasetonusedfiat500",
+      "origin_reference": "https://www.kaggle.com/datasets/paolocons/another-fiat-500-dataset-1538-rows",
+      "data_md5": "b183f5dc9f223aa90af338beed7d2e08"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363616,
+      "dataset_id": 46908,
+      "name": "APSFailure",
+      "origin": "tabarena/apsfailure",
+      "origin_reference": "https://doi.org/10.24432/C5V60Q",
+      "data_md5": "3896ad0c77f3c96cc9eafad55b268863"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363618,
+      "dataset_id": 46910,
+      "name": "bank-marketing",
+      "origin": "uci/bank-marketing",
+      "origin_reference": "https://doi.org/10.24432/C5K306",
+      "data_md5": "75c124340aed0a1ce542c51c68489418"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363619,
+      "dataset_id": 46911,
+      "name": "Bank_Customer_Churn",
+      "origin": "tabarena/bankcustomerchurn",
+      "origin_reference": "https://www.kaggle.com/datasets/gauravtopre/bank-customer-churn-dataset",
+      "data_md5": "6ddf75fffeef527a8a3f38179c4353c5"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363620,
+      "dataset_id": 46912,
+      "name": "Bioresponse",
+      "origin": "tabarena/bioresponse",
+      "origin_reference": "https://www.kaggle.com/c/bioresponse",
+      "data_md5": "3cb639b0f5434e0a9ad236ae0cbab2da"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363621,
+      "dataset_id": 46913,
+      "name": "blood-transfusion-service-center",
+      "origin": "uci/blood-transfusion-service-center",
+      "origin_reference": "https://doi.org/10.24432/C5GS39",
+      "data_md5": "22bfec0eb6cceb5715439912fdcb2275"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363623,
+      "dataset_id": 46915,
+      "name": "churn",
+      "origin": "tabarena/churn",
+      "origin_reference": "https://www.openml.org/d/46915",
+      "data_md5": "86dd09210baaa4dfaa502a23703a9436"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363624,
+      "dataset_id": 46916,
+      "name": "coil2000_insurance_policies",
+      "origin": "tabarena/coil2000insurancepolicies",
+      "origin_reference": "https://doi.org/10.24432/C5630S",
+      "data_md5": "e4fd3362bf8126f724475ea2f318c123"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363625,
+      "dataset_id": 46917,
+      "name": "concrete_compressive_strength",
+      "origin": "tabarena/concretecompressivestrength",
+      "origin_reference": "https://doi.org/10.24432/C5PK67",
+      "data_md5": "e90e5ac58ffc1c8f814d46ccf67f6fb9"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363626,
+      "dataset_id": 46918,
+      "name": "credit-g",
+      "origin": "uci/german-credit",
+      "origin_reference": "https://doi.org/10.24432/C5NC77",
+      "data_md5": "4a6d9d5ac9ef10ced7b8c5b499499c26"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363627,
+      "dataset_id": 46919,
+      "name": "credit_card_clients_default",
+      "origin": "tabarena/creditcardclientsdefault",
+      "origin_reference": "https://doi.org/10.24432/C55S3H",
+      "data_md5": "14af3e5dd1fa9af94c8d0f34c0068711"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363628,
+      "dataset_id": 46920,
+      "name": "customer_satisfaction_in_airline",
+      "origin": "tabarena/customersatisfactioninairline",
+      "origin_reference": "https://www.kaggle.com/datasets/yakhyojon/customer-satisfaction-in-airline",
+      "data_md5": "e14d70c49aa285f50dde1889d75cf4bb"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363629,
+      "dataset_id": 46921,
+      "name": "diabetes",
+      "origin": "tabarena/diabetes",
+      "origin_reference": "https://www.openml.org/d/46921",
+      "data_md5": "ddedbab6af35854821113175f6d37863"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363630,
+      "dataset_id": 46922,
+      "name": "Diabetes130US",
+      "origin": "tabarena/diabetes130us",
+      "origin_reference": "https://doi.org/10.24432/C5230J",
+      "data_md5": "44b1975f531a75709635016145544fec"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363631,
+      "dataset_id": 46923,
+      "name": "diamonds",
+      "origin": "ggplot2/diamonds",
+      "origin_reference": "https://github.com/tidyverse/ggplot2/blob/main/data-raw/diamonds.csv",
+      "data_md5": "cd5f91b70b25780d8dcce8d4dbdc6e41"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363632,
+      "dataset_id": 46924,
+      "name": "E-CommereShippingData",
+      "origin": "tabarena/ecommereshippingdata",
+      "origin_reference": "https://www.kaggle.com/datasets/prachi13/customer-analytics",
+      "data_md5": "a55d48a03307e6ef6a63c15bb80d18ac"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363671,
+      "dataset_id": 46927,
+      "name": "Fitness_Club",
+      "origin": "tabarena/fitnessclub",
+      "origin_reference": "https://www.kaggle.com/datasets/ddosad/datacamps-data-science-associate-certification",
+      "data_md5": "8e13e2646ca3c13c07f975551fc1c26b"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363672,
+      "dataset_id": 46928,
+      "name": "Food_Delivery_Time",
+      "origin": "tabarena/fooddeliverytime",
+      "origin_reference": "https://www.kaggle.com/datasets/rajatkumar30/food-delivery-time",
+      "data_md5": "158e4ee342cf41b34869e6da36614113"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363673,
+      "dataset_id": 46929,
+      "name": "GiveMeSomeCredit",
+      "origin": "tabarena/givemesomecredit",
+      "origin_reference": "https://www.kaggle.com/competitions/GiveMeSomeCredit",
+      "data_md5": "6d013a631b97b13d5372f097697e25a1"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363674,
+      "dataset_id": 46930,
+      "name": "hazelnut-spread-contaminant-detection",
+      "origin": "tabarena/hazelnutspreadcontaminantdetection",
+      "origin_reference": "https://www.openml.org/search?type=data&status=active&id=45538",
+      "data_md5": "ee22c35dc7f819618eab65c6360157ed"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363675,
+      "dataset_id": 46931,
+      "name": "healthcare_insurance_expenses",
+      "origin": "tabarena/healthcareinsuranceexpenses",
+      "origin_reference": "https://www.kaggle.com/datasets/arunjangir245/healthcare-insurance-expenses/",
+      "data_md5": "4541ab346c53b8352f0d3b918f28693f"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363676,
+      "dataset_id": 46932,
+      "name": "heloc",
+      "origin": "tabarena/heloc",
+      "origin_reference": "https://www.kaggle.com/datasets/averkiyoliabev/home-equity-line-of-creditheloc",
+      "data_md5": "68e008a9677230f547d9cc75b141a501"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363677,
+      "dataset_id": 46933,
+      "name": "hiva_agnostic",
+      "origin": "agnostic-learning/hiva",
+      "origin_reference": "http://www.agnostic.inf.ethz.ch",
+      "data_md5": "ebefa079b113097db68d934a2a4c5353"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363678,
+      "dataset_id": 46934,
+      "name": "houses",
+      "origin": "pace-barry/california-housing",
+      "origin_reference": "https://lib.stat.cmu.edu/datasets/",
+      "data_md5": "5edd572964b0653b789bfc5e5c0293a8"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363679,
+      "dataset_id": 46935,
+      "name": "HR_Analytics_Job_Change_of_Data_Scientists",
+      "origin": "tabarena/hranalyticsjobchangeofdatascientists",
+      "origin_reference": "https://www.kaggle.com/datasets/arashnic/hr-analytics-job-change-of-data-scientists",
+      "data_md5": "d8beae0a8dc31dbc6a7370b682d9d9c9"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363681,
+      "dataset_id": 46937,
+      "name": "in_vehicle_coupon_recommendation",
+      "origin": "tabarena/invehiclecouponrecommendation",
+      "origin_reference": "https://doi.org/10.24432/C5GS4P",
+      "data_md5": "598027997d18534e3843587ce4b54edc"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363682,
+      "dataset_id": 46938,
+      "name": "Is-this-a-good-customer",
+      "origin": "kaggle/podsyp-good-customer",
+      "origin_reference": "https://www.kaggle.com/datasets/podsyp/is-this-a-good-customer",
+      "data_md5": "239616ad0cb51a7873a91bb7254339dc"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363683,
+      "dataset_id": 46939,
+      "name": "kddcup09_appetency",
+      "origin": "kdd-cup/orange-2009",
+      "origin_reference": "https://kdd.org/kdd-cup/view/kdd-cup-2009/Intro",
+      "data_md5": "d8c4ff84954f0ed2fc5ab283eade19b1"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363684,
+      "dataset_id": 46940,
+      "name": "Marketing_Campaign",
+      "origin": "tabarena/marketingcampaign",
+      "origin_reference": "https://www.kaggle.com/datasets/rodsaldanha/arketing-campaign",
+      "data_md5": "07b40facb21d922723bf016501fd99e9"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363685,
+      "dataset_id": 46941,
+      "name": "maternal_health_risk",
+      "origin": "tabarena/maternalhealthrisk",
+      "origin_reference": "https://doi.org/10.24432/C5DP5D",
+      "data_md5": "57d6f4b7e1f90a5012e264bd8e8ba970"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363686,
+      "dataset_id": 46942,
+      "name": "miami_housing",
+      "origin": "tabarena/miamihousing",
+      "origin_reference": "https://www.openml.org/search?type=data&id=43093&sort=runs&status=active",
+      "data_md5": "d36a5908e7df91e0c902ffa1e389472e"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363689,
+      "dataset_id": 46969,
+      "name": "NATICUSdroid",
+      "origin": "tabarena/naticusdroid",
+      "origin_reference": "https://doi.org/10.24432/C5FS64",
+      "data_md5": "7d290894bf8f7454baf61d6998aa2d56"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363691,
+      "dataset_id": 46947,
+      "name": "online_shoppers_intention",
+      "origin": "tabarena/onlineshoppersintention",
+      "origin_reference": "https://doi.org/10.24432/C5F88Q",
+      "data_md5": "793c609105b8eacb5ed5acdcce64c00d"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363693,
+      "dataset_id": 46949,
+      "name": "physiochemical_protein",
+      "origin": "tabarena/physiochemicalprotein",
+      "origin_reference": "https://doi.org/10.24432/C5QW3H",
+      "data_md5": "1854a08f8ac73d92950e85bf3a6a2bdc"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363694,
+      "dataset_id": 46950,
+      "name": "polish_companies_bankruptcy",
+      "origin": "tabarena/polishcompaniesbankruptcy",
+      "origin_reference": "https://doi.org/10.24432/C5F600",
+      "data_md5": "7bb8841d3c0426943845f6a7e1997e83"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363696,
+      "dataset_id": 46952,
+      "name": "qsar-biodeg",
+      "origin": "uci/qsar-biodegradation",
+      "origin_reference": "https://doi.org/10.24432/C5H60M",
+      "data_md5": "48f4696362b73acc569fc13a1510b8c8"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363697,
+      "dataset_id": 46953,
+      "name": "QSAR-TID-11",
+      "origin": "metaqsar/chembl-17",
+      "origin_reference": "https://www.openml.org/search?type=data&sort=runs&status=active&id=3050",
+      "data_md5": "6f0a3b3648a12674ef8885c01c12b288"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363698,
+      "dataset_id": 46954,
+      "name": "QSAR_fish_toxicity",
+      "origin": "tabarena/qsarfishtoxicity",
+      "origin_reference": "https://doi.org/10.24432/C5JG7B",
+      "data_md5": "bb9c18d28748120f7c115f80dcd376bb"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363699,
+      "dataset_id": 46955,
+      "name": "SDSS17",
+      "origin": "tabarena/sdss17",
+      "origin_reference": "https://www.kaggle.com/datasets/fedesoriano/stellar-classification-dataset-sdss17",
+      "data_md5": "a9dd3721fda74c64c661f574d797f512"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363700,
+      "dataset_id": 46956,
+      "name": "seismic-bumps",
+      "origin": "tabarena/seismicbumps",
+      "origin_reference": "https://doi.org/10.24432/C5W902",
+      "data_md5": "4eb73b1e0e9b5233d1b0b3f457af662b"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363702,
+      "dataset_id": 46958,
+      "name": "splice",
+      "origin": "uci/primate-splice-junction",
+      "origin_reference": "https://doi.org/10.24432/C5M888",
+      "data_md5": "79bfb5daaaf0ddf84e364d55c0496dc6"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363704,
+      "dataset_id": 46960,
+      "name": "students_dropout_and_academic_success",
+      "origin": "tabarena/studentsdropoutandacademicsuccess",
+      "origin_reference": "https://doi.org/10.24432/C5MC89",
+      "data_md5": "b4e170cbc7bb35aea529f7ece1d4d3d9"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363705,
+      "dataset_id": 46961,
+      "name": "superconductivity",
+      "origin": "tabarena/superconductivity",
+      "origin_reference": "https://doi.org/10.24432/C53P47",
+      "data_md5": "b7ee3b4348a7df1b9572410baf9c4dc1"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363706,
+      "dataset_id": 46962,
+      "name": "taiwanese_bankruptcy_prediction",
+      "origin": "tabarena/taiwanesebankruptcyprediction",
+      "origin_reference": "https://doi.org/10.24432/C5004D",
+      "data_md5": "30a27e4516c9d069c4945857e7138f6c"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363707,
+      "dataset_id": 46963,
+      "name": "website_phishing",
+      "origin": "uci/phishing-websites",
+      "origin_reference": "https://doi.org/10.24432/C5B301",
+      "data_md5": "b167553818278383e4c2210cdbe3b1f6"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363708,
+      "dataset_id": 46964,
+      "name": "wine_quality",
+      "origin": "uci/cortez-wine-quality",
+      "origin_reference": "https://doi.org/10.24432/C56S3T",
+      "data_md5": "7af23c20b22ff40a143cf47a0cd7027f"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363711,
+      "dataset_id": 46980,
+      "name": "MIC",
+      "origin": "tabarena/mic",
+      "origin_reference": "https://doi.org/10.24432/C53P5M",
+      "data_md5": "4af33fbb77eee0c5600aaa424efba5bc"
+    },
+    {
+      "panel": "tabarena",
+      "task_id": 363712,
+      "dataset_id": 46979,
+      "name": "jm1",
+      "origin": "nasa/metrics-data-program",
+      "origin_reference": "https://www.openml.org/d/1053",
+      "data_md5": "879ec0e136c85f164775651f2eec099f"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 1053,
+      "name": "metrics-data-program",
+      "origin": "nasa/metrics-data-program",
+      "origin_reference": "https://www.openml.org/d/1053",
+      "reason": "TabArena JM1 upstream source"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 1067,
+      "name": "kc1",
+      "origin": "nasa/metrics-data-program",
+      "origin_reference": "https://www.openml.org/d/1067",
+      "reason": "NASA MDP collection also includes local PC4 and TabArena JM1",
+      "data_md5": "bcc004464934075ecaf54d84e45c427a"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 1111,
+      "name": "KDDCup09_appetency",
+      "origin": "kdd-cup/orange-2009",
+      "origin_reference": "https://www.openml.org/d/1111",
+      "reason": "TabArena kddcup09_appetency upstream source",
+      "data_md5": "50ca6df0132c6262fa5763edd7b3884c"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 3050,
+      "name": "QSAR-TID-11",
+      "origin": "metaqsar/chembl-17",
+      "origin_reference": "https://www.openml.org/d/3050",
+      "reason": "TabArena QSAR-TID-11 upstream source",
+      "data_md5": "ca475b2ad0516e9ced2344e52073efe7"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 3277,
+      "name": "QSAR-TID-10980",
+      "origin": "metaqsar/chembl-17",
+      "origin_reference": "https://www.openml.org/d/3277",
+      "reason": "Other target from the same MetaQSAR source as TabArena QSAR-TID-11",
+      "data_md5": "04ac805b647af27c2020c08350ff0079"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 4134,
+      "name": "Bioresponse",
+      "origin": "kaggle/bioresponse",
+      "origin_reference": "https://www.openml.org/d/4134",
+      "reason": "TabArena Bioresponse upstream source",
+      "data_md5": "f34816f743ec2f535dd92b8e5e01bb59"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 4135,
+      "name": "Amazon_employee_access",
+      "origin": "kaggle/amazon-employee-access",
+      "origin_reference": "https://www.openml.org/d/4135",
+      "reason": "TabArena Amazon_employee_access upstream source",
+      "data_md5": "5502ee73e563ddf5b699ffe0c633905b"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 4541,
+      "name": "Diabetes130US",
+      "origin": "uci/diabetes-130-us",
+      "origin_reference": "https://www.openml.org/d/4541",
+      "reason": "TabArena Diabetes130US upstream source",
+      "data_md5": "6608dee4fb68f6bdb8abdf4135d56330"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 40498,
+      "name": "wine-quality-white",
+      "origin": "uci/cortez-wine-quality",
+      "origin_reference": "https://www.openml.org/d/40498",
+      "reason": "White subset of the local and TabArena combined wine-quality sources",
+      "data_md5": "1b1bf0cd6eb7a4faee8e12a6de29a357"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 40670,
+      "name": "dna",
+      "origin": "uci/primate-splice-junction",
+      "origin_reference": "https://www.openml.org/d/40670",
+      "reason": "Indicator-encoded MLbench version of TabArena splice",
+      "data_md5": "b17662de56a4f897f9b89514ebf56aa8"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 40701,
+      "name": "churn",
+      "origin": "bigml/churn",
+      "origin_reference": "https://www.openml.org/d/40701",
+      "reason": "TabArena churn counterpart",
+      "data_md5": "607c0c779ce118bcd68b7668b01582c2"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 41138,
+      "name": "APSFailure",
+      "origin": "uci/scania-aps-failure",
+      "origin_reference": "https://www.openml.org/d/41138",
+      "reason": "TabArena APSFailure upstream source",
+      "data_md5": "14a8649c09f8f46961a7ba1ca92daf7b"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 43072,
+      "name": "KDDCup09-Upselling",
+      "origin": "kdd-cup/orange-2009",
+      "origin_reference": "https://www.openml.org/d/43072",
+      "reason": "Another task on the Orange KDD Cup 2009 source",
+      "data_md5": "f6f8c15db95ee7a13b0882cb5efb1701"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 43093,
+      "name": "miami-housing",
+      "origin": "kaggle/miami-housing",
+      "origin_reference": "https://www.openml.org/d/43093",
+      "reason": "TabArena miami_housing upstream source"
+    },
+    {
+      "panel": "variant",
+      "dataset_id": 45538,
+      "name": "hazelnut-spread-contaminant-detection",
+      "origin": "hazelnut-spread-contaminant-detection",
+      "origin_reference": "https://www.openml.org/d/45538",
+      "reason": "TabArena hazelnut-spread-contaminant-detection upstream source"
+    }
+  ],
+  "screening": [
+    {
+      "pool": "amlb",
+      "task_id": 2073,
+      "dataset_id": 181,
+      "name": "yeast",
+      "kind": "multiclass",
+      "rows": 1484,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 3945,
+      "dataset_id": 1111,
+      "name": "KDDCup09_appetency",
+      "kind": "binary",
+      "rows": 50000,
+      "decision": "excluded",
+      "reason": "TabArena kddcup09_appetency upstream source."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 7593,
+      "dataset_id": 1596,
+      "name": "covertype",
+      "kind": "multiclass",
+      "rows": 581012,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 10090,
+      "dataset_id": 1457,
+      "name": "amazon-commerce-reviews",
+      "kind": "multiclass",
+      "rows": 1500,
+      "decision": "excluded",
+      "reason": "10,000 predictors with potentially correlated reviews by author and item. Other smaller identified sources supply multiclass coverage."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 146820,
+      "dataset_id": 40983,
+      "name": "wilt",
+      "kind": "binary",
+      "rows": 4839,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 167120,
+      "dataset_id": 23517,
+      "name": "numerai28.6",
+      "kind": "binary",
+      "rows": 96320,
+      "decision": "excluded",
+      "reason": "Numerai encrypted equity-market data are collected over time, with original era ordering unavailable in this version."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 168868,
+      "dataset_id": 41138,
+      "name": "APSFailure",
+      "kind": "binary",
+      "rows": 76000,
+      "decision": "excluded",
+      "reason": "TabArena APSFailure upstream source."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 168909,
+      "dataset_id": 41163,
+      "name": "dilbert",
+      "kind": "multiclass",
+      "rows": 10000,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 168910,
+      "dataset_id": 41164,
+      "name": "fabert",
+      "kind": "multiclass",
+      "rows": 8237,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 168911,
+      "dataset_id": 41143,
+      "name": "jasmine",
+      "kind": "binary",
+      "rows": 2984,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 189354,
+      "dataset_id": 1169,
+      "name": "airlines",
+      "kind": "binary",
+      "rows": 539383,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 189355,
+      "dataset_id": 41167,
+      "name": "dionis",
+      "kind": "multiclass",
+      "rows": 416188,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 189356,
+      "dataset_id": 41147,
+      "name": "albert",
+      "kind": "binary",
+      "rows": 425240,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 189922,
+      "dataset_id": 41158,
+      "name": "gina",
+      "kind": "binary",
+      "rows": 3153,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 190137,
+      "dataset_id": 1487,
+      "name": "ozone-level-8hr",
+      "kind": "binary",
+      "rows": 2534,
+      "decision": "excluded",
+      "reason": "Successive ozone forecasts use daily measurements in a time series."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 190392,
+      "dataset_id": 41144,
+      "name": "madeline",
+      "kind": "binary",
+      "rows": 3140,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 190410,
+      "dataset_id": 41145,
+      "name": "philippine",
+      "kind": "binary",
+      "rows": 5832,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 190411,
+      "dataset_id": 41156,
+      "name": "ada",
+      "kind": "binary",
+      "rows": 4147,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 190412,
+      "dataset_id": 41157,
+      "name": "arcene",
+      "kind": "binary",
+      "rows": 100,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 211979,
+      "dataset_id": 41168,
+      "name": "jannis",
+      "kind": "multiclass",
+      "rows": 83733,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 211986,
+      "dataset_id": 4541,
+      "name": "Diabetes130US",
+      "kind": "multiclass",
+      "rows": 101766,
+      "decision": "excluded",
+      "reason": "TabArena Diabetes130US upstream source."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 233212,
+      "dataset_id": 42571,
+      "name": "Allstate_Claims_Severity",
+      "kind": "regression",
+      "rows": 188318,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 233213,
+      "dataset_id": 4549,
+      "name": "Buzzinsocialmedia_Twitter",
+      "kind": "regression",
+      "rows": 583250,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 233214,
+      "dataset_id": 42572,
+      "name": "Santander_transaction_value",
+      "kind": "regression",
+      "rows": 4459,
+      "decision": "quarantined",
+      "reason": "Masked Santander predictors and upstream entity sampling prevent an independent IID determination."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 233215,
+      "dataset_id": 42570,
+      "name": "Mercedes_Benz_Greener_Manufacturing",
+      "kind": "regression",
+      "rows": 4209,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 317614,
+      "dataset_id": 42705,
+      "name": "Yolanda",
+      "kind": "regression",
+      "rows": 400000,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359929,
+      "dataset_id": 42728,
+      "name": "Airlines_DepDelay_10M",
+      "kind": "regression",
+      "rows": 10000000,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359934,
+      "dataset_id": 505,
+      "name": "tecator",
+      "kind": "regression",
+      "rows": 240,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359937,
+      "dataset_id": 41540,
+      "name": "black_friday",
+      "kind": "regression",
+      "rows": 166821,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359938,
+      "dataset_id": 42688,
+      "name": "Brazilian_houses",
+      "kind": "regression",
+      "rows": 10692,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359939,
+      "dataset_id": 422,
+      "name": "topo_2_1",
+      "kind": "regression",
+      "rows": 8885,
+      "decision": "quarantined",
+      "reason": "Molecular benchmark family with unclear compound-level separation from reserved QSAR collections."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359940,
+      "dataset_id": 416,
+      "name": "yprop_4_1",
+      "kind": "regression",
+      "rows": 8885,
+      "decision": "quarantined",
+      "reason": "Other projection of the molecular benchmark family, with unclear compound-level separation from reserved QSAR collections."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359941,
+      "dataset_id": 42724,
+      "name": "OnlineNewsPopularity",
+      "kind": "regression",
+      "rows": 39644,
+      "decision": "excluded",
+      "reason": "News outcomes are period-dependent and predictors aggregate a rolling publication history."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359943,
+      "dataset_id": 42729,
+      "name": "nyc-taxi-green-dec-2016",
+      "kind": "regression",
+      "rows": 581835,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359945,
+      "dataset_id": 42730,
+      "name": "us_crime",
+      "kind": "regression",
+      "rows": 1994,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359946,
+      "dataset_id": 201,
+      "name": "pol",
+      "kind": "regression",
+      "rows": 15000,
+      "decision": "quarantined",
+      "reason": "Commercial telecom regression source is unidentified beyond the Weiss and Indurkhya example."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359948,
+      "dataset_id": 41980,
+      "name": "SAT11-HAND-runtime-regression",
+      "kind": "regression",
+      "rows": 4440,
+      "decision": "quarantined",
+      "reason": "Benchmark collections may include instances from related SAT generator families. Grouping and IID status could not be established."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359949,
+      "dataset_id": 42731,
+      "name": "house_sales",
+      "kind": "regression",
+      "rows": 21613,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359950,
+      "dataset_id": 531,
+      "name": "boston",
+      "kind": "regression",
+      "rows": 506,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359952,
+      "dataset_id": 574,
+      "name": "house_16H",
+      "kind": "regression",
+      "rows": 22784,
+      "decision": "quarantined",
+      "reason": "1990 US Census aggregate records. Possible shared geographic units with other housing and crime sources."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359953,
+      "dataset_id": 1515,
+      "name": "micro-mass",
+      "kind": "multiclass",
+      "rows": 571,
+      "decision": "excluded",
+      "reason": "Repeated microorganism strains and culture preparations are reflected in multiple spectra."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359957,
+      "dataset_id": 1468,
+      "name": "cnae-9",
+      "kind": "multiclass",
+      "rows": 1080,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359961,
+      "dataset_id": 12,
+      "name": "mfeat-factors",
+      "kind": "multiclass",
+      "rows": 2000,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359962,
+      "dataset_id": 1067,
+      "name": "kc1",
+      "kind": "binary",
+      "rows": 2109,
+      "decision": "excluded",
+      "reason": "NASA MDP collection also includes local PC4 and TabArena JM1."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359964,
+      "dataset_id": 40670,
+      "name": "dna",
+      "kind": "multiclass",
+      "rows": 3186,
+      "decision": "excluded",
+      "reason": "Indicator-encoded MLbench version of TabArena splice."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359966,
+      "dataset_id": 40978,
+      "name": "Internet-Advertisements",
+      "kind": "binary",
+      "rows": 3279,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359967,
+      "dataset_id": 4134,
+      "name": "Bioresponse",
+      "kind": "binary",
+      "rows": 3751,
+      "decision": "excluded",
+      "reason": "TabArena Bioresponse upstream source."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359968,
+      "dataset_id": 40701,
+      "name": "churn",
+      "kind": "binary",
+      "rows": 5000,
+      "decision": "excluded",
+      "reason": "TabArena churn counterpart."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359972,
+      "dataset_id": 41146,
+      "name": "sylvine",
+      "kind": "binary",
+      "rows": 5124,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359973,
+      "dataset_id": 41142,
+      "name": "christine",
+      "kind": "binary",
+      "rows": 5418,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359974,
+      "dataset_id": 40498,
+      "name": "wine-quality-white",
+      "kind": "multiclass",
+      "rows": 4898,
+      "decision": "excluded",
+      "reason": "White subset of the local and TabArena combined wine-quality sources."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359975,
+      "dataset_id": 40900,
+      "name": "Satellite",
+      "kind": "binary",
+      "rows": 5100,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359976,
+      "dataset_id": 40996,
+      "name": "Fashion-MNIST",
+      "kind": "multiclass",
+      "rows": 70000,
+      "decision": "excluded",
+      "reason": "Zalando article images are independently documented but the 70,000×784 design costs substantially more to screen on CPU. Among eligible alternatives the smaller representation is preferred."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359977,
+      "dataset_id": 40668,
+      "name": "connect-4",
+      "kind": "multiclass",
+      "rows": 67557,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359979,
+      "dataset_id": 4135,
+      "name": "Amazon_employee_access",
+      "kind": "binary",
+      "rows": 32769,
+      "decision": "excluded",
+      "reason": "TabArena Amazon_employee_access upstream source."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359980,
+      "dataset_id": 1486,
+      "name": "nomao",
+      "kind": "binary",
+      "rows": 34465,
+      "decision": "quarantined",
+      "reason": "Pairs of place records for entity deduplication may share underlying places across official random folds."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359983,
+      "dataset_id": 1590,
+      "name": "adult",
+      "kind": "binary",
+      "rows": 48842,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359984,
+      "dataset_id": 41169,
+      "name": "helena",
+      "kind": "multiclass",
+      "rows": 65196,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359985,
+      "dataset_id": 41166,
+      "name": "volkert",
+      "kind": "multiclass",
+      "rows": 58310,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359986,
+      "dataset_id": 41165,
+      "name": "robert",
+      "kind": "multiclass",
+      "rows": 10000,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359987,
+      "dataset_id": 40685,
+      "name": "shuttle",
+      "kind": "multiclass",
+      "rows": 58000,
+      "decision": "excluded",
+      "reason": "The underlying shuttle sequence was shuffled for Statlog but retains its time predictor and time dependence."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359988,
+      "dataset_id": 41159,
+      "name": "guillermo",
+      "kind": "binary",
+      "rows": 20000,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359989,
+      "dataset_id": 41161,
+      "name": "riccardo",
+      "kind": "binary",
+      "rows": 20000,
+      "decision": "quarantined",
+      "reason": "ChaLearn or 4Paradigm release does not identify the original collection behind this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359990,
+      "dataset_id": 41150,
+      "name": "MiniBooNE",
+      "kind": "binary",
+      "rows": 130064,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359991,
+      "dataset_id": 41162,
+      "name": "kick",
+      "kind": "binary",
+      "rows": 72983,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359992,
+      "dataset_id": 42733,
+      "name": "Click_prediction_small",
+      "kind": "binary",
+      "rows": 39948,
+      "decision": "quarantined",
+      "reason": "Ad-click logs have timestamp and repeated users with no grouping safeguards."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359993,
+      "dataset_id": 42734,
+      "name": "okcupid-stem",
+      "kind": "multiclass",
+      "rows": 50789,
+      "decision": "accepted",
+      "reason": "Original collection documented and independently screened. Dense ARFF and official folds verified."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 359994,
+      "dataset_id": 42732,
+      "name": "sf-police-incidents",
+      "kind": "binary",
+      "rows": 2215023,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 360112,
+      "dataset_id": 42746,
+      "name": "KDDCup99",
+      "kind": "multiclass",
+      "rows": 4898431,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 360113,
+      "dataset_id": 42742,
+      "name": "porto-seguro",
+      "kind": "binary",
+      "rows": 595212,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 360114,
+      "dataset_id": 42769,
+      "name": "Higgs",
+      "kind": "binary",
+      "rows": 1000000,
+      "decision": "excluded",
+      "reason": "Rows outside the 500–100,000 range."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 360932,
+      "dataset_id": 3050,
+      "name": "QSAR-TID-11",
+      "kind": "regression",
+      "rows": 5742,
+      "decision": "excluded",
+      "reason": "TabArena QSAR-TID-11 upstream source."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 360933,
+      "dataset_id": 3277,
+      "name": "QSAR-TID-10980",
+      "kind": "regression",
+      "rows": 5766,
+      "decision": "excluded",
+      "reason": "Other target from the same MetaQSAR source as TabArena QSAR-TID-11."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 360945,
+      "dataset_id": 43071,
+      "name": "MIP-2016-regression",
+      "kind": "regression",
+      "rows": 1090,
+      "decision": "excluded",
+      "reason": "Later regression alternative. Five sources met the regression criteria before this task."
+    },
+    {
+      "pool": "amlb",
+      "task_id": 360975,
+      "dataset_id": 43072,
+      "name": "KDDCup09-Upselling",
+      "kind": "binary",
+      "rows": 50000,
+      "decision": "excluded",
+      "reason": "Another task on the Orange KDD Cup 2009 source."
+    }
+  ],
+  "projection_evidence": [
+    {
+      "development_dataset_id": 1468,
+      "other_dataset_id": 1461,
+      "predictors_compared": 16,
+      "development_rows": 1080,
+      "other_rows": 45211,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1468,
+      "other_dataset_id": 1464,
+      "predictors_compared": 4,
+      "development_rows": 1080,
+      "other_rows": 748,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1468,
+      "other_dataset_id": 1475,
+      "predictors_compared": 51,
+      "development_rows": 1080,
+      "other_rows": 6118,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1468,
+      "other_dataset_id": 1489,
+      "predictors_compared": 5,
+      "development_rows": 1080,
+      "other_rows": 5404,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1468,
+      "other_dataset_id": 1494,
+      "predictors_compared": 41,
+      "development_rows": 1080,
+      "other_rows": 1055,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1468,
+      "other_dataset_id": 40900,
+      "predictors_compared": 36,
+      "development_rows": 1080,
+      "other_rows": 5100,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1468,
+      "other_dataset_id": 40982,
+      "predictors_compared": 27,
+      "development_rows": 1080,
+      "other_rows": 1941,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1590,
+      "other_dataset_id": 42734,
+      "predictors_compared": 3,
+      "development_rows": 48842,
+      "other_rows": 50789,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1590,
+      "other_dataset_id": 46910,
+      "predictors_compared": 2,
+      "development_rows": 48842,
+      "other_rows": 45211,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1590,
+      "other_dataset_id": 46919,
+      "predictors_compared": 3,
+      "development_rows": 48842,
+      "other_rows": 30000,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1590,
+      "other_dataset_id": 46922,
+      "predictors_compared": 2,
+      "development_rows": 48842,
+      "other_rows": 71518,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1590,
+      "other_dataset_id": 46931,
+      "predictors_compared": 2,
+      "development_rows": 48842,
+      "other_rows": 1338,
+      "matched_rows": 1338,
+      "resolution": "The projection uses only age and sex and covers the small shared demographic value space. The 1994 census extract is distinct from the Kaggle health insurance expenses table."
+    },
+    {
+      "development_dataset_id": 1590,
+      "other_dataset_id": 46937,
+      "predictors_compared": 4,
+      "development_rows": 48842,
+      "other_rows": 12684,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1590,
+      "other_dataset_id": 46938,
+      "predictors_compared": 3,
+      "development_rows": 48842,
+      "other_rows": 1723,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1590,
+      "other_dataset_id": 46940,
+      "predictors_compared": 2,
+      "development_rows": 48842,
+      "other_rows": 2240,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 1590,
+      "other_dataset_id": 46980,
+      "predictors_compared": 2,
+      "development_rows": 48842,
+      "other_rows": 1699,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 40668,
+      "other_dataset_id": 40981,
+      "predictors_compared": 6,
+      "development_rows": 67557,
+      "other_rows": 690,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 40668,
+      "other_dataset_id": 46912,
+      "predictors_compared": 6,
+      "development_rows": 67557,
+      "other_rows": 3751,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 40900,
+      "other_dataset_id": 1461,
+      "predictors_compared": 16,
+      "development_rows": 5100,
+      "other_rows": 45211,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 40900,
+      "other_dataset_id": 1464,
+      "predictors_compared": 4,
+      "development_rows": 5100,
+      "other_rows": 748,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 40900,
+      "other_dataset_id": 1475,
+      "predictors_compared": 36,
+      "development_rows": 5100,
+      "other_rows": 6118,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 40900,
+      "other_dataset_id": 1489,
+      "predictors_compared": 5,
+      "development_rows": 5100,
+      "other_rows": 5404,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 40900,
+      "other_dataset_id": 1494,
+      "predictors_compared": 36,
+      "development_rows": 5100,
+      "other_rows": 1055,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 40900,
+      "other_dataset_id": 40982,
+      "predictors_compared": 27,
+      "development_rows": 5100,
+      "other_rows": 1941,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 42570,
+      "other_dataset_id": 4538,
+      "predictors_compared": 29,
+      "development_rows": 4209,
+      "other_rows": 9873,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 42734,
+      "other_dataset_id": 507,
+      "predictors_compared": 2,
+      "development_rows": 50789,
+      "other_rows": 3107,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 42734,
+      "other_dataset_id": 42726,
+      "predictors_compared": 2,
+      "development_rows": 50789,
+      "other_rows": 4177,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 42734,
+      "other_dataset_id": 46910,
+      "predictors_compared": 2,
+      "development_rows": 50789,
+      "other_rows": 45211,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 42734,
+      "other_dataset_id": 46919,
+      "predictors_compared": 3,
+      "development_rows": 50789,
+      "other_rows": 30000,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 42734,
+      "other_dataset_id": 46931,
+      "predictors_compared": 2,
+      "development_rows": 50789,
+      "other_rows": 1338,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 42734,
+      "other_dataset_id": 46937,
+      "predictors_compared": 3,
+      "development_rows": 50789,
+      "other_rows": 12684,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 42734,
+      "other_dataset_id": 46938,
+      "predictors_compared": 4,
+      "development_rows": 50789,
+      "other_rows": 1723,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 42734,
+      "other_dataset_id": 46940,
+      "predictors_compared": 2,
+      "development_rows": 50789,
+      "other_rows": 2240,
+      "matched_rows": 0
+    },
+    {
+      "development_dataset_id": 42734,
+      "other_dataset_id": 46980,
+      "predictors_compared": 2,
+      "development_rows": 50789,
+      "other_rows": 1699,
+      "matched_rows": 0
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": 2073,
+      "name": "yeast",
+      "dataset_id": 181,
+      "dataset_version": 1,
+      "target": "class_protein_localization",
+      "ignore_attributes": [],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/3616/yeast.arff",
+      "data_md5": "6408a46d338dcfb92f617ad3d2a328a0",
+      "data_sha256": "ae97eccd3ad5f9a998efec8acb2026f1748df6c8a392a5b2b0f321c2ef053933",
+      "splits_url": "https://openml.org/api_splits/get/2073/Task_2073_splits.arff",
+      "splits_sha256": "a4f6fa89094af64329d86a927bbce3810e078d2e4fa413b3f8f76b5d4ee47cfa",
+      "rows": 1484,
+      "features": 8,
+      "metric": "log_loss",
+      "license": "Public",
+      "class_counts": {
+        "CYT": 463,
+        "ERL": 5,
+        "EXC": 35,
+        "ME1": 44,
+        "ME2": 51,
+        "ME3": 163,
+        "MIT": 244,
+        "NUC": 429,
+        "POX": 20,
+        "VAC": 30
+      },
+      "kind": "multiclass",
+      "origin": "uci/yeast-protein-localization",
+      "origin_reference": "https://archive.ics.uci.edu/dataset/110/yeast",
+      "origin_evidence": "Horton and Nakai. A probabilistic classification system for predicting the cellular localization sites of proteins (1996). Eight predictors after removing the sequence name match the UCI Yeast schema."
+    },
+    {
+      "task_id": 146820,
+      "name": "wilt",
+      "dataset_id": 40983,
+      "dataset_version": 2,
+      "target": "class",
+      "ignore_attributes": [],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/18151926/wilt.arff",
+      "data_md5": "aa7c0aaf3fd671f06bbf6a68be4754f7",
+      "data_sha256": "e29d2b9c08fbd21fe7104df37f16eed8fd0d3a9c782cbb8efada0cf7ebb8d6bb",
+      "splits_url": "https://openml.org/api_splits/get/146820/Task_146820_splits.arff",
+      "splits_sha256": "d1b494527d139771c88e254d989fe4caeaf2d6d97350ac348486c946352598be",
+      "rows": 4839,
+      "features": 5,
+      "metric": "roc_auc",
+      "license": "Public",
+      "class_counts": {
+        "1": 4578,
+        "2": 261
+      },
+      "kind": "binary",
+      "origin": "uci/wilt-quickbird",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/Wilt",
+      "origin_evidence": "Johnson, Tateishi and Hoan (2013). Distinct QuickBird pine and oak image segments with an original stratified random sample."
+    },
+    {
+      "task_id": 233215,
+      "name": "Mercedes_Benz_Greener_Manufacturing",
+      "dataset_id": 42570,
+      "dataset_version": 2,
+      "target": "y",
+      "ignore_attributes": [],
+      "row_id_attributes": [
+        "ID"
+      ],
+      "data_url": "https://openml.org/data/v1/download/21854646/Mercedes_Benz_Greener_Manufacturing.arff",
+      "data_md5": "911ec27d0321a1ae709d81d052e6350d",
+      "data_sha256": "44cb0065e346847de80f8a2a0fdfa9f38cfff90275129f3419cffb420d690910",
+      "splits_url": "https://openml.org//api_splits/get/233215/Task_233215_splits.arff",
+      "splits_sha256": "e710c33ea1bdbf24007e69cd8544c0ce1f10a9cd9ca7bb3b729db2cc985446dd",
+      "rows": 4209,
+      "features": 376,
+      "metric": "rmse",
+      "license": "Public",
+      "kind": "regression",
+      "origin": "kaggle/mercedes-greener-manufacturing",
+      "origin_reference": "https://www.kaggle.com/c/mercedes-benz-greener-manufacturing",
+      "origin_evidence": "Mercedes-Benz production test-bench times, distinct from silhouette, auction and Fiat listing sources."
+    },
+    {
+      "task_id": 359938,
+      "name": "Brazilian_houses",
+      "dataset_id": 42688,
+      "dataset_version": 4,
+      "target": "total_(BRL)",
+      "ignore_attributes": [],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/22044541/Brazilian_houses.arff",
+      "data_md5": "b46d16bdf0a995c0f157be581919ca37",
+      "data_sha256": "46d1eb16617d906e0fe89d21cd2147b9db543962d9b920dafb98e3377b055bb2",
+      "splits_url": "https://openml.org//api_splits/get/359938/Task_359938_splits.arff",
+      "splits_sha256": "844169e5ffa77f78ae5f1e0f478ac32e6de9240ffc06fb85cdd2d0018878e382",
+      "rows": 10692,
+      "features": 12,
+      "metric": "rmse",
+      "license": "Public",
+      "kind": "regression",
+      "origin": "kaggle/brazilian-houses-to-rent",
+      "origin_reference": "https://www.kaggle.com/datasets/rubenssjr/brasilian-houses-to-rent",
+      "origin_evidence": "Brazilian rental listings from the Rubens SJr web crawl. Distinct from California census, Miami and Ames records."
+    },
+    {
+      "task_id": 359945,
+      "name": "us_crime",
+      "dataset_id": 42730,
+      "dataset_version": 2,
+      "target": "ViolentCrimesPerPop",
+      "ignore_attributes": [
+        "communityname"
+      ],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/22044764/us_crime.arff",
+      "data_md5": "4981ef46797c457c873354162ce73dba",
+      "data_sha256": "17d04c67182f1f522752946cbf6ada34b145ca0705c0e396eab6ffcda1552507",
+      "splits_url": "https://openml.org//api_splits/get/359945/Task_359945_splits.arff",
+      "splits_sha256": "3e13af8610d28cbc4e038a076c135b53dbbc4c99d1a68713826eee04e8826eb2",
+      "rows": 1994,
+      "features": 126,
+      "metric": "rmse",
+      "license": "Public",
+      "kind": "regression",
+      "origin": "uci/communities-and-crime",
+      "origin_reference": "https://archive.ics.uci.edu/dataset/183/communities+and+crime",
+      "origin_evidence": "Michael Redmond, Communities and Crime. U.S. community records from 1990 census joined to LEMAS and 1995 FBI UCR."
+    },
+    {
+      "task_id": 359949,
+      "name": "house_sales",
+      "dataset_id": 42731,
+      "dataset_version": 3,
+      "target": "price",
+      "ignore_attributes": [],
+      "row_id_attributes": [
+        "id"
+      ],
+      "data_url": "https://openml.org/data/v1/download/22044765/house_sales.arff",
+      "data_md5": "ea7b46e10234119ae2ac9a262c320420",
+      "data_sha256": "86508fd41de8e54786c8bb61527ddd8163a740390dbc9028fc104ca2e52f9928",
+      "splits_url": "https://openml.org//api_splits/get/359949/Task_359949_splits.arff",
+      "splits_sha256": "22d5e27957ea30cecccd53ca67252e72b6d429576b7c6c78473277a8356144c1",
+      "rows": 21613,
+      "features": 21,
+      "metric": "rmse",
+      "license": "CC0 Public Domain",
+      "kind": "regression",
+      "origin": "kaggle/king-county-house-sales",
+      "origin_reference": "https://www.kaggle.com/datasets/harlfoxem/housesalesprediction",
+      "origin_evidence": "King County, Washington sale transactions from May 2014 through May 2015. Distinct geography and collection from Ames, California, and Miami housing."
+    },
+    {
+      "task_id": 359950,
+      "name": "boston",
+      "dataset_id": 531,
+      "dataset_version": 1,
+      "target": "MEDV",
+      "ignore_attributes": [],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/52643/boston.arff",
+      "data_md5": "cdd361fb886627eaa80c92f90d0610cc",
+      "data_sha256": "2826ddb8cbce925e98114491f4774544b17d70ff0b7b1eede2af0a2ffd85a4f0",
+      "splits_url": "https://openml.org//api_splits/get/359950/Task_359950_splits.arff",
+      "splits_sha256": "1fabe4f74f8bf3d26fe4049d504b1113cb665aef4641d7782824286281bcacb8",
+      "rows": 506,
+      "features": 13,
+      "metric": "rmse",
+      "license": "Public",
+      "kind": "regression",
+      "origin": "harrison-rubinfeld/boston-hedonic-prices",
+      "origin_reference": "https://doi.org/10.1016/0095-0696(78)90006-2",
+      "origin_evidence": "Harrison and Rubinfeld (1978), Boston-area census tracts. Distinct geography and underlying observations from the reserved housing collections."
+    },
+    {
+      "task_id": 359957,
+      "name": "cnae-9",
+      "dataset_id": 1468,
+      "dataset_version": 1,
+      "target": "Class",
+      "ignore_attributes": [],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/1586233/cnae-9.arff",
+      "data_md5": "76e93d20cebbeb462d01358a94a464e2",
+      "data_sha256": "5bff41d9dc6ab5a11059d4c9fbb09564739d2f98f836b6b90005ab8c7e45b420",
+      "splits_url": "https://openml.org/api_splits/get/359957/Task_359957_splits.arff",
+      "splits_sha256": "d3496c0d38ca39033b518a4cf876a05f66145eb9ee886febc876b6bfebc69ffa",
+      "rows": 1080,
+      "features": 856,
+      "metric": "log_loss",
+      "license": "Public",
+      "class_counts": {
+        "1": 120,
+        "2": 120,
+        "3": 120,
+        "4": 120,
+        "5": 120,
+        "6": 120,
+        "7": 120,
+        "8": 120,
+        "9": 120
+      },
+      "kind": "multiclass",
+      "origin": "uci/cnae-9-company-descriptions",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/CNAE-9",
+      "origin_evidence": "Ciarelli and Oliveira (2009). Word counts derived from Brazilian companies’ own business descriptions."
+    },
+    {
+      "task_id": 359961,
+      "name": "mfeat-factors",
+      "dataset_id": 12,
+      "dataset_version": 1,
+      "target": "class",
+      "ignore_attributes": [],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/12/mfeat-factors.arff",
+      "data_md5": "2c55b6bb1ad6eaad86d6e6bc0a1d4e1b",
+      "data_sha256": "609d8f01dbf3f34a953617cc3586ddbb897d98013eba4ef4a4bf73791205ae5c",
+      "splits_url": "https://openml.org/api_splits/get/359961/Task_359961_splits.arff",
+      "splits_sha256": "ebdae74ff695373a6802f783737863bf7980e9a4e825458d7cff8bdb664974df",
+      "rows": 2000,
+      "features": 216,
+      "metric": "log_loss",
+      "license": "Public",
+      "class_counts": {
+        "1": 200,
+        "10": 200,
+        "2": 200,
+        "3": 200,
+        "4": 200,
+        "5": 200,
+        "6": 200,
+        "7": 200,
+        "8": 200,
+        "9": 200
+      },
+      "kind": "multiclass",
+      "origin": "uci/multiple-features-dutch-utility-maps",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/Multiple+Features",
+      "origin_evidence": "Duin (1998). This factors projection uses digit characters from Dutch utility maps. All six Multiple Features projections belong to this origin."
+    },
+    {
+      "task_id": 359966,
+      "name": "Internet-Advertisements",
+      "dataset_id": 40978,
+      "dataset_version": 2,
+      "target": "class",
+      "ignore_attributes": [],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/18140371/Internet-Advertisements.arff",
+      "data_md5": "4f8829d20c886c86de4bc06c4eeb5cc6",
+      "data_sha256": "853b895fb12183ee665de29559d8aab1dc77abcf24602e4c3132b23b035b9a09",
+      "splits_url": "https://openml.org/api_splits/get/359966/Task_359966_splits.arff",
+      "splits_sha256": "899a62a71f009e0307bd87eb55bf3d5e35ff4a04aed64f5fdcfa84db04c6b705",
+      "rows": 3279,
+      "features": 1558,
+      "metric": "roc_auc",
+      "license": "Public",
+      "class_counts": {
+        "ad": 459,
+        "noad": 2820
+      },
+      "kind": "binary",
+      "origin": "uci/internet-advertisements",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/Internet+Advertisements",
+      "origin_evidence": "Kushmerick (1999), Learning to Remove Internet Advertisements. Image indicators and URLs differ from the actual phishing sites and shopper sessions in reserved panels."
+    },
+    {
+      "task_id": 359975,
+      "name": "Satellite",
+      "dataset_id": 40900,
+      "dataset_version": 1,
+      "target": "Target",
+      "ignore_attributes": [],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/16787463/Satellite.arff",
+      "data_md5": "7a4e6eb8113b885d48b74fb2eb754570",
+      "data_sha256": "7dbb82e275016c3b3a1382ac9172e6ff65ca885ac611cf3d03e78e92d59a7646",
+      "splits_url": "https://openml.org/api_splits/get/359975/Task_359975_splits.arff",
+      "splits_sha256": "b4dd3a23eac05564481b375453e06705dabd755d8664393d2701f821c370c671",
+      "rows": 5100,
+      "features": 36,
+      "metric": "roc_auc",
+      "license": "Public",
+      "class_counts": {
+        "Anomaly": 75,
+        "Normal": 5025
+      },
+      "kind": "binary",
+      "origin": "uci/statlog-landsat-satellite",
+      "origin_reference": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/OPQMVF",
+      "origin_evidence": "Goldstein’s conversion of the Statlog Landsat soil-classification source to the anomaly target. Different underlying imagery from UCI image segmentation and QuickBird Wilt."
+    },
+    {
+      "task_id": 359977,
+      "name": "connect-4",
+      "dataset_id": 40668,
+      "dataset_version": 2,
+      "target": "class",
+      "ignore_attributes": [],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/4965243/connect-4.arff",
+      "data_md5": "1e84a44f5994bc14039544917cca265e",
+      "data_sha256": "430cc660591a281550b4270886776a7c0a7f8047bbdbbcc6ee428f223369e219",
+      "splits_url": "https://openml.org/api_splits/get/359977/Task_359977_splits.arff",
+      "splits_sha256": "e85ef3853003da77b836a6d683d9df077086209732e024efbd833bc9e4268023",
+      "rows": 67557,
+      "features": 42,
+      "metric": "log_loss",
+      "license": "public",
+      "class_counts": {
+        "0": 6449,
+        "1": 16635,
+        "2": 44473
+      },
+      "kind": "multiclass",
+      "origin": "uci/tromp-connect-four",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/Connect-4",
+      "origin_evidence": "John Tromp (1995). Complete legal 8-ply Connect Four positions are distinct from the reserved Western and Jungle Chess positions."
+    },
+    {
+      "task_id": 359983,
+      "name": "adult",
+      "dataset_id": 1590,
+      "dataset_version": 2,
+      "target": "class",
+      "ignore_attributes": [],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/1595261/adult.arff",
+      "data_md5": "bb6510925e5d4b23d136715febb2cdf5",
+      "data_sha256": "77aa1703717a29f0b5642e94c3ba1defd2486f0b34d4d8eccc1b37a5f7d226b0",
+      "splits_url": "https://openml.org/api_splits/get/359983/Task_359983_splits.arff",
+      "splits_sha256": "dac4caf27b44e897f40a4c63c205f4748729db59b6575d4fdfc07d8fa9ebd437",
+      "rows": 48842,
+      "features": 14,
+      "metric": "roc_auc",
+      "license": "Public",
+      "class_counts": {
+        "<=50K": 37155,
+        ">50K": 11687
+      },
+      "kind": "binary",
+      "origin": "uci/adult-1994-census",
+      "origin_reference": "https://archive.ics.uci.edu/ml/datasets/Adult",
+      "origin_evidence": "Kohavi and Becker (1996). Individual records extracted from the 1994 census, distinct from 1990 community aggregates and the reserved socioeconomic and credit datasets."
+    },
+    {
+      "task_id": 359991,
+      "name": "kick",
+      "dataset_id": 41162,
+      "dataset_version": 1,
+      "target": "IsBadBuy",
+      "ignore_attributes": [],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/19335679/kick.arff",
+      "data_md5": "41360a49eb0efcb1ba67ea12f939ae4e",
+      "data_sha256": "918b922249d410f9274557850e0f494d51a450a97c4755ce0c6889b82811d0ff",
+      "splits_url": "https://openml.org/api_splits/get/359991/Task_359991_splits.arff",
+      "splits_sha256": "3dbaab08fa86bae175d9e82ed7a19cd378f4075b78eeb0a223003c06bbefed9a",
+      "rows": 72983,
+      "features": 32,
+      "metric": "roc_auc",
+      "license": "CC0",
+      "class_counts": {
+        "0": 64007,
+        "1": 8976
+      },
+      "kind": "binary",
+      "origin": "kaggle/carvana-dont-get-kicked",
+      "origin_reference": "https://www.kaggle.com/c/DontGetKicked",
+      "origin_evidence": "Carvana vehicle auction purchases, individual vehicle purchase records. Different from reserve-panel Fiat listings, UCI silhouette images and the UCI expert evaluation grid."
+    },
+    {
+      "task_id": 359993,
+      "name": "okcupid-stem",
+      "dataset_id": 42734,
+      "dataset_version": 3,
+      "target": "job",
+      "ignore_attributes": [
+        "last_online"
+      ],
+      "row_id_attributes": [],
+      "data_url": "https://openml.org/data/v1/download/22044770/okcupid-stem.arff",
+      "data_md5": "87ad59b136b0e6f4a78ed4fad638b244",
+      "data_sha256": "1af41ae7bd750443ea535b324b91e830799c13b9bc2c2f64ea4fff29634c024d",
+      "splits_url": "https://openml.org/api_splits/get/359993/Task_359993_splits.arff",
+      "splits_sha256": "c22f06631a1db460f53be0932b0ea9724904f059f18f0f145711e68ac2dfec90",
+      "rows": 50789,
+      "features": 19,
+      "metric": "log_loss",
+      "license": "Public",
+      "class_counts": {
+        "non_stem": 36350,
+        "stem": 9557,
+        "student": 4882
+      },
+      "kind": "multiclass",
+      "origin": "kim-escobedo-land/sf-okcupid-2012",
+      "origin_reference": "https://doi.org/10.1080/10691898.2015.11889737",
+      "origin_evidence": "San Francisco OkCupid snapshot collected in June 2012. One profile per individual, distinct from reserved household, credit and survey datasets."
+    }
+  ],
+  "sha256": "428fbd997f39d3d6e09cc711b00585741f3e83508083fcae8b73a118d8b8ea9a"
+}

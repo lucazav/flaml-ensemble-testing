@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "n_estimators": [
+    4,
+    12,
+    32,
+    64
+  ],
+  "profiles": [
+    {
+      "rf": {
+        "max_features": 0.6,
+        "max_leaves": 8
+      },
+      "extra_tree": {
+        "max_features": 0.6,
+        "max_leaves": 8
+      },
+      "lgbm": {
+        "num_leaves": 8,
+        "min_child_samples": 20,
+        "learning_rate": 0.1
+      }
+    },
+    {
+      "rf": {
+        "max_features": 1.0,
+        "max_leaves": 32
+      },
+      "extra_tree": {
+        "max_features": 1.0,
+        "max_leaves": 32
+      },
+      "lgbm": {
+        "num_leaves": 32,
+        "min_child_samples": 8,
+        "learning_rate": 0.05
+      }
+    }
+  ],
+  "fixed": {
+    "rf": {},
+    "extra_tree": {},
+    "lgbm": {
+      "log_max_bin": 8,
+      "colsample_bytree": 1.0,
+      "reg_alpha": 0.0009765625,
+      "reg_lambda": 1.0
+    }
+  },
+  "classification": {
+    "rf": {
+      "criterion": "gini"
+    },
+    "extra_tree": {
+      "criterion": "gini"
+    },
+    "lgbm": {}
+  },
+  "sha256": "61ec9dceced3d1c63034bbdc159cd82964630de31ff9bc95493be70a2dfc6cfd"
+}
