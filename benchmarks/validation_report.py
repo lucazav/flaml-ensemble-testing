@@ -1,0 +1,279 @@
+"""Audit the new OpenML panel and compare the same tasks at different budgets."""
+
+import argparse
+import csv
+import hashlib
+import json
+from itertools import combinations
+from pathlib import Path
+
+from . import data
+from .run import _write_json
+from .summary import TOLERANCE, _direction, _win_tie_loss
+from .timed import METHODS, SEEDS
+from .timed_report import (
+    LABELS,
+    METRICS,
+    _line,
+    _wtl,
+    comparisons,
+    paired_rows,
+    summarize,
+    tables,
+)
+from .validation import LEVELS, OUTPUT, PANEL, SOURCES, TASKS, budgets, check_panel
+
+LIMITS = PANEL["min_trials"], PANEL["max_trials"]
+LARGE_ROWS = 40000
+PRIMARY = 2
+
+
+def check_run(raw, level):
+    """Match the realized design to the frozen panel, including source identity."""
+    check_panel(data._MANIFEST)
+    config = raw["configuration"]
+    expected = budgets(level)
+    if (
+        config.get("level") != level
+        or (config["min_trials"], config["max_trials"]) != LIMITS
+        or config["methods"] != list(METHODS)
+        or config["budgets"] != {str(k): b for k, b in expected.items()}
+    ):
+        raise ValueError(f"Incorrect settings for the {level}x run")
+    rows = paired_rows(raw, tasks=TASKS, budgets=expected, limits=LIMITS)
+    for block in raw["blocks"]:
+        source = SOURCES[block["task_id"]]
+        identity = {"version": 1, "source": source, "split": PANEL["split"]}
+        digest = hashlib.sha256(json.dumps(identity, sort_keys=True).encode("utf-8")).hexdigest()
+        if digest != block["fingerprint"]:
+            raise ValueError("Block does not match the prespecified OpenML source")
+        if any(r["train_rows"] + r["test_rows"] != source["rows"] for r in block["rows"]):
+            raise ValueError("Wrong number of rows for the dataset")
+        if any(
+            sum(r["test_rows"] for r in block["rows"] if r["seed"] == seed) != source["rows"]
+            for seed in SEEDS
+        ):
+            raise ValueError("Test partitions do not sum to the dataset size")
+    return rows
+
+
+def results_by_level(folder):
+    samples, summaries = {}, {}
+    previous_config = None
+    for level in LEVELS:
+        raw = json.loads((folder / f"{level}x" / "runs.json").read_text(encoding="utf-8"))
+        config = {k: v for k, v in raw["configuration"].items() if k not in ("level", "budgets")}
+        if previous_config is not None and config != previous_config:
+            raise ValueError("Configuration changed between budgets")
+        previous_config = config
+        rows = check_run(raw, level)
+        samples[level] = rows
+        stats = summarize(rows, limits=LIMITS)
+        stats["configuration_id"] = raw["configuration_id"]
+        stats["large_task_counts"] = comparisons(
+            [t for t in stats["tasks"] if SOURCES[t["task_id"]]["rows"] >= LARGE_ROWS]
+        )
+        stats["without_phishing"] = comparisons([t for t in stats["tasks"] if t["task_id"] != 359971])
+        summaries[level] = stats
+    return samples, summaries
+
+
+def budget_changes(summaries):
+    """Count dataset improvements when increasing only the nominal time allowance."""
+    changes = {}
+    for low, high in combinations(LEVELS, 2):
+        before = summaries[low]["tasks"]
+        after = summaries[high]["tasks"]
+        if [t["task_id"] for t in before] != [t["task_id"] for t in after]:
+            raise ValueError("Unpaired task IDs across levels")
+        deltas = {
+            m: [_direction(a["metric"]) * (b[m] - a[m]) for a, b in zip(before, after, strict=True)]
+            for m in METHODS
+        }
+        changes[f"{low}x_to_{high}x"] = {m: _win_tie_loss(d) for m, d in deltas.items()}
+    return changes
+
+
+def level_table(stats):
+    rows = [
+        "# External validation across training budgets",
+        "",
+        "[Findings](REPORT.md) · [Paired records](paired.csv) · [Protocol](../../benchmarks/VALIDATION_PROTOCOL.md)",
+        "",
+        "## Paired results",
+        "",
+        (
+            "Each cell counts task wins / ties / losses for the first method. Each task contributes one "
+            "mean over ten official outer folds and three HPO seeds. The primary level is 2×. Click a "
+            "level to inspect exact task scores, timing and seed variability."
+        ),
+        "",
+        "| Budget | Vote vs FLAML | Vote vs Stack | Stack vs FLAML | Vote vs FLAML on ≥40k rows | Vote vs Stack on ≥40k rows |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for level, s in stats.items():
+        keys = ("vote_vs_single", "vote_vs_stack", "stack_vs_single")
+        rows.append(
+            _line(
+                [
+                    f"[{level}×]({level}x/TABLES.md)",
+                    *(_wtl(s["task_counts"][k]) for k in keys),
+                    *(_wtl(s["large_task_counts"][k]) for k in keys[:2]),
+                ]
+            )
+        )
+    rows += [
+        "",
+        "## Sensitivity to repeated predictors",
+        "",
+        (
+            "PhishingWebsites is the only task with exact training feature matches for over half of "
+            "its test rows. The following comparison keeps the other eight tasks. "
+            "[Input checks](data_checks.csv) cover the full panel."
+        ),
+        "",
+        "| Budget | Vote vs FLAML | Vote vs Stack | Stack vs FLAML |",
+        "|---|---:|---:|---:|",
+    ]
+    for level, s in stats.items():
+        rows.append(
+            _line(
+                [
+                    f"{level}×",
+                    *(
+                        _wtl(s["without_phishing"][k])
+                        for k in ("vote_vs_single", "vote_vs_stack", "stack_vs_single")
+                    ),
+                ]
+            )
+        )
+    rows += [
+        "",
+        "## Rank and compute",
+        "",
+        (
+            "Lower mean rank is better. Ties split the corresponding ranks. Times are the sum of 270 full "
+            "fits per method and level. The target is shared by the three methods at each level. "
+            "The last column counts tasks where the three totals differ by at most 5%."
+        ),
+        "",
+        "| Level | Method | Mean rank | First outright | Fit seconds | Target | Mean trials | Median trials | Matched tasks |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for level, s in stats.items():
+        for m in METHODS:
+            rows.append(
+                _line(
+                    [
+                        f"{level}×",
+                        LABELS[m],
+                        f"{s['mean_ranks'][m]:.3f}",
+                        s["first_place"][m],
+                        f"{s['seconds'][m]:.2f}",
+                        f"{s['target_seconds']:.1f}",
+                        f"{s['trials'][m]['mean']:.2f}",
+                        f"{s['trials'][m]['median']:.1f}",
+                        f"{s['within_5pct']['tasks']}/{len(TASKS)}",
+                    ]
+                )
+            )
+    rows += [
+        "",
+        "## Value of additional time",
+        "",
+        "Counts show improved / tied / worsened task means for each method as its budget increases.",
+        "",
+        "| Increase | FLAML | Stack | Vote |",
+        "|---|---:|---:|---:|",
+    ]
+    for label, change in budget_changes(stats).items():
+        rows.append(_line([label.replace("_to_", " → "), *(_wtl(change[m]) for m in METHODS)]))
+    rows += [
+        "",
+        "## Scores at every level",
+        "",
+        (
+            "The nominal seconds per fit apply to all three methods. Each dataset and method has a "
+            "shared account of 30 fits at each level. Bold denotes the best score within 1e-10. "
+            "Positive deltas favor the vote. The metrics have different units."
+        ),
+        "",
+        "| Dataset | Rows | Metric | Level | Seconds | FLAML | Stack | Vote | Δ vs FLAML | Δ vs Stack |",
+        "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for i, t in enumerate(TASKS):
+        source = SOURCES[t]
+        direction = _direction(source["metric"])
+        for level, s in stats.items():
+            task = s["tasks"][i]
+            best = max(direction * task[m] for m in METHODS)
+            scores = [
+                f"**{task[m]:.6f}**" if best - direction * task[m] <= TOLERANCE else f"{task[m]:.6f}"
+                for m in METHODS
+            ]
+            deltas = [direction * (task["vote"] - task[m]) for m in ("single", "stack")]
+            rows.append(
+                _line(
+                    [
+                        f"[{task['name']}](https://www.openml.org/t/{t})",
+                        f"{source['rows']:,}",
+                        METRICS[task["metric"]],
+                        f"{level}×",
+                        f"{budgets(level)[t]['seconds_per_fit']:.1f}",
+                        *scores,
+                        *(f"{v:+.6f}" if abs(v) > TOLERANCE else "0" for v in deltas),
+                    ]
+                )
+            )
+    rows += [
+        "",
+        "## Sensitivity to the search seed",
+        "",
+        (
+            "Each row compares the nine means obtained using only that seed. The time accounts span "
+            "all seeds on each dataset. A single seed can therefore use a different share of the total."
+        ),
+        "",
+        "| Level | Seed | Vote vs FLAML | Vote vs Stack | Stack vs FLAML |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for level, s in stats.items():
+        for seed, counts in s["by_seed"].items():
+            rows.append(
+                _line(
+                    [
+                        f"{level}×",
+                        seed,
+                        *(_wtl(counts[k]) for k in ("vote_vs_single", "vote_vs_stack", "stack_vs_single")),
+                    ]
+                )
+            )
+    return "\n".join([*rows, ""])
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path, default=OUTPUT)
+    folder = parser.parse_args(argv).results
+    samples, stats = results_by_level(folder)
+    for level, summary in stats.items():
+        destination = folder / f"{level}x"
+        _write_json(destination / "summary.json", summary)
+        links = (
+            "[Study findings](../REPORT.md) · [All levels](../TABLES.md) · [Paired records](../paired.csv)"
+        )
+        (destination / "TABLES.md").write_text(
+            tables(summary, title=f"External validation at {level}× budget", links=links), encoding="utf-8"
+        )
+        print(f"{level}x: verified {len(samples[level])} paired cases, total spread {summary['spread']:.2%}")
+    (folder / "TABLES.md").write_text(level_table(stats), encoding="utf-8")
+    fields = ["level", *samples[PRIMARY][0]]
+    with (folder / "paired.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        for level, rows in samples.items():
+            writer.writerows({"level": level, **r} for r in rows)
+
+
+if __name__ == "__main__":
+    main()

@@ -33,10 +33,10 @@ def spread(seconds):
     return max(seconds.values()) / min(seconds.values()) - 1
 
 
-def check_row(row, method, metric, target):
+def check_row(row, method, metric, target, limits=(MIN_TRIALS, MAX_TRIALS)):
     if not isclose(row["target_seconds"], target, abs_tol=1e-10):
         raise ValueError("The charged training time does not reproduce the next allowance")
-    if not MIN_TRIALS <= row["trials"] <= MAX_TRIALS:
+    if not limits[0] <= row["trials"] <= limits[1]:
         raise ValueError("Trial count outside protocol")
     if min(row["post_seconds"], row["search_seconds"]) <= 0 or not isclose(
         row["seconds"], row["post_seconds"] + row["search_seconds"], abs_tol=1e-10
@@ -68,7 +68,9 @@ def check_row(row, method, metric, target):
         raise ValueError("Automatic choice does not follow validation")
 
 
-def paired_rows(raw):
+def paired_rows(raw, *, tasks=None, budgets=None, limits=(MIN_TRIALS, MAX_TRIALS)):
+    tasks = TASKS if tasks is None else tasks
+    budgets = BUDGETS if budgets is None else budgets
     config = raw["configuration"]
     if _digest(config) != raw["configuration_id"] or config["seeds"] != list(SEEDS):
         raise ValueError("Run configuration mismatch")
@@ -77,14 +79,14 @@ def paired_rows(raw):
         if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Training source changed since the experiment: {name}")
     blocks = {(b["task_id"], b["method"]): b for b in raw["blocks"]}
-    if len(blocks) != len(raw["blocks"]) or set(blocks) != {(t, m) for t in TASKS for m in METHODS}:
+    if len(blocks) != len(raw["blocks"]) or set(blocks) != {(t, m) for t in tasks for m in METHODS}:
         raise ValueError("Expected a complete set of independent timed blocks")
     paired = []
-    for task, (name, metric) in TASKS.items():
+    for task, (name, metric) in tasks.items():
         by_method = {m: blocks[task, m] for m in METHODS}
         if len({b["fingerprint"] for b in by_method.values()}) != 1:
             raise ValueError("Data fingerprint mismatch")
-        nominal = BUDGETS[task]["seconds_per_fit"]
+        nominal = budgets[task]["seconds_per_fit"]
         for method, block in by_method.items():
             rows = block["rows"]
             if (
@@ -94,7 +96,7 @@ def paired_rows(raw):
             ):
                 raise ValueError(f"Unexpected fold and seed design for {name} {method}")
             for i, row in enumerate(rows):
-                check_row(row, method, metric, allowance(nominal, rows[:i]))
+                check_row(row, method, metric, allowance(nominal, rows[:i]), limits)
         for i, (fold, seed) in enumerate(CASES):
             models = {m: by_method[m]["rows"][i] for m in METHODS}
             if len({(r["train_rows"], r["test_rows"]) for r in models.values()}) != 1:
@@ -167,7 +169,7 @@ def task_means(rows):
     }
 
 
-def summarize(rows):
+def summarize(rows, *, limits=(MIN_TRIALS, MAX_TRIALS)):
     tasks = [
         task_means([r for r in rows if r["task_id"] == task])
         for task in dict.fromkeys(r["task_id"] for r in rows)
@@ -222,8 +224,8 @@ def summarize(rows):
                 "min": min(v),
                 "max": max(v),
                 "sum": sum(v),
-                "at_min": v.count(MIN_TRIALS),
-                "at_max": v.count(MAX_TRIALS),
+                "at_min": v.count(limits[0]),
+                "at_max": v.count(limits[1]),
             }
             for m, v in trials.items()
         },
@@ -240,12 +242,13 @@ def _line(items):
     return "| " + " | ".join(str(item) for item in items) + " |"
 
 
-def tables(summary):
+def tables(summary, *, title="Timed benchmark tables", links=None):
     tasks = summary["tasks"]
     lines = [
-        "# Timed benchmark tables",
+        f"# {title}",
         "",
-        "[Study findings](REPORT.md) · [Paired records](paired.csv) · [Protocol](../../benchmarks/TIME_PROTOCOL.md)",
+        links
+        or "[Study findings](REPORT.md) · [Paired records](paired.csv) · [Protocol](../../benchmarks/TIME_PROTOCOL.md)",
         "",
         "## Outer test scores",
         "",
