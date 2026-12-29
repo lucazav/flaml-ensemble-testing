@@ -58,6 +58,7 @@ def test_capture_invariants():
     assert matches_start({"max_features": 0.6}, {"max_features": 0.5999999999999999})
     assert not matches_start({"max_features": 0.6}, {"max_features": 0.5})
     assert not matches_start({"n_estimators": 6}, {"n_estimators": 6, "unknown": 0})
+    assert not matches_start({"n_estimators": 6}, {"n_estimators": 6.0})
     pool = []
     for i, (name, n, loss) in enumerate(
         [("rf", 4, 0.5), ("rf", 4, 0.4), ("rf", 4, 0.4), ("extra_tree", 4, 0.4), ("rf", 5, 0.8)]

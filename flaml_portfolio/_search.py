@@ -57,7 +57,7 @@ def matches_start(requested: dict, dispatched: dict) -> bool:
     return requested.keys() == dispatched.keys() and all(
         isclose(value, dispatched[name], rel_tol=1e-12, abs_tol=1e-15)
         if isinstance(value, float)
-        else value == dispatched[name]
+        else type(value) is type(dispatched[name]) and value == dispatched[name]
         for name, value in requested.items()
     )
 
@@ -156,6 +156,8 @@ class PortfolioSearch(AutoML):
             scorer.pending.clear()
             self.budget = self.finalize = self._dispatch = None
             self._state.metric = scorer.metric
+            if hasattr(self, "_automl_user_configurations"):
+                self._automl_user_configurations["metric"] = scorer.metric
             # FLAML omits its standard cleanup when a hook raises.
             for obj, names in (
                 (self, ("_X_train_all", "_y_train_all", "_sample_weight_full")),
@@ -168,6 +170,8 @@ class PortfolioSearch(AutoML):
                         "y_train",
                         "y_train_all",
                         "y_val",
+                        "weight_val",
+                        "sample_weight_all",
                         "kf",
                         "fit_kwargs",
                         "fit_kwargs_by_estimator",
