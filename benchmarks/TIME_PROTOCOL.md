@@ -24,3 +24,19 @@ Compute scores separately for every official test fold and seed. Average the thr
 ### Timing guard added after the smoke test
 
 Before the main run, a two-case timing smoke test exposed an indivisible late trial on quake. A voting fit took 2.75 seconds against a nominal 0.8 seconds. To bound individual tree ensembles, use the same `custom_hp` domain of 4–128 estimators (log-uniform integers, starting at four) for all three learner families in all procedures. Keep the pilot budgets fixed and exclude smoke runs from all reported comparisons. This controlled search range differs from the original FLAML defaults. The original 15-trial results serve as context only.
+
+## Implementation details
+
+The [runner](timed.py) creates one independent block for each dataset and method. The scheduler sorts datasets by decreasing nominal allowance and rotates the order of methods. The visits within each block start with fold 0 and seeds 42, 137 and 2026. Each subsequent fold rotates the first seed by one place. A single worker owns a block. Calls to `fit` within it run sequentially.
+
+Let **B** be nominal seconds per fit, **D** be seconds spent on previous fits minus their combined nominal allowance, and **r** be the number of fits left, including the next one. Its target is `clip(B - D / min(3, r), 0.35 B, 1.75 B)`. A slow fit can reduce the time allocated to a later seed or fold. Each method pays its own costs. This makes the dataset the appropriate unit for assessing compute parity.
+
+In FLAML 3.1.0, `AutoML._select_estimator` returns the next learner or signals that the sequential search should end. The runner temporarily intercepts this call inside each worker. Once 18 trials complete, it stops if elapsed time plus half the mean trial duration plus an estimate of finalization time reaches the target. Otherwise it delegates the next choice to FLAML. The outer limit is 150 trials. FLAML still handles fitting, hyperparameter proposals and the full retraining or stack. A second hook timestamps the end of `_search_sequential`. Both hooks are restored on exit, including on exceptions. The instrumentation is confined to the benchmark.
+
+The estimated time after search comes from up to five preceding fits of the same block.
+
+- For the single winner use median finalization time. Initially estimate it as one thirtieth of the single-model pilot time.
+- For voting estimate median selection time per candidate times the candidate count, capped at 50. Add median remaining finalization time. Initialize these estimates from the pilot's selection time per trial and its extra refit time plus the estimate for a single winner.
+- For the stack start with the difference between the stack and single-model pilots, floored at 0.01 seconds. Subsequent estimates use median finalization time adjusted for the sum of the three learner families' best-trial evaluation times. Divide this sum by the recent median of such sums, clip the ratio to [0.5, 2] and average that ratio with 1 to obtain the multiplier.
+
+The clock starts immediately before `fit` and stops on its return. There is no sleep to fill slack. Timing-dependent stopping can change the number of trials across machines and reruns. The [report generator](timed_report.py) verifies the complete design and charged allowances against each block's history. A strict subset check also counts individual paired fits whose slowest training time is within 10% of the fastest. That subset is descriptive because restricting on runtime can change the dataset mix.
