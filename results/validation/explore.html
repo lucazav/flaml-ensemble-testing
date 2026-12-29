@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLAML 3.1.0 · OpenML validation</title>
+<style>
+* {box-sizing:border-box}
+body {max-width:1060px;margin:36px auto;padding:0 20px 36px;color:#1c3247;font:16px/1.5 system-ui,sans-serif}
+small {font-weight:700;color:#006950;letter-spacing:1.6px}
+h1,h2 {line-height:1.2}
+p {max-width:86ch}
+label {display:inline-block;border:1px solid #bdcbd9;padding:7px 14px;border-radius:6px;cursor:pointer;margin:4px 4px 14px 0}
+input {position:absolute;opacity:0;width:1px;height:1px}
+input:checked + label {background:#1c3247;color:white}
+input:focus-visible + label {outline:3px solid #cc7012;outline-offset:3px}
+section {display:none;overflow:auto}
+svg {min-width:780px;width:100%;height:auto}
+table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td {padding:7px 10px;text-align:right;white-space:nowrap}
+th:first-child {text-align:left;overflow-wrap:anywhere;white-space:normal}
+thead {background:#1c3247;color:white}
+tr.start {border-top:1px solid #bdcbd9}
+#all:checked ~ .all {display:block} #seed42:checked ~ .seed42 {display:block} #seed137:checked ~ .seed137 {display:block} #seed2026:checked ~ .seed2026 {display:block} td.single {color:#275492;background:#e6eefb;font-weight:bold} td.stack {color:#a44920;background:#faecdf;font-weight:bold} td.vote {color:#006950;background:#d9f3ea;font-weight:bold}
+</style></head>
+<body><small>OPENML VALIDATION &nbsp; / &nbsp; FLAML 3.1.0</small>
+<h1>How does the winner change with time?</h1>
+<p>Choose a search seed or average all three. FLAML selects a single model. Stack fits the native FLAML stack.
+Vote combines configurations using Caruana selection. Each budget starts a new search.</p>
+<p>The time target covers 30 complete fits per method and dataset, shared across seeds and folds.
+Individual fits may take more or less time. A dagger (†) flags a spread above 5% in the three
+methods’ total training times across all seeds. The primary comparison uses 2× and all seeds.</p>
+<input type="radio" name="seed" id="all" checked><label for="all">All seeds</label><input type="radio" name="seed" id="seed42" ><label for="seed42">Seed 42</label><input type="radio" name="seed" id="seed137" ><label for="seed137">Seed 137</label><input type="radio" name="seed" id="seed2026" ><label for="seed2026">Seed 2026</label>
+<section class="all" aria-label="All seeds">
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="598" viewBox="0 0 970 598" role="img">
+<title>Best method on each dataset by training budget. All three search seeds.</title>
+<rect width="100%" height="100%" rx="14" fill="#f7f9fc"/>
+<g font-family="system-ui, sans-serif" fill="#1c3247" font-size="15">
+<text x="24" y="40" font-weight="700" font-size="23">Best method by training budget</text>
+<text x="24" y="69">All three search seeds · Ten official folds · Each cell shows the best mean test score</text>
+<text x="24" y="108" font-weight="600">OpenML task</text>
+<text x="225" y="108" text-anchor="end">Rows</text>
+<text x="244" y="108">Metric</text>
+<text x="437" y="108" font-weight="700" text-anchor="middle">1× budget</text>
+<text x="642" y="108" font-weight="700" text-anchor="middle">2× budget</text>
+<text x="847" y="108" font-weight="700" text-anchor="middle">4× budget</text>
+<text x="24" y="149" font-weight="600">phoneme</text>
+<text x="225" y="149" text-anchor="end">5,404</text>
+<text x="244" y="149">AUC ↑</text>
+<rect x="340" y="124" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="149" font-weight="700" fill="#275492">FLAML</text>
+<text x="521" y="149" text-anchor="end" fill="#275492">0.92581</text>
+<rect x="545" y="124" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="149" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="149" text-anchor="end" fill="#275492">0.94046</text>
+<rect x="750" y="124" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="149" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="149" text-anchor="end" fill="#275492">0.95655</text>
+<text x="24" y="197" font-weight="600">PhishingWebsites</text>
+<text x="225" y="197" text-anchor="end">11,055</text>
+<text x="244" y="197">AUC ↑</text>
+<rect x="340" y="172" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="197" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="197" text-anchor="end" fill="#275492">0.98555</text>
+<rect x="545" y="172" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="197" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="197" text-anchor="end" fill="#275492">0.99203</text>
+<rect x="750" y="172" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="197" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="197" text-anchor="end" fill="#275492">0.99627</text>
+<text x="24" y="245" font-weight="600">bank-marketing</text>
+<text x="225" y="245" text-anchor="end">45,211</text>
+<text x="244" y="245">AUC ↑</text>
+<rect x="340" y="220" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="245" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="245" text-anchor="end" fill="#275492">0.92105</text>
+<rect x="545" y="220" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="245" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="245" text-anchor="end" fill="#006950">0.92787</text>
+<rect x="750" y="220" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="245" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="245" text-anchor="end" fill="#006950">0.93315</text>
+<path d="M24 264H946" stroke="#b8c5d0"/>
+<text x="24" y="293" font-weight="600">eucalyptus</text>
+<text x="225" y="293" text-anchor="end">736</text>
+<text x="244" y="293">Log loss ↓</text>
+<rect x="340" y="268" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="293" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="293" text-anchor="end" fill="#275492">0.84487</text>
+<rect x="545" y="268" width="194" height="40" rx="5" fill="#faecdf"/>
+<text x="556" y="293" font-weight="700" fill="#a44920">Stack</text>
+<text x="726" y="293" text-anchor="end" fill="#a44920">0.76916</text>
+<rect x="750" y="268" width="194" height="40" rx="5" fill="#faecdf"/>
+<text x="761" y="293" font-weight="700" fill="#a44920">Stack</text>
+<text x="931" y="293" text-anchor="end" fill="#a44920">0.72775</text>
+<text x="24" y="341" font-weight="600">Gesture phase</text>
+<text x="225" y="341" text-anchor="end">9,873</text>
+<text x="244" y="341">Log loss ↓</text>
+<rect x="340" y="316" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="341" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="341" text-anchor="end" fill="#275492">1.14090</text>
+<rect x="545" y="316" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="341" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="341" text-anchor="end" fill="#006950">1.07938</text>
+<rect x="750" y="316" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="341" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="341" text-anchor="end" fill="#006950">0.96853</text>
+<text x="24" y="389" font-weight="600">Jungle chess</text>
+<text x="225" y="389" text-anchor="end">44,819</text>
+<text x="244" y="389">Log loss ↓</text>
+<rect x="340" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="389" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="389" text-anchor="end" fill="#275492">0.42826</text>
+<rect x="545" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="389" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="389" text-anchor="end" fill="#275492">0.29769</text>
+<rect x="750" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="389" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="389" text-anchor="end" fill="#275492">0.25310</text>
+<path d="M24 408H946" stroke="#b8c5d0"/>
+<text x="24" y="437" font-weight="600">Moneyball</text>
+<text x="225" y="437" text-anchor="end">1,232</text>
+<text x="244" y="437">RMSE ↓</text>
+<rect x="340" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="351" y="437" font-weight="700" fill="#006950">Vote†</text>
+<text x="521" y="437" text-anchor="end" fill="#006950">25.83059</text>
+<rect x="545" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="437" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="437" text-anchor="end" fill="#006950">24.65663</text>
+<rect x="750" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="437" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="437" text-anchor="end" fill="#006950">23.59475</text>
+<text x="24" y="485" font-weight="600">elevators</text>
+<text x="225" y="485" text-anchor="end">16,599</text>
+<text x="244" y="485">RMSE ↓</text>
+<rect x="340" y="460" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="485" font-weight="700" fill="#275492">FLAML</text>
+<text x="521" y="485" text-anchor="end" fill="#275492">0.00348</text>
+<rect x="545" y="460" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="485" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="485" text-anchor="end" fill="#006950">0.00298</text>
+<rect x="750" y="460" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="485" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="485" text-anchor="end" fill="#006950">0.00260</text>
+<text x="24" y="533" font-weight="600">diamonds</text>
+<text x="225" y="533" text-anchor="end">53,940</text>
+<text x="244" y="533">RMSE ↓</text>
+<rect x="340" y="508" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="351" y="533" font-weight="700" fill="#006950">Vote†</text>
+<text x="521" y="533" text-anchor="end" fill="#006950">657.12</text>
+<rect x="545" y="508" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="533" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="533" text-anchor="end" fill="#006950">565.73</text>
+<rect x="750" y="508" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="533" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="533" text-anchor="end" fill="#006950">538.82</text>
+<text x="24" y="580" fill="#50657b" font-size="14">Budgets scale each task’s base time. ↑ Higher is better. ↓ Lower is better. † Total fit times differ by more than 5%.</text>
+</g>
+</svg>
+
+<h2>All three scores</h2><table><thead><tr><th>Dataset</th><th>Metric</th><th>Budget</th><th>Target (s/fit)</th><th>FLAML</th><th>Stack</th><th>Vote</th></tr></thead><tbody>
+<tr class="start">
+<th rowspan="3">phoneme</th><td rowspan="3">AUC ↑</td>
+<td>1×</td><td>0.4</td>
+<td class="single">0.925807</td>
+<td>0.892367</td>
+<td>0.892099</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td class="single">0.940460</td>
+<td>0.925417</td>
+<td>0.923528</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td class="single">0.956549</td>
+<td>0.952669</td>
+<td>0.949538</td>
+</tr>
+<tr class="start">
+<th rowspan="3">PhishingWebsites</th><td rowspan="3">AUC ↑</td>
+<td>1×†</td><td>0.7</td>
+<td class="single">0.985550</td>
+<td>0.984641</td>
+<td>0.980558</td>
+</tr>
+<tr>
+<td>2×</td><td>1.4</td>
+<td class="single">0.992032</td>
+<td>0.989475</td>
+<td>0.989142</td>
+</tr>
+<tr>
+<td>4×</td><td>2.8</td>
+<td class="single">0.996270</td>
+<td>0.995069</td>
+<td>0.995081</td>
+</tr>
+<tr class="start">
+<th rowspan="3">bank-marketing</th><td rowspan="3">AUC ↑</td>
+<td>1×†</td><td>2.0</td>
+<td class="single">0.921054</td>
+<td>0.908985</td>
+<td>0.915848</td>
+</tr>
+<tr>
+<td>2×</td><td>4.0</td>
+<td>0.925270</td>
+<td>0.918541</td>
+<td class="vote">0.927873</td>
+</tr>
+<tr>
+<td>4×</td><td>8.0</td>
+<td>0.932185</td>
+<td>0.927686</td>
+<td class="vote">0.933154</td>
+</tr>
+<tr class="start">
+<th rowspan="3">eucalyptus</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>0.4</td>
+<td class="single">0.844865</td>
+<td>0.853177</td>
+<td>0.950455</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td>0.826945</td>
+<td class="stack">0.769164</td>
+<td>0.803433</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td>0.903881</td>
+<td class="stack">0.727752</td>
+<td>0.744163</td>
+</tr>
+<tr class="start">
+<th rowspan="3">GesturePhaseSegmentationProcessed</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>1.5</td>
+<td class="single">1.140897</td>
+<td>1.187299</td>
+<td>1.190365</td>
+</tr>
+<tr>
+<td>2×</td><td>3.0</td>
+<td>1.101935</td>
+<td>1.133531</td>
+<td class="vote">1.079375</td>
+</tr>
+<tr>
+<td>4×</td><td>6.0</td>
+<td>1.002393</td>
+<td>1.030804</td>
+<td class="vote">0.968531</td>
+</tr>
+<tr class="start">
+<th rowspan="3">jungle_chess_2pcs_raw_endgame_complete</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>1.3</td>
+<td class="single">0.428263</td>
+<td>0.590602</td>
+<td>0.549600</td>
+</tr>
+<tr>
+<td>2×</td><td>2.6</td>
+<td class="single">0.297687</td>
+<td>0.397391</td>
+<td>0.397501</td>
+</tr>
+<tr>
+<td>4×</td><td>5.2</td>
+<td class="single">0.253097</td>
+<td>0.310201</td>
+<td>0.271411</td>
+</tr>
+<tr class="start">
+<th rowspan="3">Moneyball</th><td rowspan="3">RMSE ↓</td>
+<td>1×†</td><td>0.4</td>
+<td>27.031261</td>
+<td>28.897833</td>
+<td class="vote">25.830588</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td>26.228902</td>
+<td>25.462624</td>
+<td class="vote">24.656627</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td>24.602748</td>
+<td>24.113184</td>
+<td class="vote">23.594750</td>
+</tr>
+<tr class="start">
+<th rowspan="3">elevators</th><td rowspan="3">RMSE ↓</td>
+<td>1×</td><td>1.1</td>
+<td class="single">0.003482</td>
+<td>0.004069</td>
+<td>0.003510</td>
+</tr>
+<tr>
+<td>2×</td><td>2.2</td>
+<td>0.003021</td>
+<td>0.003274</td>
+<td class="vote">0.002978</td>
+</tr>
+<tr>
+<td>4×</td><td>4.4</td>
+<td>0.002776</td>
+<td>0.002771</td>
+<td class="vote">0.002603</td>
+</tr>
+<tr class="start">
+<th rowspan="3">diamonds</th><td rowspan="3">RMSE ↓</td>
+<td>1×†</td><td>2.9</td>
+<td>667.065970</td>
+<td>972.418784</td>
+<td class="vote">657.118582</td>
+</tr>
+<tr>
+<td>2×</td><td>5.8</td>
+<td>586.001945</td>
+<td>698.896354</td>
+<td class="vote">565.731169</td>
+</tr>
+<tr>
+<td>4×</td><td>11.6</td>
+<td>564.702441</td>
+<td>584.645560</td>
+<td class="vote">538.819542</td>
+</tr>
+</tbody></table></section><section class="seed42" aria-label="Seed 42">
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="598" viewBox="0 0 970 598" role="img">
+<title>Best method on each dataset by training budget. Search seed 42.</title>
+<rect width="100%" height="100%" rx="14" fill="#f7f9fc"/>
+<g font-family="system-ui, sans-serif" fill="#1c3247" font-size="15">
+<text x="24" y="40" font-weight="700" font-size="23">Best method by training budget</text>
+<text x="24" y="69">Search seed 42 · Ten official folds · Each cell shows the best mean test score</text>
+<text x="24" y="108" font-weight="600">OpenML task</text>
+<text x="225" y="108" text-anchor="end">Rows</text>
+<text x="244" y="108">Metric</text>
+<text x="437" y="108" font-weight="700" text-anchor="middle">1× budget</text>
+<text x="642" y="108" font-weight="700" text-anchor="middle">2× budget</text>
+<text x="847" y="108" font-weight="700" text-anchor="middle">4× budget</text>
+<text x="24" y="149" font-weight="600">phoneme</text>
+<text x="225" y="149" text-anchor="end">5,404</text>
+<text x="244" y="149">AUC ↑</text>
+<rect x="340" y="124" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="149" font-weight="700" fill="#275492">FLAML</text>
+<text x="521" y="149" text-anchor="end" fill="#275492">0.92019</text>
+<rect x="545" y="124" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="149" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="149" text-anchor="end" fill="#275492">0.94045</text>
+<rect x="750" y="124" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="149" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="149" text-anchor="end" fill="#275492">0.95685</text>
+<text x="24" y="197" font-weight="600">PhishingWebsites</text>
+<text x="225" y="197" text-anchor="end">11,055</text>
+<text x="244" y="197">AUC ↑</text>
+<rect x="340" y="172" width="194" height="40" rx="5" fill="#faecdf"/>
+<text x="351" y="197" font-weight="700" fill="#a44920">Stack†</text>
+<text x="521" y="197" text-anchor="end" fill="#a44920">0.98454</text>
+<rect x="545" y="172" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="197" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="197" text-anchor="end" fill="#275492">0.99177</text>
+<rect x="750" y="172" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="197" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="197" text-anchor="end" fill="#275492">0.99630</text>
+<text x="24" y="245" font-weight="600">bank-marketing</text>
+<text x="225" y="245" text-anchor="end">45,211</text>
+<text x="244" y="245">AUC ↑</text>
+<rect x="340" y="220" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="245" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="245" text-anchor="end" fill="#275492">0.92224</text>
+<rect x="545" y="220" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="245" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="245" text-anchor="end" fill="#006950">0.92756</text>
+<rect x="750" y="220" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="245" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="245" text-anchor="end" fill="#006950">0.93337</text>
+<path d="M24 264H946" stroke="#b8c5d0"/>
+<text x="24" y="293" font-weight="600">eucalyptus</text>
+<text x="225" y="293" text-anchor="end">736</text>
+<text x="244" y="293">Log loss ↓</text>
+<rect x="340" y="268" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="293" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="293" text-anchor="end" fill="#275492">0.81215</text>
+<rect x="545" y="268" width="194" height="40" rx="5" fill="#faecdf"/>
+<text x="556" y="293" font-weight="700" fill="#a44920">Stack</text>
+<text x="726" y="293" text-anchor="end" fill="#a44920">0.76821</text>
+<rect x="750" y="268" width="194" height="40" rx="5" fill="#faecdf"/>
+<text x="761" y="293" font-weight="700" fill="#a44920">Stack</text>
+<text x="931" y="293" text-anchor="end" fill="#a44920">0.72935</text>
+<text x="24" y="341" font-weight="600">Gesture phase</text>
+<text x="225" y="341" text-anchor="end">9,873</text>
+<text x="244" y="341">Log loss ↓</text>
+<rect x="340" y="316" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="341" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="341" text-anchor="end" fill="#275492">1.15577</text>
+<rect x="545" y="316" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="341" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="341" text-anchor="end" fill="#006950">1.07141</text>
+<rect x="750" y="316" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="341" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="341" text-anchor="end" fill="#006950">0.96592</text>
+<text x="24" y="389" font-weight="600">Jungle chess</text>
+<text x="225" y="389" text-anchor="end">44,819</text>
+<text x="244" y="389">Log loss ↓</text>
+<rect x="340" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="389" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="389" text-anchor="end" fill="#275492">0.40770</text>
+<rect x="545" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="389" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="389" text-anchor="end" fill="#275492">0.27651</text>
+<rect x="750" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="389" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="389" text-anchor="end" fill="#275492">0.25174</text>
+<path d="M24 408H946" stroke="#b8c5d0"/>
+<text x="24" y="437" font-weight="600">Moneyball</text>
+<text x="225" y="437" text-anchor="end">1,232</text>
+<text x="244" y="437">RMSE ↓</text>
+<rect x="340" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="351" y="437" font-weight="700" fill="#006950">Vote†</text>
+<text x="521" y="437" text-anchor="end" fill="#006950">25.79675</text>
+<rect x="545" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="437" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="437" text-anchor="end" fill="#006950">24.72614</text>
+<rect x="750" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="437" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="437" text-anchor="end" fill="#006950">24.25751</text>
+<text x="24" y="485" font-weight="600">elevators</text>
+<text x="225" y="485" text-anchor="end">16,599</text>
+<text x="244" y="485">RMSE ↓</text>
+<rect x="340" y="460" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="485" font-weight="700" fill="#275492">FLAML</text>
+<text x="521" y="485" text-anchor="end" fill="#275492">0.00358</text>
+<rect x="545" y="460" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="485" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="485" text-anchor="end" fill="#006950">0.00297</text>
+<rect x="750" y="460" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="485" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="485" text-anchor="end" fill="#006950">0.00258</text>
+<text x="24" y="533" font-weight="600">diamonds</text>
+<text x="225" y="533" text-anchor="end">53,940</text>
+<text x="244" y="533">RMSE ↓</text>
+<rect x="340" y="508" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="351" y="533" font-weight="700" fill="#006950">Vote†</text>
+<text x="521" y="533" text-anchor="end" fill="#006950">658.61</text>
+<rect x="545" y="508" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="533" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="533" text-anchor="end" fill="#006950">577.92</text>
+<rect x="750" y="508" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="533" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="533" text-anchor="end" fill="#006950">537.84</text>
+<text x="24" y="580" fill="#50657b" font-size="14">Budgets scale each task’s base time. ↑ Higher is better. ↓ Lower is better. † Total fit times differ by more than 5%.</text>
+</g>
+</svg>
+
+<h2>All three scores</h2><table><thead><tr><th>Dataset</th><th>Metric</th><th>Budget</th><th>Target (s/fit)</th><th>FLAML</th><th>Stack</th><th>Vote</th></tr></thead><tbody>
+<tr class="start">
+<th rowspan="3">phoneme</th><td rowspan="3">AUC ↑</td>
+<td>1×</td><td>0.4</td>
+<td class="single">0.920194</td>
+<td>0.889671</td>
+<td>0.884727</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td class="single">0.940450</td>
+<td>0.924933</td>
+<td>0.918012</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td class="single">0.956848</td>
+<td>0.953219</td>
+<td>0.946389</td>
+</tr>
+<tr class="start">
+<th rowspan="3">PhishingWebsites</th><td rowspan="3">AUC ↑</td>
+<td>1×†</td><td>0.7</td>
+<td>0.981944</td>
+<td class="stack">0.984540</td>
+<td>0.978618</td>
+</tr>
+<tr>
+<td>2×</td><td>1.4</td>
+<td class="single">0.991766</td>
+<td>0.988814</td>
+<td>0.987125</td>
+</tr>
+<tr>
+<td>4×</td><td>2.8</td>
+<td class="single">0.996302</td>
+<td>0.994531</td>
+<td>0.993677</td>
+</tr>
+<tr class="start">
+<th rowspan="3">bank-marketing</th><td rowspan="3">AUC ↑</td>
+<td>1×†</td><td>2.0</td>
+<td class="single">0.922242</td>
+<td>0.904753</td>
+<td>0.912163</td>
+</tr>
+<tr>
+<td>2×</td><td>4.0</td>
+<td>0.923894</td>
+<td>0.917933</td>
+<td class="vote">0.927557</td>
+</tr>
+<tr>
+<td>4×</td><td>8.0</td>
+<td>0.929005</td>
+<td>0.927896</td>
+<td class="vote">0.933371</td>
+</tr>
+<tr class="start">
+<th rowspan="3">eucalyptus</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>0.4</td>
+<td class="single">0.812152</td>
+<td>0.850388</td>
+<td>0.903038</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td>0.832695</td>
+<td class="stack">0.768214</td>
+<td>0.793379</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td>1.000451</td>
+<td class="stack">0.729354</td>
+<td>0.758604</td>
+</tr>
+<tr class="start">
+<th rowspan="3">GesturePhaseSegmentationProcessed</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>1.5</td>
+<td class="single">1.155773</td>
+<td>1.185404</td>
+<td>1.224272</td>
+</tr>
+<tr>
+<td>2×</td><td>3.0</td>
+<td>1.112958</td>
+<td>1.130743</td>
+<td class="vote">1.071411</td>
+</tr>
+<tr>
+<td>4×</td><td>6.0</td>
+<td>1.070915</td>
+<td>1.059838</td>
+<td class="vote">0.965917</td>
+</tr>
+<tr class="start">
+<th rowspan="3">jungle_chess_2pcs_raw_endgame_complete</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>1.3</td>
+<td class="single">0.407702</td>
+<td>0.609099</td>
+<td>0.642199</td>
+</tr>
+<tr>
+<td>2×</td><td>2.6</td>
+<td class="single">0.276506</td>
+<td>0.391514</td>
+<td>0.355346</td>
+</tr>
+<tr>
+<td>4×</td><td>5.2</td>
+<td class="single">0.251740</td>
+<td>0.311126</td>
+<td>0.257072</td>
+</tr>
+<tr class="start">
+<th rowspan="3">Moneyball</th><td rowspan="3">RMSE ↓</td>
+<td>1×†</td><td>0.4</td>
+<td>27.411772</td>
+<td>28.932587</td>
+<td class="vote">25.796749</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td>26.616412</td>
+<td>25.566265</td>
+<td class="vote">24.726139</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td>24.856903</td>
+<td>24.700286</td>
+<td class="vote">24.257505</td>
+</tr>
+<tr class="start">
+<th rowspan="3">elevators</th><td rowspan="3">RMSE ↓</td>
+<td>1×</td><td>1.1</td>
+<td class="single">0.003582</td>
+<td>0.004105</td>
+<td>0.003660</td>
+</tr>
+<tr>
+<td>2×</td><td>2.2</td>
+<td>0.003067</td>
+<td>0.003349</td>
+<td class="vote">0.002969</td>
+</tr>
+<tr>
+<td>4×</td><td>4.4</td>
+<td>0.002868</td>
+<td>0.002789</td>
+<td class="vote">0.002584</td>
+</tr>
+<tr class="start">
+<th rowspan="3">diamonds</th><td rowspan="3">RMSE ↓</td>
+<td>1×†</td><td>2.9</td>
+<td>689.696882</td>
+<td>954.058840</td>
+<td class="vote">658.607048</td>
+</tr>
+<tr>
+<td>2×</td><td>5.8</td>
+<td>610.183386</td>
+<td>719.806658</td>
+<td class="vote">577.923689</td>
+</tr>
+<tr>
+<td>4×</td><td>11.6</td>
+<td>562.948859</td>
+<td>587.108649</td>
+<td class="vote">537.844143</td>
+</tr>
+</tbody></table></section><section class="seed137" aria-label="Seed 137">
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="598" viewBox="0 0 970 598" role="img">
+<title>Best method on each dataset by training budget. Search seed 137.</title>
+<rect width="100%" height="100%" rx="14" fill="#f7f9fc"/>
+<g font-family="system-ui, sans-serif" fill="#1c3247" font-size="15">
+<text x="24" y="40" font-weight="700" font-size="23">Best method by training budget</text>
+<text x="24" y="69">Search seed 137 · Ten official folds · Each cell shows the best mean test score</text>
+<text x="24" y="108" font-weight="600">OpenML task</text>
+<text x="225" y="108" text-anchor="end">Rows</text>
+<text x="244" y="108">Metric</text>
+<text x="437" y="108" font-weight="700" text-anchor="middle">1× budget</text>
+<text x="642" y="108" font-weight="700" text-anchor="middle">2× budget</text>
+<text x="847" y="108" font-weight="700" text-anchor="middle">4× budget</text>
+<text x="24" y="149" font-weight="600">phoneme</text>
+<text x="225" y="149" text-anchor="end">5,404</text>
+<text x="244" y="149">AUC ↑</text>
+<rect x="340" y="124" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="149" font-weight="700" fill="#275492">FLAML</text>
+<text x="521" y="149" text-anchor="end" fill="#275492">0.91673</text>
+<rect x="545" y="124" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="149" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="149" text-anchor="end" fill="#275492">0.93578</text>
+<rect x="750" y="124" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="149" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="149" text-anchor="end" fill="#275492">0.95768</text>
+<text x="24" y="197" font-weight="600">PhishingWebsites</text>
+<text x="225" y="197" text-anchor="end">11,055</text>
+<text x="244" y="197">AUC ↑</text>
+<rect x="340" y="172" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="197" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="197" text-anchor="end" fill="#275492">0.98667</text>
+<rect x="545" y="172" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="197" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="197" text-anchor="end" fill="#275492">0.98987</text>
+<rect x="750" y="172" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="197" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="197" text-anchor="end" fill="#275492">0.99584</text>
+<text x="24" y="245" font-weight="600">bank-marketing</text>
+<text x="225" y="245" text-anchor="end">45,211</text>
+<text x="244" y="245">AUC ↑</text>
+<rect x="340" y="220" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="245" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="245" text-anchor="end" fill="#275492">0.92355</text>
+<rect x="545" y="220" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="245" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="245" text-anchor="end" fill="#275492">0.92954</text>
+<rect x="750" y="220" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="245" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="245" text-anchor="end" fill="#275492">0.93464</text>
+<path d="M24 264H946" stroke="#b8c5d0"/>
+<text x="24" y="293" font-weight="600">eucalyptus</text>
+<text x="225" y="293" text-anchor="end">736</text>
+<text x="244" y="293">Log loss ↓</text>
+<rect x="340" y="268" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="293" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="293" text-anchor="end" fill="#275492">0.84721</text>
+<rect x="545" y="268" width="194" height="40" rx="5" fill="#faecdf"/>
+<text x="556" y="293" font-weight="700" fill="#a44920">Stack</text>
+<text x="726" y="293" text-anchor="end" fill="#a44920">0.76072</text>
+<rect x="750" y="268" width="194" height="40" rx="5" fill="#faecdf"/>
+<text x="761" y="293" font-weight="700" fill="#a44920">Stack</text>
+<text x="931" y="293" text-anchor="end" fill="#a44920">0.72749</text>
+<text x="24" y="341" font-weight="600">Gesture phase</text>
+<text x="225" y="341" text-anchor="end">9,873</text>
+<text x="244" y="341">Log loss ↓</text>
+<rect x="340" y="316" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="341" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="341" text-anchor="end" fill="#275492">1.10413</text>
+<rect x="545" y="316" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="341" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="341" text-anchor="end" fill="#275492">1.09132</text>
+<rect x="750" y="316" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="341" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="341" text-anchor="end" fill="#006950">0.95723</text>
+<text x="24" y="389" font-weight="600">Jungle chess</text>
+<text x="225" y="389" text-anchor="end">44,819</text>
+<text x="244" y="389">Log loss ↓</text>
+<rect x="340" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="389" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="389" text-anchor="end" fill="#275492">0.45078</text>
+<rect x="545" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="389" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="389" text-anchor="end" fill="#275492">0.25929</text>
+<rect x="750" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="389" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="389" text-anchor="end" fill="#275492">0.24904</text>
+<path d="M24 408H946" stroke="#b8c5d0"/>
+<text x="24" y="437" font-weight="600">Moneyball</text>
+<text x="225" y="437" text-anchor="end">1,232</text>
+<text x="244" y="437">RMSE ↓</text>
+<rect x="340" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="351" y="437" font-weight="700" fill="#006950">Vote†</text>
+<text x="521" y="437" text-anchor="end" fill="#006950">26.40309</text>
+<rect x="545" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="437" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="437" text-anchor="end" fill="#006950">24.88014</text>
+<rect x="750" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="437" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="437" text-anchor="end" fill="#006950">23.22330</text>
+<text x="24" y="485" font-weight="600">elevators</text>
+<text x="225" y="485" text-anchor="end">16,599</text>
+<text x="244" y="485">RMSE ↓</text>
+<rect x="340" y="460" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="485" font-weight="700" fill="#275492">FLAML</text>
+<text x="521" y="485" text-anchor="end" fill="#275492">0.00353</text>
+<rect x="545" y="460" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="485" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="485" text-anchor="end" fill="#275492">0.00303</text>
+<rect x="750" y="460" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="485" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="485" text-anchor="end" fill="#006950">0.00252</text>
+<text x="24" y="533" font-weight="600">diamonds</text>
+<text x="225" y="533" text-anchor="end">53,940</text>
+<text x="244" y="533">RMSE ↓</text>
+<rect x="340" y="508" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="351" y="533" font-weight="700" fill="#006950">Vote†</text>
+<text x="521" y="533" text-anchor="end" fill="#006950">706.63</text>
+<rect x="545" y="508" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="533" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="533" text-anchor="end" fill="#006950">559.53</text>
+<rect x="750" y="508" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="533" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="533" text-anchor="end" fill="#006950">543.76</text>
+<text x="24" y="580" fill="#50657b" font-size="14">Budgets scale each task’s base time. ↑ Higher is better. ↓ Lower is better. † Total fit times differ by more than 5%.</text>
+</g>
+</svg>
+
+<h2>All three scores</h2><table><thead><tr><th>Dataset</th><th>Metric</th><th>Budget</th><th>Target (s/fit)</th><th>FLAML</th><th>Stack</th><th>Vote</th></tr></thead><tbody>
+<tr class="start">
+<th rowspan="3">phoneme</th><td rowspan="3">AUC ↑</td>
+<td>1×</td><td>0.4</td>
+<td class="single">0.916727</td>
+<td>0.884423</td>
+<td>0.881069</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td class="single">0.935783</td>
+<td>0.915757</td>
+<td>0.916228</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td class="single">0.957681</td>
+<td>0.948012</td>
+<td>0.946827</td>
+</tr>
+<tr class="start">
+<th rowspan="3">PhishingWebsites</th><td rowspan="3">AUC ↑</td>
+<td>1×†</td><td>0.7</td>
+<td class="single">0.986674</td>
+<td>0.985537</td>
+<td>0.981662</td>
+</tr>
+<tr>
+<td>2×</td><td>1.4</td>
+<td class="single">0.989873</td>
+<td>0.987531</td>
+<td>0.986833</td>
+</tr>
+<tr>
+<td>4×</td><td>2.8</td>
+<td class="single">0.995839</td>
+<td>0.994153</td>
+<td>0.994538</td>
+</tr>
+<tr class="start">
+<th rowspan="3">bank-marketing</th><td rowspan="3">AUC ↑</td>
+<td>1×†</td><td>2.0</td>
+<td class="single">0.923554</td>
+<td>0.911464</td>
+<td>0.916953</td>
+</tr>
+<tr>
+<td>2×</td><td>4.0</td>
+<td class="single">0.929538</td>
+<td>0.917077</td>
+<td>0.927550</td>
+</tr>
+<tr>
+<td>4×</td><td>8.0</td>
+<td class="single">0.934636</td>
+<td>0.927150</td>
+<td>0.934456</td>
+</tr>
+<tr class="start">
+<th rowspan="3">eucalyptus</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>0.4</td>
+<td class="single">0.847210</td>
+<td>0.875911</td>
+<td>1.016216</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td>0.846218</td>
+<td class="stack">0.760722</td>
+<td>0.835124</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td>0.771805</td>
+<td class="stack">0.727493</td>
+<td>0.738143</td>
+</tr>
+<tr class="start">
+<th rowspan="3">GesturePhaseSegmentationProcessed</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>1.5</td>
+<td class="single">1.104127</td>
+<td>1.179613</td>
+<td>1.173293</td>
+</tr>
+<tr>
+<td>2×</td><td>3.0</td>
+<td class="single">1.091320</td>
+<td>1.139961</td>
+<td>1.099676</td>
+</tr>
+<tr>
+<td>4×</td><td>6.0</td>
+<td>1.020245</td>
+<td>1.049521</td>
+<td class="vote">0.957225</td>
+</tr>
+<tr class="start">
+<th rowspan="3">jungle_chess_2pcs_raw_endgame_complete</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>1.3</td>
+<td class="single">0.450783</td>
+<td>0.577705</td>
+<td>0.457612</td>
+</tr>
+<tr>
+<td>2×</td><td>2.6</td>
+<td class="single">0.259292</td>
+<td>0.399136</td>
+<td>0.449707</td>
+</tr>
+<tr>
+<td>4×</td><td>5.2</td>
+<td class="single">0.249042</td>
+<td>0.295314</td>
+<td>0.250595</td>
+</tr>
+<tr class="start">
+<th rowspan="3">Moneyball</th><td rowspan="3">RMSE ↓</td>
+<td>1×†</td><td>0.4</td>
+<td>27.197279</td>
+<td>28.935570</td>
+<td class="vote">26.403091</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td>25.410876</td>
+<td>25.678454</td>
+<td class="vote">24.880143</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td>24.532956</td>
+<td>24.181054</td>
+<td class="vote">23.223298</td>
+</tr>
+<tr class="start">
+<th rowspan="3">elevators</th><td rowspan="3">RMSE ↓</td>
+<td>1×</td><td>1.1</td>
+<td class="single">0.003532</td>
+<td>0.004218</td>
+<td>0.003558</td>
+</tr>
+<tr>
+<td>2×</td><td>2.2</td>
+<td class="single">0.003026</td>
+<td>0.003298</td>
+<td>0.003050</td>
+</tr>
+<tr>
+<td>4×</td><td>4.4</td>
+<td>0.002661</td>
+<td>0.002720</td>
+<td class="vote">0.002519</td>
+</tr>
+<tr class="start">
+<th rowspan="3">diamonds</th><td rowspan="3">RMSE ↓</td>
+<td>1×†</td><td>2.9</td>
+<td>710.731015</td>
+<td>911.242555</td>
+<td class="vote">706.629735</td>
+</tr>
+<tr>
+<td>2×</td><td>5.8</td>
+<td>572.468669</td>
+<td>741.413192</td>
+<td class="vote">559.532259</td>
+</tr>
+<tr>
+<td>4×</td><td>11.6</td>
+<td>560.114844</td>
+<td>602.302280</td>
+<td class="vote">543.760061</td>
+</tr>
+</tbody></table></section><section class="seed2026" aria-label="Seed 2026">
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="598" viewBox="0 0 970 598" role="img">
+<title>Best method on each dataset by training budget. Search seed 2026.</title>
+<rect width="100%" height="100%" rx="14" fill="#f7f9fc"/>
+<g font-family="system-ui, sans-serif" fill="#1c3247" font-size="15">
+<text x="24" y="40" font-weight="700" font-size="23">Best method by training budget</text>
+<text x="24" y="69">Search seed 2026 · Ten official folds · Each cell shows the best mean test score</text>
+<text x="24" y="108" font-weight="600">OpenML task</text>
+<text x="225" y="108" text-anchor="end">Rows</text>
+<text x="244" y="108">Metric</text>
+<text x="437" y="108" font-weight="700" text-anchor="middle">1× budget</text>
+<text x="642" y="108" font-weight="700" text-anchor="middle">2× budget</text>
+<text x="847" y="108" font-weight="700" text-anchor="middle">4× budget</text>
+<text x="24" y="149" font-weight="600">phoneme</text>
+<text x="225" y="149" text-anchor="end">5,404</text>
+<text x="244" y="149">AUC ↑</text>
+<rect x="340" y="124" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="149" font-weight="700" fill="#275492">FLAML</text>
+<text x="521" y="149" text-anchor="end" fill="#275492">0.94050</text>
+<rect x="545" y="124" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="149" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="149" text-anchor="end" fill="#275492">0.94515</text>
+<rect x="750" y="124" width="194" height="40" rx="5" fill="#faecdf"/>
+<text x="761" y="149" font-weight="700" fill="#a44920">Stack</text>
+<text x="931" y="149" text-anchor="end" fill="#a44920">0.95678</text>
+<text x="24" y="197" font-weight="600">PhishingWebsites</text>
+<text x="225" y="197" text-anchor="end">11,055</text>
+<text x="244" y="197">AUC ↑</text>
+<rect x="340" y="172" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="197" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="197" text-anchor="end" fill="#275492">0.98803</text>
+<rect x="545" y="172" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="197" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="197" text-anchor="end" fill="#275492">0.99446</text>
+<rect x="750" y="172" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="197" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="197" text-anchor="end" fill="#006950">0.99703</text>
+<text x="24" y="245" font-weight="600">bank-marketing</text>
+<text x="225" y="245" text-anchor="end">45,211</text>
+<text x="244" y="245">AUC ↑</text>
+<rect x="340" y="220" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="351" y="245" font-weight="700" fill="#006950">Vote†</text>
+<text x="521" y="245" text-anchor="end" fill="#006950">0.91843</text>
+<rect x="545" y="220" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="245" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="245" text-anchor="end" fill="#006950">0.92851</text>
+<rect x="750" y="220" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="245" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="245" text-anchor="end" fill="#275492">0.93292</text>
+<path d="M24 264H946" stroke="#b8c5d0"/>
+<text x="24" y="293" font-weight="600">eucalyptus</text>
+<text x="225" y="293" text-anchor="end">736</text>
+<text x="244" y="293">Log loss ↓</text>
+<rect x="340" y="268" width="194" height="40" rx="5" fill="#faecdf"/>
+<text x="351" y="293" font-weight="700" fill="#a44920">Stack†</text>
+<text x="521" y="293" text-anchor="end" fill="#a44920">0.83323</text>
+<rect x="545" y="268" width="194" height="40" rx="5" fill="#faecdf"/>
+<text x="556" y="293" font-weight="700" fill="#a44920">Stack</text>
+<text x="726" y="293" text-anchor="end" fill="#a44920">0.77856</text>
+<rect x="750" y="268" width="194" height="40" rx="5" fill="#faecdf"/>
+<text x="761" y="293" font-weight="700" fill="#a44920">Stack</text>
+<text x="931" y="293" text-anchor="end" fill="#a44920">0.72641</text>
+<text x="24" y="341" font-weight="600">Gesture phase</text>
+<text x="225" y="341" text-anchor="end">9,873</text>
+<text x="244" y="341">Log loss ↓</text>
+<rect x="340" y="316" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="341" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="341" text-anchor="end" fill="#275492">1.16279</text>
+<rect x="545" y="316" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="341" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="341" text-anchor="end" fill="#006950">1.06704</text>
+<rect x="750" y="316" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="341" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="341" text-anchor="end" fill="#275492">0.91602</text>
+<text x="24" y="389" font-weight="600">Jungle chess</text>
+<text x="225" y="389" text-anchor="end">44,819</text>
+<text x="244" y="389">Log loss ↓</text>
+<rect x="340" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="389" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="389" text-anchor="end" fill="#275492">0.42630</text>
+<rect x="545" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="556" y="389" font-weight="700" fill="#275492">FLAML</text>
+<text x="726" y="389" text-anchor="end" fill="#275492">0.35726</text>
+<rect x="750" y="364" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="761" y="389" font-weight="700" fill="#275492">FLAML</text>
+<text x="931" y="389" text-anchor="end" fill="#275492">0.25851</text>
+<path d="M24 408H946" stroke="#b8c5d0"/>
+<text x="24" y="437" font-weight="600">Moneyball</text>
+<text x="225" y="437" text-anchor="end">1,232</text>
+<text x="244" y="437">RMSE ↓</text>
+<rect x="340" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="351" y="437" font-weight="700" fill="#006950">Vote†</text>
+<text x="521" y="437" text-anchor="end" fill="#006950">25.29192</text>
+<rect x="545" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="437" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="437" text-anchor="end" fill="#006950">24.36360</text>
+<rect x="750" y="412" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="437" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="437" text-anchor="end" fill="#006950">23.30345</text>
+<text x="24" y="485" font-weight="600">elevators</text>
+<text x="225" y="485" text-anchor="end">16,599</text>
+<text x="244" y="485">RMSE ↓</text>
+<rect x="340" y="460" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="351" y="485" font-weight="700" fill="#006950">Vote</text>
+<text x="521" y="485" text-anchor="end" fill="#006950">0.00331</text>
+<rect x="545" y="460" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="485" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="485" text-anchor="end" fill="#006950">0.00291</text>
+<rect x="750" y="460" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="485" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="485" text-anchor="end" fill="#006950">0.00271</text>
+<text x="24" y="533" font-weight="600">diamonds</text>
+<text x="225" y="533" text-anchor="end">53,940</text>
+<text x="244" y="533">RMSE ↓</text>
+<rect x="340" y="508" width="194" height="40" rx="5" fill="#e6eefb"/>
+<text x="351" y="533" font-weight="700" fill="#275492">FLAML†</text>
+<text x="521" y="533" text-anchor="end" fill="#275492">600.77</text>
+<rect x="545" y="508" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="556" y="533" font-weight="700" fill="#006950">Vote</text>
+<text x="726" y="533" text-anchor="end" fill="#006950">559.74</text>
+<rect x="750" y="508" width="194" height="40" rx="5" fill="#d9f3ea"/>
+<text x="761" y="533" font-weight="700" fill="#006950">Vote</text>
+<text x="931" y="533" text-anchor="end" fill="#006950">534.85</text>
+<text x="24" y="580" fill="#50657b" font-size="14">Budgets scale each task’s base time. ↑ Higher is better. ↓ Lower is better. † Total fit times differ by more than 5%.</text>
+</g>
+</svg>
+
+<h2>All three scores</h2><table><thead><tr><th>Dataset</th><th>Metric</th><th>Budget</th><th>Target (s/fit)</th><th>FLAML</th><th>Stack</th><th>Vote</th></tr></thead><tbody>
+<tr class="start">
+<th rowspan="3">phoneme</th><td rowspan="3">AUC ↑</td>
+<td>1×</td><td>0.4</td>
+<td class="single">0.940499</td>
+<td>0.903006</td>
+<td>0.910500</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td class="single">0.945147</td>
+<td>0.935562</td>
+<td>0.936344</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td>0.955118</td>
+<td class="stack">0.956777</td>
+<td>0.955398</td>
+</tr>
+<tr class="start">
+<th rowspan="3">PhishingWebsites</th><td rowspan="3">AUC ↑</td>
+<td>1×†</td><td>0.7</td>
+<td class="single">0.988032</td>
+<td>0.983846</td>
+<td>0.981393</td>
+</tr>
+<tr>
+<td>2×</td><td>1.4</td>
+<td class="single">0.994456</td>
+<td>0.992080</td>
+<td>0.993468</td>
+</tr>
+<tr>
+<td>4×</td><td>2.8</td>
+<td>0.996671</td>
+<td>0.996523</td>
+<td class="vote">0.997029</td>
+</tr>
+<tr class="start">
+<th rowspan="3">bank-marketing</th><td rowspan="3">AUC ↑</td>
+<td>1×†</td><td>2.0</td>
+<td>0.917366</td>
+<td>0.910738</td>
+<td class="vote">0.918429</td>
+</tr>
+<tr>
+<td>2×</td><td>4.0</td>
+<td>0.922379</td>
+<td>0.920614</td>
+<td class="vote">0.928512</td>
+</tr>
+<tr>
+<td>4×</td><td>8.0</td>
+<td class="single">0.932915</td>
+<td>0.928013</td>
+<td>0.931635</td>
+</tr>
+<tr class="start">
+<th rowspan="3">eucalyptus</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>0.4</td>
+<td>0.875234</td>
+<td class="stack">0.833233</td>
+<td>0.932111</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td>0.801922</td>
+<td class="stack">0.778557</td>
+<td>0.781794</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td>0.939389</td>
+<td class="stack">0.726410</td>
+<td>0.735741</td>
+</tr>
+<tr class="start">
+<th rowspan="3">GesturePhaseSegmentationProcessed</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>1.5</td>
+<td class="single">1.162791</td>
+<td>1.196880</td>
+<td>1.173532</td>
+</tr>
+<tr>
+<td>2×</td><td>3.0</td>
+<td>1.101528</td>
+<td>1.129891</td>
+<td class="vote">1.067039</td>
+</tr>
+<tr>
+<td>4×</td><td>6.0</td>
+<td class="single">0.916019</td>
+<td>0.983054</td>
+<td>0.982450</td>
+</tr>
+<tr class="start">
+<th rowspan="3">jungle_chess_2pcs_raw_endgame_complete</th><td rowspan="3">Log loss ↓</td>
+<td>1×†</td><td>1.3</td>
+<td class="single">0.426304</td>
+<td>0.585002</td>
+<td>0.548989</td>
+</tr>
+<tr>
+<td>2×</td><td>2.6</td>
+<td class="single">0.357262</td>
+<td>0.401523</td>
+<td>0.387450</td>
+</tr>
+<tr>
+<td>4×</td><td>5.2</td>
+<td class="single">0.258511</td>
+<td>0.324163</td>
+<td>0.306564</td>
+</tr>
+<tr class="start">
+<th rowspan="3">Moneyball</th><td rowspan="3">RMSE ↓</td>
+<td>1×†</td><td>0.4</td>
+<td>26.484731</td>
+<td>28.825341</td>
+<td class="vote">25.291925</td>
+</tr>
+<tr>
+<td>2×</td><td>0.8</td>
+<td>26.659419</td>
+<td>25.143153</td>
+<td class="vote">24.363599</td>
+</tr>
+<tr>
+<td>4×</td><td>1.6</td>
+<td>24.418385</td>
+<td>23.458212</td>
+<td class="vote">23.303446</td>
+</tr>
+<tr class="start">
+<th rowspan="3">elevators</th><td rowspan="3">RMSE ↓</td>
+<td>1×</td><td>1.1</td>
+<td>0.003333</td>
+<td>0.003883</td>
+<td class="vote">0.003312</td>
+</tr>
+<tr>
+<td>2×</td><td>2.2</td>
+<td>0.002969</td>
+<td>0.003173</td>
+<td class="vote">0.002914</td>
+</tr>
+<tr>
+<td>4×</td><td>4.4</td>
+<td>0.002798</td>
+<td>0.002803</td>
+<td class="vote">0.002706</td>
+</tr>
+<tr class="start">
+<th rowspan="3">diamonds</th><td rowspan="3">RMSE ↓</td>
+<td>1×†</td><td>2.9</td>
+<td class="single">600.770014</td>
+<td>1,051.954957</td>
+<td>606.118962</td>
+</tr>
+<tr>
+<td>2×</td><td>5.8</td>
+<td>575.353781</td>
+<td>635.469211</td>
+<td class="vote">559.737560</td>
+</tr>
+<tr>
+<td>4×</td><td>11.6</td>
+<td>571.043618</td>
+<td>564.525751</td>
+<td class="vote">534.854423</td>
+</tr>
+</tbody></table></section>
+<p>Scores average the ten official test folds. Bold values lead within 1e-10. All nine tasks are separate from the previous 20-task study.</p>
+</body></html>
