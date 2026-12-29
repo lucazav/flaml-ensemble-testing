@@ -1,0 +1,9 @@
+FLAML[automl] @ git+https://github.com/microsoft/FLAML.git@5f950e814dcd1773e0fe0d4383c32da13586cdcd
+numpy==2.6.0
+scipy==1.18.1
+pandas==3.1.2
+scikit-learn==1.10.0
+lightgbm==4.7.0
+xgboost==2.1.4
+joblib==1.6.0
+threadpoolctl==3.8.0
