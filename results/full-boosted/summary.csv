@@ -1,0 +1,2 @@
+case,selected_on_validation,runs,stacks_built,member_counts,membership_matches_rule,mean_selection_accuracy,mean_test_accuracy,mean_test_macro_f1,mean_test_log_loss,mean_test_delta_vs_best_single_pp,mean_test_delta_vs_best_single_in_grid_pp,test_wins_vs_best_single,test_ties_vs_best_single,test_losses_vs_best_single,mean_fit_seconds
+four-boosted-meta-history-off,True,1,1,[4],True,0.8796666666666667,0.862,0.8608794809843381,0.3858272166293042,1.6599999999999948,1.6599999999999948,1,0,0,138.03043587000002

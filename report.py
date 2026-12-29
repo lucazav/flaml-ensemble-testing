@@ -100,6 +100,6 @@ def summarize(runs):
 
 def write_csv(path, cases):
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(cases[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(cases[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(cases)

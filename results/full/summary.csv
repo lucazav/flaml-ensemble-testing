@@ -1,0 +1,4 @@
+case,selected_on_validation,runs,stacks_built,member_counts,membership_matches_rule,mean_selection_accuracy,mean_test_accuracy,mean_test_macro_f1,mean_test_log_loss,mean_test_delta_vs_best_single_pp,mean_test_delta_vs_best_single_in_grid_pp,test_wins_vs_best_single,test_ties_vs_best_single,test_losses_vs_best_single,mean_fit_seconds
+four-off-history-off,False,1,0,[0],True,0.8643333333333333,0.8454,0.8443523352166954,0.4433227479457855,,,0,0,0,61.45612398100002
+four-default-history-off,True,1,1,[4],True,0.8748333333333334,0.8547,0.8539943527025089,0.408139825151299,0.9299999999999975,0.9299999999999975,1,0,0,175.41424396699995
+four-no-passthrough-history-off,False,1,1,[4],True,0.8728333333333333,0.8574,0.8567193381078522,0.41255996425300234,1.200000000000001,1.200000000000001,1,0,0,152.08994783700007
