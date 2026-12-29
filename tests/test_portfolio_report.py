@@ -25,6 +25,39 @@ def _pair(task, metric, fold=0, seed=42, **scores):
     }
 
 
+def test_time_breakdown_tracks_minimum_and_overruns_separately():
+    from benchmarks.portfolio_report import _task_diagnostics
+
+    rows = [
+        _pair(
+            1,
+            "roc_auc",
+            seed=seed,
+            nominal_seconds=3.0,
+            min_trials=9,
+            hybrid_trials=trials,
+            hybrid_search_seconds=search,
+            hybrid_post_seconds=final,
+            hybrid_seconds=search + final,
+            vote_trials=30,
+            vote_seconds=3.0,
+            hybrid=score,
+            vote=0.6,
+        )
+        for seed, trials, search, final, score in ((42, 9, 4.0, 1.0, 0.8), (137, 13, 1.0, 0.5, 0.4))
+    ]
+    entry = _task_diagnostics(rows)
+    assert entry["hybrid_at_minimum"] == 1
+    assert entry["hybrid_search_over_nominal"] == 1
+    assert entry["hybrid_trials"] == 11
+    assert entry["vote_trials"] == 30
+    assert entry["hybrid_mean_search"] == 2.5
+    assert entry["hybrid_mean_post"] == 0.75
+    assert entry["scores"]["hybrid"] == pytest.approx(0.6)
+    rows[0].update(hybrid_status="failed", hybrid=None)
+    assert _task_diagnostics(rows)["scores"]["hybrid"] is None
+
+
 def test_reporting_contract():
     rows = [
         _pair(1, "roc_auc", vote=0.595, hybrid=0.599),

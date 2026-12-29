@@ -34,7 +34,7 @@ LABELS = {
     "stack": "Stack",
     "vote": "Azure vote",
     "hybrid": "Hybrid",
-    "auto": "Azure automatic gate",
+    "auto": "Caruana automatic gate",
     "hybrid_single": "Hybrid’s single winner",
 }
 TASK_SPREAD = 0.05
@@ -223,6 +223,43 @@ def _spread(seconds):
     return max(seconds.values()) / min(seconds.values()) - 1
 
 
+def _task_diagnostics(rows):
+    """Keep the original allowance separate from time-account corrections."""
+    minimum = rows[0].get("min_trials")
+    successful = [row for row in rows if row["hybrid_status"] == "ok"]
+
+    def aggregate(method, field, statistic):
+        key = f"{method}_{field}"
+        values = [row[key] for row in rows if row[f"{method}_status"] == "ok" and row.get(key) is not None]
+        return statistic(values) if values else None
+
+    return {
+        "metric": rows[0]["metric"],
+        "scores": {
+            method: _fold_mean(rows, method, False)
+            if all(row[f"{method}_status"] == "ok" for row in rows)
+            else None
+            for method in METHODS
+        },
+        "nominal_seconds": rows[0].get("nominal_seconds"),
+        "min_trials": minimum,
+        "hybrid_successes": len(successful),
+        "hybrid_at_minimum": sum(row.get("hybrid_trials") == minimum for row in successful)
+        if minimum is not None
+        else None,
+        "hybrid_search_over_nominal": sum(
+            row["hybrid_search_seconds"] > row["nominal_seconds"]
+            for row in successful
+            if "hybrid_search_seconds" in row
+        ),
+        "hybrid_trials": aggregate("hybrid", "trials", median),
+        "vote_trials": aggregate("vote", "trials", median),
+        "hybrid_mean_search": aggregate("hybrid", "search_seconds", mean),
+        "hybrid_mean_post": aggregate("hybrid", "post_seconds", mean),
+        "vote_mean_fit": aggregate("vote", "seconds", mean),
+    }
+
+
 def _resources(tasks):
     per_task = []
     all_rows = []
@@ -248,6 +285,7 @@ def _resources(tasks):
                 "name": rows[0]["name"],
                 "seconds": seconds,
                 "spread": spread,
+                "diagnostics": _task_diagnostics(rows),
                 "hybrid_vote_spread": pair_spread,
                 "ratios": ratios,
                 "resources": {
@@ -767,6 +805,7 @@ def _paired_rows(raw):
                 "metric": block["metric"],
                 "name": block["name"],
                 "nominal_seconds": block["nominal_seconds"],
+                "min_trials": block["min_trials"],
             }
     paired = []
     for pair, models in sorted(groups.items()):
@@ -778,6 +817,7 @@ def _paired_rows(raw):
                     "name",
                     "metric",
                     "nominal_seconds",
+                    "min_trials",
                     "data_fingerprint",
                     "split_fingerprint",
                     "train_rows",
@@ -988,13 +1028,116 @@ def _primary_report(primary, decision):
         ]
     )
     matched = primary["hybrid_vote_timing_matched"]
+    resources = primary["resources"]
+    warm = resources["warm_latency_ratio"]["vote"]["median"]
     lines.extend(
         [
             f"The hybrid and Azure vote timing comparison covered {len(matched['tasks'])} datasets within 5%. The practical record on that subset was {_wtl(matched['practical'])}.",
             "",
+            (
+                f"The overall hybrid/vote fit spread was **{_pct(resources['hybrid_vote_spread'])}**. "
+                f"The median warm prediction time ratio was **{_num(warm, 3)}**. A ratio below one favors the hybrid."
+            ),
+            "",
+            "### Where the hybrid spent its time",
+            "",
+            (
+                "Each fit must finish at least nine trials before it can stop. Search includes preprocessing. "
+                "Finalization includes selection, full-data refits and cleanup. Fit times are means in seconds "
+                "over successful fits. Trial counts are medians. The last column compares search alone with "
+                "the nominal allowance before the controller adjusts for earlier fits."
+            ),
+            "",
+            *_time_table(resources["tasks"]),
         ]
     )
     return lines
+
+
+def _time_table(tasks):
+    rows = []
+    for task in tasks:
+        d = task["diagnostics"]
+        rows.append(
+            (
+                task["name"],
+                _num(d["nominal_seconds"], 2),
+                f"{_num(d['hybrid_trials'], 1)} / {_num(d['vote_trials'], 1)}",
+                f"{d['hybrid_at_minimum']}/{d['hybrid_successes']}",
+                _num(d["hybrid_mean_search"], 3),
+                _num(d["hybrid_mean_post"], 3),
+                _num(d["vote_mean_fit"], 3),
+                f"{d['hybrid_search_over_nominal']}/{d['hybrid_successes']}",
+            )
+        )
+    return _table(
+        (
+            "Dataset",
+            "Budget (s)",
+            "Trials hybrid / vote",
+            "Hybrid at minimum",
+            "Hybrid search (s)",
+            "Hybrid finalization (s)",
+            "Vote fit (s)",
+            "Hybrid search over budget",
+        ),
+        rows,
+    )
+
+
+def _task_report(summary):
+    lines = [
+        "# Tree portfolio results by dataset",
+        "",
+        "[Return to the study](REPORT.md) · [Paired cases](paired.csv)",
+        "",
+        (
+            "Scores average seeds within each official fold, then average the folds. Higher ROC AUC is better. "
+            "Lower log loss and RMSE are better. A missing score indicates an incomplete dataset block. "
+            "Timing spread is the ratio of the longer to shorter total fit time minus one. "
+            "The pair compares the hybrid with the local Azure-style vote."
+        ),
+        "",
+        (
+            "The timing tables show median trial counts and mean seconds per successful fit. "
+            "The last column counts searches that exceeded the nominal budget before any final refit, "
+            "independent of the timing corrections applied by the controller."
+        ),
+        "",
+    ]
+    for panel, levels in summary["panels"].items():
+        for level, cell in levels.items():
+            tasks = cell["resources"]["tasks"]
+            title = f"{panel.title()} panel" + (f" at {level}×" if level.isdigit() else "")
+            lines.extend(
+                [
+                    f"## {title}",
+                    "",
+                    *_table(
+                        (
+                            "Dataset",
+                            "Metric",
+                            *(LABELS[m] for m in METHODS),
+                            "Pair spread",
+                            "Four-method spread",
+                        ),
+                        (
+                            (
+                                t["name"],
+                                t["diagnostics"]["metric"],
+                                *(_num(t["diagnostics"]["scores"][m], 6) for m in METHODS),
+                                _pct(t["hybrid_vote_spread"]),
+                                _pct(t["spread"]),
+                            )
+                            for t in tasks
+                        ),
+                    ),
+                    f"The minimum is {tasks[0]['diagnostics']['min_trials']} trials per fit.",
+                    "",
+                    *_time_table(tasks),
+                ]
+            )
+    return "\n".join(lines)
 
 
 def _panel_report(panel, level, cell):
@@ -1120,6 +1263,12 @@ def render(summary):
         "# Matched-time FLAML tree portfolios",
         "",
         f"The audit verified {summary['fit_records']:,} fit records, including {len(summary['failures']):,} failed fits.",
+        "",
+        (
+            "Azure vote denotes the local Azure-style Caruana implementation on FLAML trials. "
+            "All four methods ran locally. W/T/L means wins, ties and losses for the first method in each comparison. "
+            "See [all dataset scores and fit times](TASKS.md)."
+        ),
         "",
     ]
     if primary:
@@ -1266,6 +1415,7 @@ def main(argv=None):
     summary["sha256"] = _digest(summary)
     _write_json(output / "summary.json", summary)
     (output / "REPORT.md").write_text(render(summary), encoding="utf-8")
+    (output / "TASKS.md").write_text(_task_report(summary), encoding="utf-8")
     print(f"Audited {summary['fit_records']} fits. Summary SHA-256 {summary['sha256']}")
     return 0
 
