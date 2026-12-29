@@ -2,6 +2,7 @@
 
 `CaruanaAutoML` trains a FLAML search once, saves held-out predictions from the trials and combines selected models by weighted voting. It supports binary classification, multiclass classification and single-output regression. The selector follows the public Azure AutoML tabular runtime. Training and inference run locally.
 
+- [External validation](results/validation/REPORT.md) compares the three procedures on nine new OpenML tasks with up to 53,940 rows. [Compare all budgets](results/validation/TABLES.md) or open the [interactive seed comparison](results/validation/explore.html) locally.
 - [Matched-time study](results/multiseed/REPORT.md) and [seed and timing tables](results/multiseed/TABLES.md) compare three training procedures on 20 datasets and three search seeds.
 - [Original 15-trial report](results/REPORT.md) and [per-task scores](results/TABLES.md) compare standard FLAML, FLAML stacking, weighted voting and a validation-based choice on 20 OpenML tasks.
 - [Implementation plan](IMPLEMENTATION_PLAN.md) records the primary comparison and a separate 12-task extension.
@@ -89,6 +90,20 @@ Use dense tabular NumPy arrays or pandas frames with a one-dimensional target. S
 | Regression | `rmse`, `mse`, `mae`, `r2` |
 
 The bridge supports `estimator_list`, `n_splits`, `split_ratio`, `max_iter`, `time_budget`, `seed`, `n_jobs`, `sample_weight`, `learner_selector`, `verbose`, `log_file_name`, `starting_points`, `custom_hp`, `hpo_method` and `early_stop`. A positive time budget limits search. Selection and final fitting add time. Local sequential trials use a shared split, full-size samples, no class augmentation or label overlap, and full retraining. FLAML fits its common preprocessing on the input to `fit` before the inner split. Keep test rows outside this call. Distributed search, grouped or time-based splits, custom metrics and automatic feature engineering are outside this version's scope.
+
+## Reproduce the external validation
+
+The [protocol](benchmarks/VALIDATION_PROTOCOL.md) and [frozen dataset and timing specifications](benchmarks/validation_panel.json) define a separate test on nine OpenML tasks. The design crosses three independent methods, ten official folds, search seeds 42, 137 and 2026, and three budgets per task. The total is 2,430 fits. At each level the methods share the same target time per dataset summed over all 30 fold and seed combinations. The trial limits are 9 and 300. The middle budget (2×) is primary.
+
+To recheck the published records without training or downloading data, run `python -m benchmarks.validation_report`. It audits the three `runs.json` files, matches the training sources and rebuilds the summaries, tables, [paired CSV](results/validation/paired.csv), [figure](results/validation/overview.svg) and offline HTML view. To run a new experiment in a separate directory, use the benchmark installation above and run the following from the repository root.
+
+```sh
+python -m benchmarks.validation_data --output .cache/repeat/data_checks.csv
+python -m benchmarks.validation --runs .cache/repeat/checkpoints --output .cache/repeat
+python -m benchmarks.validation_report --results .cache/repeat
+```
+
+The first command verifies suite membership, data hashes, training and test partitions, and counts repeated predictor vectors. The second uses four workers with one thread per model and resumes from matching checkpoints. The training targets sum to 6,741 seconds across workers. Machine load and speed affect how many trials can finish. Use a fresh checkpoint directory for a new measurement. The runner also accepts `--levels 2` to run only the primary level. The combined report needs all three levels.
 
 ## Reproduce the matched-time study
 

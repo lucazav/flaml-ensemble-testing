@@ -1,6 +1,7 @@
 """Offline checks for the independent multibudget validation study."""
 
 import json
+import xml.etree.ElementTree as ET
 from collections import Counter
 from copy import deepcopy
 from math import ceil
@@ -12,6 +13,7 @@ import pytest
 from benchmarks import data, timed, validation
 from benchmarks.validation_data import _suite, repeated_inputs
 from benchmarks.validation_report import budget_changes, check_run
+from benchmarks.validation_view import explorer, overview, winners
 
 
 def test_new_tasks_do_not_overlap_the_previous_panel():
@@ -120,3 +122,31 @@ def test_read_suite_metadata():
     assert _suite(fixture, 269) == {1, 2}
     with pytest.raises(ValueError, match="suite"):
         _suite(fixture, 271)
+
+
+def test_winners_preserve_ties_in_both_metric_directions():
+    scores = {"single": 0.6, "stack": 0.6 + 1e-11, "vote": 0.3}
+    assert winners({"metric": "roc_auc", **scores}) == ["single", "stack"]
+    assert winners({"metric": "log_loss", **scores}) == ["vote"]
+    assert winners({"metric": "rmse", **scores}) == ["vote"]
+
+
+def test_offline_results_show_the_requested_seed_and_all_tasks():
+    tasks = []
+    for _, metric in validation.TASKS.values():
+        scores = {"metric": metric, "single": 0.55, "stack": 0.60, "vote": 0.63}
+        seeds = {str(seed): {**scores, "single": 0.88} for seed in timed.SEEDS}
+        tasks.append({**scores, "seed_means": seeds})
+    stats = {level: {"tasks": tasks} for level in validation.LEVELS}
+    full = ET.fromstring(overview(stats))
+    assert "All three search seeds" in full.findtext("{*}title")
+    assert len(full.findall(".//{*}rect")) == 1 + len(tasks) * len(stats)
+    assert "0.88000" not in list(full.itertext())
+    seed = ET.fromstring(overview(stats, 42))
+    assert "Search seed 42" in seed.findtext("{*}title")
+    assert list(seed.itertext()).count("0.88000") == 9
+    html = explorer(stats)
+    assert html.count('name="seed"') == html.count("<section") == 4
+    assert "<script" not in html and "src=" not in html
+    for value in timed.SEEDS:
+        assert f"#seed{value}:checked ~ .seed{value}" in html

@@ -22,6 +22,7 @@ from .timed_report import (
     tables,
 )
 from .validation import LEVELS, OUTPUT, PANEL, SOURCES, TASKS, budgets, check_panel
+from .validation_view import explorer, overview
 
 LIMITS = PANEL["min_trials"], PANEL["max_trials"]
 LARGE_ROWS = 40000
@@ -95,10 +96,14 @@ def budget_changes(summaries):
 
 
 def level_table(stats):
+    keys = ("vote_vs_single", "vote_vs_stack", "stack_vs_single")
     rows = [
         "# External validation across training budgets",
         "",
-        "[Findings](REPORT.md) · [Paired records](paired.csv) · [Protocol](../../benchmarks/VALIDATION_PROTOCOL.md)",
+        (
+            "[Findings](REPORT.md) · [Explore by seed](explore.html) · [Paired records](paired.csv) · "
+            "[Protocol](../../benchmarks/VALIDATION_PROTOCOL.md)"
+        ),
         "",
         "## Paired results",
         "",
@@ -112,7 +117,6 @@ def level_table(stats):
         "|---|---:|---:|---:|---:|---:|",
     ]
     for level, s in stats.items():
-        keys = ("vote_vs_single", "vote_vs_stack", "stack_vs_single")
         rows.append(
             _line(
                 [
@@ -140,10 +144,7 @@ def level_table(stats):
             _line(
                 [
                     f"{level}×",
-                    *(
-                        _wtl(s["without_phishing"][k])
-                        for k in ("vote_vs_single", "vote_vs_stack", "stack_vs_single")
-                    ),
+                    *(_wtl(s["without_phishing"][k]) for k in keys),
                 ]
             )
         )
@@ -177,6 +178,29 @@ def level_table(stats):
                     ]
                 )
             )
+    rows += [
+        "",
+        "## Prediction cost",
+        "",
+        (
+            "Each time is the mean in milliseconds for one prediction on a complete outer test fold. "
+            "The number of rows varies by dataset. The member count includes each distinct configuration once. "
+            "Prediction time is separate from the training budget."
+        ),
+        "",
+        "| Budget | FLAML (ms) | Stack (ms) | Vote (ms) | Mean vote members |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for level, s in stats.items():
+        rows.append(
+            _line(
+                [
+                    f"{level}×",
+                    *(f"{1000 * s['mean_seconds'][m + '_predict_seconds']:.2f}" for m in METHODS),
+                    f"{s['members']:.2f}",
+                ]
+            )
+        )
     rows += [
         "",
         "## Value of additional time",
@@ -244,10 +268,25 @@ def level_table(stats):
                     [
                         f"{level}×",
                         seed,
-                        *(_wtl(counts[k]) for k in ("vote_vs_single", "vote_vs_stack", "stack_vs_single")),
+                        *(_wtl(counts[k]) for k in keys),
                     ]
                 )
             )
+    rows += [
+        "",
+        "## Median paired differences",
+        "",
+        (
+            "For each dataset take the median of 30 differences between scores from the same fold "
+            "and seed. These counts use the sign of that median in the direction of improvement. "
+            "The main analysis above uses task means."
+        ),
+        "",
+        "| Budget | Vote vs FLAML | Vote vs Stack | Stack vs FLAML |",
+        "|---|---:|---:|---:|",
+    ]
+    for level, s in stats.items():
+        rows.append(_line([f"{level}×", *(_wtl(s["median_counts"][k]) for k in keys)]))
     return "\n".join([*rows, ""])
 
 
@@ -267,6 +306,8 @@ def main(argv=None):
         )
         print(f"{level}x: verified {len(samples[level])} paired cases, total spread {summary['spread']:.2%}")
     (folder / "TABLES.md").write_text(level_table(stats), encoding="utf-8")
+    (folder / "overview.svg").write_text(overview(stats), encoding="utf-8")
+    (folder / "explore.html").write_text(explorer(stats), encoding="utf-8")
     fields = ["level", *samples[PRIMARY][0]]
     with (folder / "paired.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
