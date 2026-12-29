@@ -2,7 +2,7 @@
 
 `CaruanaAutoML` trains a FLAML search once, saves held-out predictions from the trials and combines selected models by weighted voting. It supports binary classification, multiclass classification and single-output regression. The selector follows the public Azure AutoML tabular runtime. Training and inference run locally.
 
-- [Tabular AutoML research](research/automl/README.md) compares current approaches, reanalyzes historical AMLB results for the same 29 tasks and measures validation costs before proposing a fourth method.
+- [Tabular AutoML research](research/automl/README.md) compares current approaches, reanalyzes historical AMLB results for the same 29 tasks and measures validation costs before proposing a fourth method. The [full-paper review](research/automl/PAPERS.md) checks dataset overlap with TabRepo and TabArena.
 - [External validation](results/validation/REPORT.md) compares the three procedures on nine new OpenML tasks with up to 53,940 rows. [Compare all budgets](results/validation/TABLES.md) or open the [interactive seed comparison](results/validation/explore.html) locally.
 - [Matched-time study](results/multiseed/REPORT.md) and [seed and timing tables](results/multiseed/TABLES.md) compare three training procedures on 20 datasets and three search seeds.
 - [Original 15-trial report](results/REPORT.md) and [per-task scores](results/TABLES.md) compare standard FLAML, FLAML stacking, weighted voting and a validation-based choice on 20 OpenML tasks.

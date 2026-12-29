@@ -4,7 +4,9 @@
 
 **Why start here?** Historical results favor AutoGluon on the exact OpenML tasks in this repository. Recent AutoGluon presets combine a portfolio with weighted selection even when they have zero stacking levels. Our timing data point to two costs we can actually change on CPU, the number of validation fits and the time spent scoring possible votes. The evidence supports testing the design. Its predictive performance remains unknown.
 
-Research snapshot of 29 December 2026. Scope covers IID tabular binary and multiclass classification and single-output regression. This is a targeted technical review of author reports, research abstracts, released implementations, public benchmark records and measurements in this checkout. Network restrictions prevented direct full-text review of the arXiv papers and access to the live TabArena leaderboard. All empirical claims below identify their source. A registry entry alone carries no performance claim.
+**Protect the comparison from dataset overlap.** The [full-paper review and source audit](PAPERS.md) found 28 of our 29 task IDs in TabRepo and six shared data sources in TabArena despite different identifiers. Keep those data out of portfolio training. The [screening table](overlap.csv) lists every TabArena v0.1 task and flags possible overlaps.
+
+Research snapshot of 29 December 2026. Scope covers IID tabular binary and multiclass classification and single-output regression. This targeted technical review uses eleven full-text preprints, author reports, released implementations, public benchmark records and local measurements. The live TabArena leaderboard was inaccessible. All leaderboard comparisons use dated author snapshots.
 
 ## 1. What has worked on our actual datasets?
 
@@ -40,6 +42,8 @@ Improvements are paired by task before taking medians. Use AUC differences and `
 
 [TabArena](https://github.com/autogluon/tabarena/tree/149be1ed1b9bb106bce5395423585945b0de04d4) distinguishes a **model** evaluated under a shared tuning protocol from a **system** that controls its own search, preprocessing and combination. Its [v0.1 suite](https://www.openml.org/s/457) has 51 IID datasets with 9–30 splits each. [Lite](https://github.com/autogluon/tabarena/blob/149be1ed1b9bb106bce5395423585945b0de04d4/examples/advanced/run_get_tabarena_datasets_from_openml.py) uses the first fold of the first repeat. Neither task IDs nor dataset IDs in the [OpenML metadata](https://www.openml.org/api/v1/json/study/tabarena-v0.1) overlap our 29. Derived copies can still share raw data. BeyondArena extends the question to grouped and temporal data, which require different validation rules.
 
+The [source audit](PAPERS.md) matched all compared predictor rows for six datasets after accounting for column changes and duplicates. Exclude these six from an independent confirmation panel.
+
 ### A dated comparison with known coverage
 
 The [AutoGluon 1.6.0 release report](https://github.com/autogluon/autogluon/blob/v1.6.0/docs/whats_new/v1.6.0.md#tabular) gives the following **author-reported** results on 51/51 TabArena-Lite tasks. This extract retains the original ranks among all entries and the reported timing columns.
@@ -56,6 +60,8 @@ The [AutoGluon 1.6.0 release report](https://github.com/autogluon/autogluon/blob
 The ranking depends on the measure. TabFM has the lowest reported improvability in this extract, while AutoGluon `noncommercial` leads on Elo. Elo depends on the comparison field. These numbers cannot be compared across benchmark editions or converted into expected AUC or RMSE gains here. The authors recommend a GPU for `extreme`. The available local machine has four CPU cores and no visible NVIDIA GPU.
 
 The later [method registry](https://github.com/autogluon/tabarena/blob/149be1ed1b9bb106bce5395423585945b0de04d4/packages/tabarena/src/tabarena/contexts/tabarena/methods.py) includes additional systems. For example, [TabPFN-4-Plus](https://github.com/autogluon/tabarena/blob/149be1ed1b9bb106bce5395423585945b0de04d4/packages/tabarena/src/tabarena/systems/tabpfn_plus/info.py) uploads and preprocesses at fit time, then performs in-context learning at prediction. [Thinking mode](https://github.com/autogluon/tabarena/blob/149be1ed1b9bb106bce5395423585945b0de04d4/packages/tabarena/src/tabarena/systems/tabpfn_thinking/info.py) searches and ensembles on the provider's servers during fit. The [development audit](https://github.com/autogluon/tabarena/blob/149be1ed1b9bb106bce5395423585945b0de04d4/packages/tabarena/src/tabarena/contexts/tabarena_v0pt2/arena/REPORT.md) flags missing pretraining contamination checks for several entries. A missing check leaves overlap unresolved. These distinctions preclude declaring a universal current winner from the release table.
+
+The [later full TabArena comparison](PAPERS.md#3-other-methods-that-could-change-the-result) in the TabPFN-3.5 technical report puts TabPFN-3.5-Thinking and TabPFN-3.5 ahead of AutoGluon by Elo on 816 splits. It uses GPU infrastructure. A separate GPU study would be needed to evaluate these systems locally.
 
 ### What the AutoGluon code actually does
 
@@ -128,8 +134,9 @@ Use the median across seeds per task and method, then the median of task-level r
 |---|---|---|
 | Reference selector vs faster metric code | Cached predictions, trial order, metric and tie rules | Do scores, trajectories and final weights agree before measuring speed? |
 | Azure-style vs single-start greedy vs capped greedy | Same cached candidates, 15 positions | Do initialization and distinct-member limits change selection or prediction cost? |
-| Standard vs portfolio-initialized FLAML | Same selector, families, search bounds and time | Does the portfolio improve the early candidates? |
+| FLAML alone vs ordered portfolio alone vs portfolio followed by FLAML | Same selector, families, search bounds and time | How much does adaptive search add to the ordered list? |
 | Holdout vs three-fold CV | Same portfolio and total time | Can better validation compensate for fewer trials? |
+| Full refit vs averaging the three fold models at 4× | Same selected configurations and out-of-fold predictions | What is the effect of retaining fold models on quality and serving cost? |
 | 15 vs 40 positions, continuous blending as a separate arm | Same validation predictions | Does finer weight resolution transfer to outer folds? |
 
 Reuse cached predictions only for diagnostics. A faster implementation may buy more trials. Refit each independent procedure from scratch to measure that effect. Implement the changes as opt-in components in this repository before considering an upstream API.
@@ -140,11 +147,11 @@ Reuse cached predictions only for diagnostics. A faster implementation may buy m
 - **Pairing and timing.** Use ten official folds, repeat and sample zero, seeds 42, 137 and 2026, identical fingerprints and one CPU thread per model. Repeat all controls in the same environment. Charge full fit time, including preprocessing, selection, refitting and any time overrun. Retain the 5% per-task and 2% overall timing checks for totals over all fits. Flag mismatches and failures. At 1× stacking already missed the task tolerance on seven of nine datasets.
 - **System control.** Run real AutoGluon 1.6.4 with [`best_quality_v150` and its CPU portfolio](https://github.com/autogluon/autogluon/blob/v1.6.4/tabular/src/autogluon/tabular/configs/zeroshot/zeroshot_portfolio_cpu_2025_12_18.py) and native FLAML with its ordinary search policy. [AutoGluon's dependencies](https://pypi.org/pypi/autogluon.tabular/1.6.4/json) conflict with [our NumPy, pandas and scikit-learn pins](../../benchmark-constraints.txt). Use a separate compatible environment and rerun controls there. Log skipped models, startup cost, coverage and memory. If seconds are insufficient, give every system the same separately reported longer budget.
 - **Analysis.** Maximize binary ROC AUC, minimize multiclass log loss and regression RMSE. Average seeds within fold, then folds within dataset. Report ranks, wins/ties/losses, absolute AUC and relative loss changes, per-seed sensitivity and paired bootstrap intervals resampling datasets within each panel. Keep failures visible and publish denominators. Inspect extreme log loss on car and the repeated-feature sensitivity for PhishingWebsites. Report cold and warm prediction times on identical batches, artifact size and peak RAM. For in-context models include time to first predictions as well as fit time.
-- **Decision.** Define the smallest worthwhile metric gains and deployment limits before collecting new scores. Advance only if the primary gain survives the cost controls and sensitivity analyses. These 29 tasks have already influenced design. Reserve a separate, provenance-checked panel for confirmation before recommending a change to defaults. A promising source is TabArena v0.1 after screening for overlap with meta-training and pretraining.
+- **Decision.** Define the smallest worthwhile metric gains and deployment limits before collecting new scores. Advance only if the primary gain survives the cost controls and sensitivity analyses. These 29 tasks have already influenced design. Reserve a separate, provenance-checked panel for confirmation before recommending a change to defaults. Up to 45 TabArena tasks remain after excluding the six shared sources. Screen the remaining candidates for aliases and overlap with any meta-training and pretraining data.
 
 ## Research references
 
-These are publication links for follow-up reading. The claims above rely on the linked author summaries, release reports, source code and derived data.
+See the [paper-by-paper evidence and audit](PAPERS.md) for versioned sources, methods, limitations and the sensitivity check using AMLB's constant-predictor imputation.
 
 - Benchmark design and cross-dataset portfolios — [AMLB](https://jmlr.org/papers/v25/22-0493.html), [TabRepo](https://arxiv.org/abs/2311.02971), [TabArena](https://arxiv.org/abs/2506.16791) and [BeyondArena](https://arxiv.org/abs/2606.30410).
 - Post-hoc ensemble optimization — [CMA-ES and normalization](https://arxiv.org/abs/2307.00286) and [population-based quality-diversity optimization](https://arxiv.org/abs/2307.08364).
