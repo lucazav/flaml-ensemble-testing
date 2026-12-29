@@ -20,3 +20,7 @@ Report the realized total per method, by-task spread (slowest divided by fastest
 ## Analysis
 
 Compute scores separately for every official test fold and seed. Average the three scores within a fold and average the ten fold means within each task. Use natural units and a tolerance of 1e-10. Rank the three training procedures by the task means with averaged ties. Compare task wins, ties and losses for each seed and for the pooled means, including comparisons against stacking. Show per-task dispersion of the three seed means. Do not mix raw metrics across datasets. Fold and seed repetitions share data, so keep task-level interpretation descriptive. Check cache consistency, timing reconstruction, completed trial counts, member weights, proper stack fitting, validation-only decisions and completeness of the full crossed design.
+
+### Timing guard added after the smoke test
+
+Before the main run, a two-case timing smoke test exposed an indivisible late trial on quake. A voting fit took 2.75 seconds against a nominal 0.8 seconds. To bound individual tree ensembles, use the same `custom_hp` domain of 4–128 estimators (log-uniform integers, starting at four) for all three learner families in all procedures. Keep the pilot budgets fixed and exclude smoke runs from all reported comparisons. This controlled search range differs from the original FLAML defaults. The original 15-trial results serve as context only.
