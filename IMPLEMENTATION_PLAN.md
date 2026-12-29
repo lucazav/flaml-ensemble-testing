@@ -66,3 +66,17 @@ Use OpenML's [AMLB classification suite 271](https://www.openml.org/s/271) and [
 ## 7. Work allocation and upstream path
 
 After this plan is saved, three GPT-6.2 Sol agents at extra-high reasoning work independently on the selector and predictor, the OpenML data layer, and the benchmark driver. The primary agent owns the FLAML bridge, cross-component tests, integration, benchmark execution and final report. Review the integrated code again before finishing. For an eventual FLAML PR, preserve the current boolean stacking behavior, add an opt-in method, expose a bounded trial-prediction callback and port small deterministic tests. Keep downloads and long benchmark runs outside upstream unit tests.
+
+## 8. Extension requested after the first eight tasks
+
+The first 80 outer folds were evaluated before this extension. Freeze a second group before inspecting any of its scores. Use the same two official suites and all ten official folds per task. The extension adds four binary, four multiclass and four regression tasks, chosen by size, feature count and availability. It includes more features, classes and rows while keeping CPU requirements manageable.
+
+| Problem | Additional OpenML tasks |
+|---|---|
+| Binary | 168757 credit-g, 359956 qsar-biodeg, 359958 pc4, 359965 kr-vs-kp |
+| Multiclass | 190146 vehicle, 168784 steel-plates-fault, 359963 segment, 359969 first-order-theorem-proving |
+| Regression | 359932 socmob, 359951 house_prices_nominal, 359944 abalone, 359942 colleges |
+
+Replace an unavailable source only before scoring and document any substitution. Keep the primary analysis, methods, search settings, metric choices and outer tie tolerance fixed. Run the independent single-model and native stacking comparisons on both groups with the same final code. Report original, extension and pooled comparisons separately. Preserve the initial task IDs and identify the new group with `extension_tasks` in the manifest.
+
+Review of the first implementation identified a numerical issue when the vote contains only the best model. Repeated averaging can change the last bit of its score. Run every selection step to match the public Azure selector. Treat validation scores within `atol=1e-15, rtol=1e-14` as numerically tied for the optional automatic choice. The primary raw vote is independent of this choice. Check selector parity using the public runtime's selection methods, with identical validation matrices and a shared metric evaluator, on synthetic data and fold 0 of each task.
