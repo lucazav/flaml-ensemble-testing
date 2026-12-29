@@ -2,7 +2,8 @@
 
 `CaruanaAutoML` trains a FLAML search once, saves held-out predictions from the trials and combines selected models by weighted voting. It supports binary classification, multiclass classification and single-output regression. The selector follows the public Azure AutoML tabular runtime. Training and inference run locally.
 
-- [Benchmark report](results/REPORT.md) and [per-task scores](results/TABLES.md) compare standard FLAML, FLAML stacking, weighted voting and a validation-based choice on 20 OpenML tasks.
+- [Matched-time study](results/multiseed/REPORT.md) and [seed and timing tables](results/multiseed/TABLES.md) compare three training procedures on 20 datasets and three search seeds.
+- [Original 15-trial report](results/REPORT.md) and [per-task scores](results/TABLES.md) compare standard FLAML, FLAML stacking, weighted voting and a validation-based choice on 20 OpenML tasks.
 - [Implementation plan](IMPLEMENTATION_PLAN.md) records the primary comparison and a separate 12-task extension.
 - [FLAML and Azure comparison](comparison.md) links to the upstream implementations and examples of generated Azure code.
 
@@ -88,6 +89,24 @@ Use dense tabular NumPy arrays or pandas frames with a one-dimensional target. S
 | Regression | `rmse`, `mse`, `mae`, `r2` |
 
 The bridge supports `estimator_list`, `n_splits`, `split_ratio`, `max_iter`, `time_budget`, `seed`, `n_jobs`, `sample_weight`, `learner_selector`, `verbose`, `log_file_name`, `starting_points`, `custom_hp`, `hpo_method` and `early_stop`. A positive time budget limits search. Selection and final fitting add time. Local sequential trials use a shared split, full-size samples, no class augmentation or label overlap, and full retraining. FLAML fits its common preprocessing on the input to `fit` before the inner split. Keep test rows outside this call. Distributed search, grouped or time-based splits, custom metrics and automatic feature engineering are outside this version's scope.
+
+## Reproduce the matched-time study
+
+From the repository root, use the benchmark dependencies above. The [timing protocol](benchmarks/TIME_PROTOCOL.md) and [frozen budgets](benchmarks/time_budgets.json) define the comparison. Each method independently trains all 20 tasks on 10 official folds with 3 seeds. This entails 1,800 fits. The budget applies to the total of 30 fits per method and dataset, including selection, stacking and refitting. Each fit completes 18 to 150 trials. The runner uses four worker processes and limits model threads to one.
+
+```sh
+python -m benchmarks.data fetch
+python -m benchmarks.timed
+python -m benchmarks.timed_report
+```
+
+The runner checkpoints completed fits under `.cache/timed`. Restarting it resumes each block with its timing history. Use a fresh `--runs` directory to measure new fits. To keep the recorded experiment intact, use `--output .cache/new-study/runs.json` and pass `--results .cache/new-study` to the report command. Results include [one paired CSV row per task, fold and seed](results/multiseed/paired.csv), [full fit records](results/multiseed/runs.json) and a [machine-readable summary](results/multiseed/summary.json). The report command expects the full design and the exact training sources used to create the records.
+
+To exercise just one fold and all three seeds on one dataset, use a separate smoke-test cache.
+
+```sh
+python -m benchmarks.timed --tasks 146818 --cases 3 --runs .cache/timing-smoke --output .cache/timing-smoke.json
+```
 
 ## Reproduce the benchmark
 

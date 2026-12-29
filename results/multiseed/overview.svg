@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="532" viewBox="0 0 960 532" role="img">
+<title>Measured training time and paired dataset outcomes</title>
+<rect width="960" height="532" rx="14" fill="#f7f9fc"/>
+<g font-family="system-ui, sans-serif" fill="#183249" font-size="15">
+<text x="26" y="39" font-size="23" font-weight="700">How the three methods spent their time</text>
+<text x="26" y="69">Total fit seconds across 20 datasets. Target per method 1,152 s.</text>
+<rect x="204" y="95" width="12" height="12" fill="#276096"/>
+<text x="222" y="106">Preprocessing and search</text>
+<rect x="429" y="95" width="12" height="12" fill="#87c1ea"/>
+<text x="447" y="106">Finalization</text>
+<text x="745" y="106" text-anchor="end">Total</text>
+<text x="840" y="106" text-anchor="end">Trials/fit</text>
+<text x="932" y="106" text-anchor="end">Rank</text>
+<text x="26" y="142" font-weight="600">FLAML</text>
+<rect x="204" y="125" width="425.32" height="22" fill="#276096"/>
+<rect x="629.32" y="125" width="19.27" height="22" fill="#87c1ea"/>
+<text x="745" y="142" text-anchor="end">1,152.0</text>
+<text x="840" y="142" text-anchor="end">65.1</text>
+<text x="932" y="142" text-anchor="end">2.40</text>
+<text x="26" y="186" font-weight="600">Stack</text>
+<rect x="204" y="169" width="250.15" height="22" fill="#276096"/>
+<rect x="454.15" y="169" width="194.43" height="22" fill="#87c1ea"/>
+<text x="745" y="186" text-anchor="end">1,152.0</text>
+<text x="840" y="186" text-anchor="end">46.5</text>
+<text x="932" y="186" text-anchor="end">2.15</text>
+<text x="26" y="230" font-weight="600">Vote</text>
+<rect x="204" y="213" width="310.42" height="22" fill="#276096"/>
+<rect x="514.42" y="213" width="134.58" height="22" fill="#87c1ea"/>
+<text x="745" y="230" text-anchor="end">1,153.1</text>
+<text x="840" y="230" text-anchor="end">45.6</text>
+<text x="932" y="230" text-anchor="end">1.45</text>
+<path d="M26 262H934" stroke="#c6d3e2"/>
+<text x="26" y="300" font-size="22" font-weight="700">Paired results by dataset</text>
+<text x="26" y="327">Counts refer to the first method. Each task contributes one mean over ten folds and three seeds.</text>
+<rect x="687" y="354" width="12" height="12" fill="#08786f"/>
+<text x="705" y="365">Wins</text>
+<rect x="776" y="354" width="12" height="12" fill="#bbc6d4"/>
+<text x="794" y="365">Ties</text>
+<rect x="865" y="354" width="12" height="12" fill="#c34f29"/>
+<text x="883" y="365">Losses</text>
+<text x="26" y="399" font-weight="600">Vote vs FLAML</text>
+<rect x="204.00" y="382" width="400.50" height="22" fill="#08786f"/>
+<text x="731" y="399" text-anchor="end">18</text>
+<rect x="604.50" y="382" width="0.00" height="22" fill="#bbc6d4"/>
+<text x="820" y="399" text-anchor="end">0</text>
+<rect x="604.50" y="382" width="44.50" height="22" fill="#c34f29"/>
+<text x="909" y="399" text-anchor="end">2</text>
+<text x="26" y="443" font-weight="600">Stack vs FLAML</text>
+<rect x="204.00" y="426" width="222.50" height="22" fill="#08786f"/>
+<text x="731" y="443" text-anchor="end">10</text>
+<rect x="426.50" y="426" width="0.00" height="22" fill="#bbc6d4"/>
+<text x="820" y="443" text-anchor="end">0</text>
+<rect x="426.50" y="426" width="222.50" height="22" fill="#c34f29"/>
+<text x="909" y="443" text-anchor="end">10</text>
+<text x="26" y="487" font-weight="600">Vote vs Stack</text>
+<rect x="204.00" y="470" width="289.25" height="22" fill="#08786f"/>
+<text x="731" y="487" text-anchor="end">13</text>
+<rect x="493.25" y="470" width="0.00" height="22" fill="#bbc6d4"/>
+<text x="820" y="487" text-anchor="end">0</text>
+<rect x="493.25" y="470" width="155.75" height="22" fill="#c34f29"/>
+<text x="909" y="487" text-anchor="end">7</text>
+</g>
+</svg>

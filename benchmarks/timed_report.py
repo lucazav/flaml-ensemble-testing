@@ -148,8 +148,12 @@ def task_means(rows):
     return {
         "task_id": rows[0]["task_id"],
         "name": rows[0]["name"],
+        "vote_single": mean(r["vote_single"] for r in rows),
         **scores,
         "ranks": _ranks({m: scores[m] for m in METHODS}, _direction(metric)),
+        "median_paired_deltas": {
+            f"{a}_vs_{b}": median(_direction(metric) * (r[a] - r[b]) for r in rows) for a, b in COMPARISONS
+        },
         "seed_means": by_seed,
         "seed_sd": {m: stdev(s[m] for s in by_seed.values()) for m in RULES},
         "delta_vs_single": {m: _direction(metric) * (scores[m] - scores["single"]) for m in RULES[1:]},
@@ -181,6 +185,16 @@ def summarize(rows):
         "tolerance": TOLERANCE,
         "tasks": tasks,
         "task_counts": comparisons(tasks),
+        "first_place": {m: sum(t["ranks"][m] == 1 for t in tasks) for m in METHODS},
+        "median_counts": {
+            key: _win_tie_loss([t["median_paired_deltas"][key] for t in tasks]) for key in comparisons(rows)
+        },
+        "vote_vs_shared_single": _win_tie_loss(
+            [_direction(t["metric"]) * (t["vote"] - t["vote_single"]) for t in tasks]
+        ),
+        "shared_vs_independent_single": _win_tie_loss(
+            [_direction(t["metric"]) * (t["vote_single"] - t["single"]) for t in tasks]
+        ),
         "fold_counts": fold_counts,
         "individual_counts": comparisons(rows),
         "by_seed": {str(s): comparisons([t["seed_means"][str(s)] for t in tasks]) for s in SEEDS},
@@ -329,6 +343,20 @@ def tables(summary):
         )
     lines += [
         "",
+        "## Time by search seed",
+        "",
+        (
+            "Each cell sums the training seconds of one method under that seed. Each time account "
+            "covers all seeds for one dataset, so the columns can differ within a single row."
+        ),
+        "",
+        "| Seed | FLAML | Stack | Vote |",
+        "|---|---:|---:|---:|",
+    ]
+    for seed, times in summary["per_seed_seconds"].items():
+        lines.append(_line([seed, *(f"{times[m]:.2f}" for m in METHODS)]))
+    lines += [
+        "",
         "## Variability across seeds",
         "",
         (
@@ -340,7 +368,88 @@ def tables(summary):
         "|---|---:|---:|---:|---:|",
     ]
     lines.extend(_line([t["name"], *(f"{t['seed_sd'][m]:.6f}" for m in RULES)]) for t in tasks)
+    lines += [
+        "",
+        "## Effect of combining models within the same search",
+        "",
+        (
+            "Shared winner is the single winner from the Vote fit. Its search had to leave time for selection "
+            "and extra refits. Positive differences favor the first method. This exploratory comparison "
+            "separates the change from combining models and the change in the underlying search."
+        ),
+        "",
+        "| Dataset | Shared winner | Vote vs shared winner | Shared winner vs FLAML |",
+        "|---|---:|---:|---:|",
+    ]
+    for t in tasks:
+        direction = _direction(t["metric"])
+        within = direction * (t["vote"] - t["vote_single"])
+        search = direction * (t["vote_single"] - t["single"])
+        lines.append(_line([t["name"], f"{t['vote_single']:.6f}", f"{within:+.6f}", f"{search:+.6f}"]))
     return "\n".join([*lines, ""])
+
+
+def chart(summary):
+    """Show the trade-off between search effort and construction of the final model."""
+    totals = summary["seconds"]
+    scale = 445 / max(*totals.values(), summary["target_seconds"])
+    svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="532" viewBox="0 0 960 532" role="img">',
+        "<title>Measured training time and paired dataset outcomes</title>",
+        '<rect width="960" height="532" rx="14" fill="#f7f9fc"/>',
+        '<g font-family="system-ui, sans-serif" fill="#183249" font-size="15">',
+        '<text x="26" y="39" font-size="23" font-weight="700">How the three methods spent their time</text>',
+        (
+            f'<text x="26" y="69">Total fit seconds across {len(summary["tasks"])} datasets. '
+            f"Target per method {summary['target_seconds']:,.0f} s.</text>"
+        ),
+    ]
+
+    def legend(x, y, color, label):
+        svg.append(f'<rect x="{x}" y="{y - 11}" width="12" height="12" fill="{color}"/>')
+        svg.append(f'<text x="{x + 18}" y="{y}">{label}</text>')
+
+    def number(x, y, label):
+        svg.append(f'<text x="{x}" y="{y}" text-anchor="end">{label}</text>')
+
+    legend(204, 106, "#276096", "Preprocessing and search")
+    legend(429, 106, "#87c1ea", "Finalization")
+    for x, label in ((745, "Total"), (840, "Trials/fit"), (932, "Rank")):
+        number(x, 106, label)
+    for i, method in enumerate(METHODS):
+        y = 142 + i * 44
+        final = summary["mean_seconds"][f"{method}_post_seconds"]
+        width = scale * totals[method]
+        split = width * (1 - final / summary["mean_seconds"][f"{method}_seconds"])
+        svg.append(f'<text x="26" y="{y}" font-weight="600">{LABELS[method]}</text>')
+        svg.append(f'<rect x="204" y="{y - 17}" width="{split:.2f}" height="22" fill="#276096"/>')
+        svg.append(
+            f'<rect x="{204 + split:.2f}" y="{y - 17}" width="{width - split:.2f}" height="22" fill="#87c1ea"/>'
+        )
+        number(745, y, f"{totals[method]:,.1f}")
+        number(840, y, f"{summary['trials'][method]['mean']:.1f}")
+        number(932, y, f"{summary['mean_ranks'][method]:.2f}")
+    svg.extend(
+        [
+            '<path d="M26 262H934" stroke="#c6d3e2"/>',
+            '<text x="26" y="300" font-size="22" font-weight="700">Paired results by dataset</text>',
+            '<text x="26" y="327">Counts refer to the first method. Each task contributes one mean over ten folds and three seeds.</text>',
+        ]
+    )
+    colors = ("#08786f", "#bbc6d4", "#c34f29")
+    for j, (color, label) in enumerate(zip(colors, ("Wins", "Ties", "Losses"), strict=True)):
+        legend(687 + 89 * j, 365, color, label)
+    for i, (a, b) in enumerate(COMPARISONS[:3]):
+        y = 399 + i * 44
+        counts = summary["task_counts"][f"{a}_vs_{b}"]
+        svg.append(f'<text x="26" y="{y}" font-weight="600">{LABELS[a]} vs {LABELS[b]}</text>')
+        x = 204.0
+        for j, k in enumerate(("wins", "ties", "losses")):
+            width = 445 * counts[k] / len(summary["tasks"])
+            svg.append(f'<rect x="{x:.2f}" y="{y - 17}" width="{width:.2f}" height="22" fill="{colors[j]}"/>')
+            x += width
+            number(731 + j * 89, y, counts[k])
+    return "\n".join([*svg, "</g>", "</svg>", ""])
 
 
 def main(argv=None):
@@ -353,6 +462,7 @@ def main(argv=None):
     summary["configuration_id"] = raw["configuration_id"]
     _write_json(folder / "summary.json", summary)
     (folder / "TABLES.md").write_text(tables(summary), encoding="utf-8")
+    (folder / "overview.svg").write_text(chart(summary), encoding="utf-8")
     with (folder / "paired.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()

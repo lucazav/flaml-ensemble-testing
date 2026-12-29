@@ -1,5 +1,7 @@
 """Audit the design, nested aggregation and sensitivity checks offline."""
 
+from xml.etree import ElementTree
+
 import pytest
 
 from benchmarks import timed_report as report
@@ -68,10 +70,14 @@ def test_inference_averages_seeds_before_counting_fold_wins(artifact):
     assert summary["individual_counts"][key] == {"wins": 10, "ties": 0, "losses": 20}
     assert summary["fold_counts"][key] == {"wins": 10, "ties": 0, "losses": 0}
     assert summary["task_counts"][key] == {"wins": 1, "ties": 0, "losses": 0}
+    assert summary["median_counts"][key] == {"wins": 0, "ties": 0, "losses": 1}
+    assert summary["first_place"]["stack"] == 1
     assert summary["tasks"][0]["seed_sd"]["vote"] == pytest.approx(0.2309401077)
     assert summary["mean_ranks"] == {"single": 3, "vote": 2, "stack": 1}
     assert summary["fit_plus_predict"]["vote"] == pytest.approx(30.06)
     assert summary["within_5pct"]["tasks"] == 1
+    root = ElementTree.fromstring(report.chart(summary))
+    assert root.tag.endswith("svg")
     assert "Seed 137" in report.tables(summary)
     assert "0.533333" in report.tables(summary)
 
