@@ -1,5 +1,7 @@
 # Which tabular AutoML method should we test next?
 
+The [implementation plan](../../docs/superpowers/plans/2026-12-29-flaml-tree-portfolio.md) translates these findings into a tree-only FLAML experiment, with separate controls for initialization, adaptive search and selection.
+
 **Recommendation for the next local experiment.** Test an ordered portfolio of inexpensive tree configurations followed by FLAML search and a small greedy weighted ensemble. Keep the existing single winner, native stacking and Azure-style vote as independent controls. Include an actual AutoGluon CPU run in a separate system comparison. These answer different questions. Can a change to FLAML improve its trade-off under the same constraints? How competitive would the resulting system be against another maintained implementation?
 
 **Why start here?** Historical results favor AutoGluon on the exact OpenML tasks in this repository. Recent AutoGluon presets combine a portfolio with weighted selection even when they have zero stacking levels. Our timing data point to two costs we can actually change on CPU, the number of validation fits and the time spent scoring possible votes. The evidence supports testing the design. Its predictive performance remains unknown.
