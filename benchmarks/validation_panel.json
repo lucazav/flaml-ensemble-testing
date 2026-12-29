@@ -1,0 +1,300 @@
+{
+  "suites": {
+    "271": {
+      "name": "AutoML Benchmark All Classification",
+      "url": "https://www.openml.org/s/271"
+    },
+    "269": {
+      "name": "AutoML Benchmark Regression",
+      "url": "https://www.openml.org/s/269"
+    }
+  },
+  "split": {
+    "repeat": 0,
+    "sample": 0,
+    "folds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "seed_pilot": 701,
+  "trials_pilot": 18,
+  "min_trials": 9,
+  "max_trials": 300,
+  "multipliers": [
+    1,
+    2,
+    4
+  ],
+  "tasks": [
+    {
+      "source": {
+        "task_id": 168350,
+        "suite_id": 271,
+        "name": "phoneme",
+        "metric": "roc_auc",
+        "dataset_id": 1489,
+        "dataset_version": 1,
+        "target": "Class",
+        "ignore_attributes": [],
+        "row_id_attributes": [],
+        "data_url": "https://openml.org/data/v1/download/1592281/phoneme.arff",
+        "data_md5": "902ff27649dbfb512f3fb01fc05c6b24",
+        "data_sha256": "8dcd1c5236cea66cdc4e75cb84fbb4da7a4b1e8b1fe5ad5cd3fd825a1ae4c48b",
+        "splits_url": "https://openml.org/api_splits/get/168350/Task_168350_splits.arff",
+        "splits_sha256": "9a119f05550ea6ccb2204dc603e39f69cb4824cbd7182be9163bdc63b6cc6a3c",
+        "rows": 5404,
+        "features": 5
+      },
+      "base_seconds": 0.4,
+      "pilot_seconds": {
+        "single": 0.226,
+        "vote": 0.474,
+        "selection": 0.237,
+        "refit": 0.039,
+        "search": 0.197,
+        "stack": 0.378
+      }
+    },
+    {
+      "source": {
+        "task_id": 359971,
+        "suite_id": 271,
+        "name": "PhishingWebsites",
+        "metric": "roc_auc",
+        "dataset_id": 4534,
+        "dataset_version": 1,
+        "target": "Result",
+        "ignore_attributes": [],
+        "row_id_attributes": [],
+        "data_url": "https://openml.org/data/v1/download/1798106/PhishingWebsites.arff",
+        "data_md5": "fa52215c3e8caba4b765afa33bc92657",
+        "data_sha256": "3bcf93b1612306537ee2737751f1bac185b2a77886ab376644c3bf0c7f7cb3e6",
+        "splits_url": "https://openml.org/api_splits/get/359971/Task_359971_splits.arff",
+        "splits_sha256": "a9deb00f8e7a5e628df2bbb6776511f8594b212d5d261d4aedff03922f2d09c3",
+        "rows": 11055,
+        "features": 30
+      },
+      "base_seconds": 0.7,
+      "pilot_seconds": {
+        "single": 0.441,
+        "vote": 0.784,
+        "selection": 0.22,
+        "refit": 0.118,
+        "search": 0.444,
+        "stack": 0.925
+      }
+    },
+    {
+      "source": {
+        "task_id": 359982,
+        "suite_id": 271,
+        "name": "bank-marketing",
+        "metric": "roc_auc",
+        "dataset_id": 1461,
+        "dataset_version": 1,
+        "target": "Class",
+        "ignore_attributes": [],
+        "row_id_attributes": [],
+        "data_url": "https://openml.org/data/v1/download/1586218/bank-marketing.arff",
+        "data_md5": "b29d2eb78e508569fd41172c97bda00e",
+        "data_sha256": "7381f5eec0cfcd20b70e70988ead1cff758fa1e9402e1f800ee8a4b59529e4b2",
+        "splits_url": "https://openml.org/api_splits/get/359982/Task_359982_splits.arff",
+        "splits_sha256": "a8208e59149307bb00edfe41709585bb3bb965978c9babc2dc06d33675ef28b5",
+        "rows": 45211,
+        "features": 16
+      },
+      "base_seconds": 2.0,
+      "pilot_seconds": {
+        "single": 1.12,
+        "vote": 2.177,
+        "selection": 0.614,
+        "refit": 0.427,
+        "search": 1.121,
+        "stack": 2.809
+      }
+    },
+    {
+      "source": {
+        "task_id": 359954,
+        "suite_id": 271,
+        "name": "eucalyptus",
+        "metric": "log_loss",
+        "dataset_id": 188,
+        "dataset_version": 1,
+        "target": "Utility",
+        "ignore_attributes": [],
+        "row_id_attributes": [],
+        "data_url": "https://openml.org/data/v1/download/3625/eucalyptus.arff",
+        "data_md5": "adaf2938bd76922c010d3d32592bdb80",
+        "data_sha256": "59a2fe2cb13540ea64a01faba34048209e096bb75a105b9c053950df4f6d678c",
+        "splits_url": "https://openml.org/api_splits/get/359954/Task_359954_splits.arff",
+        "splits_sha256": "ed91d60ba8898d48877b73b73c70734a93823d010bb26eb3e615c80298c05b7a",
+        "rows": 736,
+        "features": 19
+      },
+      "base_seconds": 0.4,
+      "pilot_seconds": {
+        "single": 0.169,
+        "vote": 0.425,
+        "selection": 0.217,
+        "refit": 0.016,
+        "search": 0.191,
+        "stack": 0.535
+      }
+    },
+    {
+      "source": {
+        "task_id": 359970,
+        "suite_id": 271,
+        "name": "GesturePhaseSegmentationProcessed",
+        "metric": "log_loss",
+        "dataset_id": 4538,
+        "dataset_version": 1,
+        "target": "Phase",
+        "ignore_attributes": [],
+        "row_id_attributes": [],
+        "data_url": "https://openml.org/data/v1/download/1798765/GesturePhaseSegmentationProcessed.arff",
+        "data_md5": "31a6e4f8cdae2b8141c1f754e0366007",
+        "data_sha256": "939a5a0dda808213908be1f2385fc1bbb13e9df68ca7d64d1466f2da3f9824e2",
+        "splits_url": "https://openml.org/api_splits/get/359970/Task_359970_splits.arff",
+        "splits_sha256": "6e7c3c034e76ca5730e10bee8be279d4e2f40158835be38ef1bed6bfbe7077d0",
+        "rows": 9873,
+        "features": 32
+      },
+      "base_seconds": 1.5,
+      "pilot_seconds": {
+        "single": 1.351,
+        "vote": 1.579,
+        "selection": 0.236,
+        "refit": 0.234,
+        "search": 1.106,
+        "stack": 2.076
+      }
+    },
+    {
+      "source": {
+        "task_id": 359981,
+        "suite_id": 271,
+        "name": "jungle_chess_2pcs_raw_endgame_complete",
+        "metric": "log_loss",
+        "dataset_id": 41027,
+        "dataset_version": 1,
+        "target": "class",
+        "ignore_attributes": [],
+        "row_id_attributes": [],
+        "data_url": "https://openml.org/data/v1/download/18631418/jungle_chess_2pcs_raw_endgame_complete.arff",
+        "data_md5": "25ca110c24c9dc3ffdcb5c2453382778",
+        "data_sha256": "647f9cded1b34558bd4587106bfabcb908e706194e78d3014fea6d594e909d75",
+        "splits_url": "https://openml.org/api_splits/get/359981/Task_359981_splits.arff",
+        "splits_sha256": "49d28bc1db60eba53a418dc170aad7b5b5c8115d4f85dc361de1769cd284ad87",
+        "rows": 44819,
+        "features": 6
+      },
+      "base_seconds": 1.3,
+      "pilot_seconds": {
+        "single": 0.766,
+        "vote": 1.308,
+        "selection": 0.489,
+        "refit": 0.034,
+        "search": 0.771,
+        "stack": 1.747
+      }
+    },
+    {
+      "source": {
+        "task_id": 167210,
+        "suite_id": 269,
+        "name": "Moneyball",
+        "metric": "rmse",
+        "dataset_id": 41021,
+        "dataset_version": 2,
+        "target": "RS",
+        "ignore_attributes": [],
+        "row_id_attributes": [],
+        "data_url": "https://openml.org/data/v1/download/18626236/Moneyball.arff",
+        "data_md5": "02c4e8eebda23a22df68cde0ec53c9de",
+        "data_sha256": "1ef7013b57ff2ce89a0b8b25dc643ce7eca4b24d6b93785c2945983b2e8364e2",
+        "splits_url": "https://openml.org//api_splits/get/167210/Task_167210_splits.arff",
+        "splits_sha256": "2d0a0297085b3752c90a30063acd9181824db65ec8899b94867f94370a86e717",
+        "rows": 1232,
+        "features": 14
+      },
+      "base_seconds": 0.4,
+      "pilot_seconds": {
+        "single": 0.197,
+        "vote": 0.266,
+        "selection": 0.043,
+        "refit": 0.021,
+        "search": 0.202,
+        "stack": 0.501
+      }
+    },
+    {
+      "source": {
+        "task_id": 359936,
+        "suite_id": 269,
+        "name": "elevators",
+        "metric": "rmse",
+        "dataset_id": 216,
+        "dataset_version": 1,
+        "target": "Goal",
+        "ignore_attributes": [],
+        "row_id_attributes": [],
+        "data_url": "https://openml.org/data/v1/download/3653/elevators.arff",
+        "data_md5": "dff17dfd0e44dcd867a0097b26241027",
+        "data_sha256": "dbf7a8f4531b11a3b295a5f0e84503032c66a64986d74dd673112a0da5cd41f2",
+        "splits_url": "https://openml.org//api_splits/get/359936/Task_359936_splits.arff",
+        "splits_sha256": "dee770a07fe1bb5e08b64b7587b8c70d26019027fd0680c3174cfdd698940735",
+        "rows": 16599,
+        "features": 18
+      },
+      "base_seconds": 1.1,
+      "pilot_seconds": {
+        "single": 0.773,
+        "vote": 0.867,
+        "selection": 0.044,
+        "refit": 0.034,
+        "search": 0.788,
+        "stack": 1.463
+      }
+    },
+    {
+      "source": {
+        "task_id": 233211,
+        "suite_id": 269,
+        "name": "diamonds",
+        "metric": "rmse",
+        "dataset_id": 42225,
+        "dataset_version": 1,
+        "target": "price",
+        "ignore_attributes": [],
+        "row_id_attributes": [],
+        "data_url": "https://openml.org/data/v1/download/21792853/diamonds.arff",
+        "data_md5": "ad048e0eed26e539e61d209f4f99cb14",
+        "data_sha256": "0bbef7a24061e5cc4e8591eea59417948a2d2286401675b57163a555e1849b40",
+        "splits_url": "https://openml.org//api_splits/get/233211/Task_233211_splits.arff",
+        "splits_sha256": "283d4b42890169a00d36d863992da387bb5cd2d88320271ed89cde4b56b29299",
+        "rows": 53940,
+        "features": 9
+      },
+      "base_seconds": 2.9,
+      "pilot_seconds": {
+        "single": 1.54,
+        "vote": 1.681,
+        "selection": 0.049,
+        "refit": 0.109,
+        "search": 1.522,
+        "stack": 4.098
+      }
+    }
+  ]
+}
