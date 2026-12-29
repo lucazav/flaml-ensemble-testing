@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="542" viewBox="0 0 930 542" role="img">
+<title>Paired outer test folds against standard FLAML</title>
+<rect width="930" height="542" rx="14" fill="#f7f9fc"/>
+<g font-family="system-ui, sans-serif" fill="#1b3148" font-size="15">
+<text x="26" y="40" font-weight="700" font-size="23">Outer test folds vs. standard FLAML</text>
+<text x="26" y="67">Each bar spans all folds for that problem type. Counts compare paired scores.</text>
+<rect x="685" y="91" width="11" height="11" fill="#08786f"/>
+<text x="702" y="102" font-weight="600">Wins</text>
+<rect x="763" y="91" width="11" height="11" fill="#bbc6d4"/>
+<text x="780" y="102" font-weight="600">Ties</text>
+<rect x="841" y="91" width="11" height="11" fill="#c34f29"/>
+<text x="858" y="102" font-weight="600">Losses</text>
+<path d="M26 116H904" stroke="#d3dce6"/>
+<text x="26" y="146" font-size="17" font-weight="700">Binary</text>
+<text x="26" y="170">AUC ↑</text>
+<text x="26" y="194" fill="#50657b">60 folds</text>
+<text x="155" y="147" font-weight="600">Vote</text>
+<rect x="218.00" y="132" width="364.17" height="19" fill="#08786f"/>
+<text x="720" y="147" text-anchor="middle">50</text>
+<rect x="582.17" y="132" width="0.00" height="19" fill="#bbc6d4"/>
+<text x="798" y="147" text-anchor="middle">0</text>
+<rect x="582.17" y="132" width="72.83" height="19" fill="#c34f29"/>
+<text x="876" y="147" text-anchor="middle">10</text>
+<text x="155" y="183" font-weight="600">Auto</text>
+<rect x="218.00" y="168" width="364.17" height="19" fill="#08786f"/>
+<text x="720" y="183" text-anchor="middle">50</text>
+<rect x="582.17" y="168" width="0.00" height="19" fill="#bbc6d4"/>
+<text x="798" y="183" text-anchor="middle">0</text>
+<rect x="582.17" y="168" width="72.83" height="19" fill="#c34f29"/>
+<text x="876" y="183" text-anchor="middle">10</text>
+<text x="155" y="219" font-weight="600">Stack</text>
+<rect x="218.00" y="204" width="247.63" height="19" fill="#08786f"/>
+<text x="720" y="219" text-anchor="middle">34</text>
+<rect x="465.63" y="204" width="0.00" height="19" fill="#bbc6d4"/>
+<text x="798" y="219" text-anchor="middle">0</text>
+<rect x="465.63" y="204" width="189.37" height="19" fill="#c34f29"/>
+<text x="876" y="219" text-anchor="middle">26</text>
+<path d="M26 253H904" stroke="#d3dce6"/>
+<text x="26" y="283" font-size="17" font-weight="700">Multiclass</text>
+<text x="26" y="307">Log loss ↓</text>
+<text x="26" y="331" fill="#50657b">60 folds</text>
+<text x="155" y="284" font-weight="600">Vote</text>
+<rect x="218.00" y="269" width="14.57" height="19" fill="#08786f"/>
+<text x="720" y="284" text-anchor="middle">2</text>
+<rect x="232.57" y="269" width="364.17" height="19" fill="#bbc6d4"/>
+<text x="798" y="284" text-anchor="middle">50</text>
+<rect x="596.73" y="269" width="58.27" height="19" fill="#c34f29"/>
+<text x="876" y="284" text-anchor="middle">8</text>
+<text x="155" y="320" font-weight="600">Auto</text>
+<rect x="218.00" y="305" width="0.00" height="19" fill="#08786f"/>
+<text x="720" y="320" text-anchor="middle">0</text>
+<rect x="218.00" y="305" width="437.00" height="19" fill="#bbc6d4"/>
+<text x="798" y="320" text-anchor="middle">60</text>
+<rect x="655.00" y="305" width="0.00" height="19" fill="#c34f29"/>
+<text x="876" y="320" text-anchor="middle">0</text>
+<text x="155" y="356" font-weight="600">Stack</text>
+<rect x="218.00" y="341" width="233.07" height="19" fill="#08786f"/>
+<text x="720" y="356" text-anchor="middle">32</text>
+<rect x="451.07" y="341" width="0.00" height="19" fill="#bbc6d4"/>
+<text x="798" y="356" text-anchor="middle">0</text>
+<rect x="451.07" y="341" width="203.93" height="19" fill="#c34f29"/>
+<text x="876" y="356" text-anchor="middle">28</text>
+<path d="M26 390H904" stroke="#d3dce6"/>
+<text x="26" y="420" font-size="17" font-weight="700">Regression</text>
+<text x="26" y="444">RMSE ↓</text>
+<text x="26" y="468" fill="#50657b">80 folds</text>
+<text x="155" y="421" font-weight="600">Vote</text>
+<rect x="218.00" y="406" width="218.50" height="19" fill="#08786f"/>
+<text x="720" y="421" text-anchor="middle">40</text>
+<rect x="436.50" y="406" width="10.93" height="19" fill="#bbc6d4"/>
+<text x="798" y="421" text-anchor="middle">2</text>
+<rect x="447.43" y="406" width="207.57" height="19" fill="#c34f29"/>
+<text x="876" y="421" text-anchor="middle">38</text>
+<text x="155" y="457" font-weight="600">Auto</text>
+<rect x="218.00" y="442" width="174.80" height="19" fill="#08786f"/>
+<text x="720" y="457" text-anchor="middle">32</text>
+<rect x="392.80" y="442" width="163.88" height="19" fill="#bbc6d4"/>
+<text x="798" y="457" text-anchor="middle">30</text>
+<rect x="556.67" y="442" width="98.33" height="19" fill="#c34f29"/>
+<text x="876" y="457" text-anchor="middle">18</text>
+<text x="155" y="493" font-weight="600">Stack</text>
+<rect x="218.00" y="478" width="338.68" height="19" fill="#08786f"/>
+<text x="720" y="493" text-anchor="middle">62</text>
+<rect x="556.67" y="478" width="0.00" height="19" fill="#bbc6d4"/>
+<text x="798" y="493" text-anchor="middle">0</text>
+<rect x="556.67" y="478" width="98.33" height="19" fill="#c34f29"/>
+<text x="876" y="493" text-anchor="middle">18</text>
+</g>
+</svg>

@@ -158,6 +158,56 @@ def render(primary, secondary, manifest):
     return "\n".join(lines)
 
 
+def fold_chart(primary, secondary):
+    """Show how often each strategy improves on the independent single winner."""
+    colors = ("#08786f", "#bbc6d4", "#c34f29")
+    lines = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="930" height="542" viewBox="0 0 930 542" role="img">',
+        "<title>Paired outer test folds against standard FLAML</title>",
+        '<rect width="930" height="542" rx="14" fill="#f7f9fc"/>',
+        '<g font-family="system-ui, sans-serif" fill="#1b3148" font-size="15">',
+        '<text x="26" y="40" font-weight="700" font-size="23">Outer test folds vs. standard FLAML</text>',
+        '<text x="26" y="67">Each bar spans all folds for that problem type. Counts compare paired scores.</text>',
+    ]
+    for pos, (color, label) in enumerate(zip(colors, ("Wins", "Ties", "Losses"), strict=True)):
+        x = 711 + pos * 78
+        lines.append(f'<rect x="{x - 26}" y="91" width="11" height="11" fill="{color}"/>')
+        lines.append(f'<text x="{x - 9}" y="102" font-weight="600">{label}</text>')
+    for i, (metric, label) in enumerate(zip(METRICS, ("Binary", "Multiclass", "Regression"), strict=True)):
+        y = 124 + 137 * i
+        pairs = [
+            (r, s)
+            for r, s in zip(primary["records"], secondary["records"], strict=True)
+            if r["metric"] == metric
+        ]
+        lines.extend(
+            [
+                f'<path d="M26 {y - 8}H904" stroke="#d3dce6"/>',
+                f'<text x="26" y="{y + 22}" font-size="17" font-weight="700">{label}</text>',
+                f'<text x="26" y="{y + 46}">{METRICS[metric]}</text>',
+                f'<text x="26" y="{y + 70}" fill="#50657b">{len(pairs)} folds</text>',
+            ]
+        )
+        for j, method in enumerate(("vote", "auto", "stack")):
+            baseline = [r["scores"]["baseline"] for r, _ in pairs]
+            values = [s["scores"]["baseline"] if method == "stack" else r["scores"][method] for r, s in pairs]
+            counts = _win_tie_loss(
+                [_direction(metric) * (v - b) for v, b in zip(values, baseline, strict=True)]
+            )
+            bottom = y + 23 + j * 36
+            lines.append(f'<text x="155" y="{bottom}" font-weight="600">{LABELS[method]}</text>')
+            x = 218.0
+            for pos, (color, key) in enumerate(zip(colors, ("wins", "ties", "losses"), strict=True)):
+                n = counts[key]
+                width = 437 * n / len(pairs)
+                lines.append(
+                    f'<rect x="{x:.2f}" y="{bottom - 15}" width="{width:.2f}" height="19" fill="{color}"/>'
+                )
+                x += width
+                lines.append(f'<text x="{720 + 78 * pos}" y="{bottom}" text-anchor="middle">{n}</text>')
+    return "\n".join([*lines, "</g>", "</svg>", ""])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results"))
@@ -167,6 +217,7 @@ def main():
         json.loads((args.results / name).read_text()) for name in ("benchmark.json", "stacking.json")
     )
     (args.results / "TABLES.md").write_text(render(primary, secondary, manifest), encoding="utf-8")
+    (args.results / "folds.svg").write_text(fold_chart(primary, secondary), encoding="utf-8")
 
 
 if __name__ == "__main__":

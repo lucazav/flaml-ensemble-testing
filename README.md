@@ -1,12 +1,127 @@
-# FLAML ensemble testing
+# Caruana voting for FLAML 3.1.0
 
-[Read the comparison of FLAML 3.1.0 and Azure AutoML](comparison.md) for the selection rules, voting weights, stacking inputs and source references.
+`CaruanaAutoML` trains a FLAML search once, saves held-out predictions from the trials and combines selected models by weighted voting. It supports binary classification, multiclass classification and single-output regression. The selector follows the public Azure AutoML tabular runtime. Training and inference run locally.
 
-Run the 12 local checks with Python 3.12 in a virtual environment.
+- [Benchmark report](results/REPORT.md) and [per-task scores](results/TABLES.md) compare standard FLAML, FLAML stacking, weighted voting and a validation-based choice on 20 OpenML tasks.
+- [Implementation plan](IMPLEMENTATION_PLAN.md) records the primary comparison and a separate 12-task extension.
+- [FLAML and Azure comparison](comparison.md) links to the upstream implementations and examples of generated Azure code.
+
+## Install from this checkout
+
+Use Git and Python 3.12 to reproduce the experiment. The package pins Microsoft's [FLAML v3.1.0 commit](https://github.com/microsoft/FLAML/tree/5f950e814dcd1773e0fe0d4383c32da13586cdcd) because availability on package indexes varies.
 
 ```sh
-python -m pip install "flaml[automl]==3.1.0" "scikit-learn==1.10.0" "lightgbm==4.7.0" "numpy==2.6.0"
-python verify_stacking.py
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -c benchmark-constraints.txt -e '.[benchmark,test]'
+python -m pytest -q
 ```
 
-[The script](verify_stacking.py) uses synthetic data and requires no Azure credentials. Compare `winner`, `supplied` and `fitted` in the output to see how the search winner, the estimator passed to scikit-learn and the fitted meta-learner can differ.
+For inference and training alone, use `python -m pip install -e .`. The Azure runtime is optional and used only by the parity diagnostic.
+
+## Train once and compare predictions
+
+```python
+from sklearn.datasets import load_breast_cancer
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import train_test_split
+
+from flaml_ensemble import CaruanaAutoML
+
+X, y = load_breast_cancer(return_X_y=True, as_frame=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, stratify=y, test_size=0.2, random_state=42
+)
+model = CaruanaAutoML(strategy="auto").fit(
+    X_train, y_train, task="classification", metric="roc_auc",
+    max_iter=15, eval_method="holdout", split_ratio=0.2, seed=42,
+)
+print(model.chosen_strategy_, model.single_score_, model.vote_score_)
+for member in model.members_:
+    print(member["trial_id"], member["learner"], member["count"], member["weight"])
+
+for strategy in ("single", "vote", "auto"):
+    proba = model.predict_proba(X_test, strategy=strategy)
+    print(strategy, roc_auc_score(y_test, proba[:, 1]))
+```
+
+For regression with out-of-fold predictions, use the same API.
+
+```python
+from sklearn.datasets import load_diabetes
+from sklearn.metrics import root_mean_squared_error
+from sklearn.model_selection import train_test_split
+
+from flaml_ensemble import CaruanaAutoML
+
+X, y = load_diabetes(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)
+model = CaruanaAutoML().fit(
+    X_train, y_train, task="regression", metric="rmse", eval_method="cv", n_splits=5
+)
+print(root_mean_squared_error(y_test, model.predict(X_test)))
+```
+
+### How to choose a prediction
+
+| Strategy | Behavior |
+|---|---|
+| `"vote"` (default) | Return the selected weighted vote even if its validation score trails the single winner. |
+| `"single"` | Return the FLAML winner from the same search. The underlying fitted search is available as `model.automl_`. |
+| `"auto"` | Use the vote only if its validation score improves on the single winner. Numerical ties favor the single model. |
+
+All three strategies fit both outputs. A prediction override never retrains. `chosen_strategy_` records the automatic decision regardless of the default strategy. The two scores use the metric's natural units. These are selection scores on the same inner data used for tuning. Assess generalization on untouched outer data.
+
+## Implementation and scope
+
+1. [The adapter](flaml_ensemble/automl.py) subclasses FLAML's `AutoML` for two private hooks, `_log_trial` and `_search`. [The validation metric](flaml_ensemble/_capture.py) observes fitted estimators before FLAML releases them. It uses FLAML's metric losses and checks fold alignment. FLAML still handles preprocessing, search, fitting, label encoding and retraining. A previously saved single winner cannot recover the other trials.
+2. Keep the best 50 eligible trials by default. Several configurations of the same learner can enter. Invalid prediction shapes, non-finite values and invalid losses disqualify a trial. Classification needs probability estimates. The selector scores probability averages using the canonical class order. For label metrics, native search uses the model's own `predict` rule. In CV each fold contributes equally to the score.
+3. [Caruana selection](flaml_ensemble/selection.py) initializes with up to five models within 5% of the best score, capped at half the budget rounded down with a minimum of one. It tries every addition with replacement, breaking ties by individual performance and then trial order. It retains the earliest strictly best prefix, including initialization. The default budget is `min(15, max_iter)`. Override it with `iterations` and the candidate cap with `max_candidates` in the constructor.
+4. [Weighted voting](flaml_ensemble/voting.py) uses occurrence counts in that prefix divided by its length. It averages class probabilities or numeric predictions. A trial chosen 6 times in a 12-position prefix receives weight 0.5. Refit each distinct selected configuration once on all training rows and reuse FLAML's full-data winner when possible. This refit policy is specific to the adapter. The optional automatic decision is also local.
+5. Inspect `trajectory_` for all zero-based trial IDs in selection order, `selection_positions_` for the retained prefix length, and `members_` for configurations, counts, weights and validation scores. The fitted object releases cached validation predictions. Prediction memory during search grows with the candidate cap, number of validation rows and class count.
+
+Use dense tabular NumPy arrays or pandas frames with a one-dimensional target. Set `eval_method` to `"holdout"` or `"cv"` and supply at least two trials. The default learners are `rf`, `extra_tree` and `lgbm`. Binary classification defaults to `roc_auc`, multiclass to `log_loss`, and regression to `r2`.
+
+| Task | Supported metrics |
+|---|---|
+| Classification | `log_loss`, `accuracy`, `macro_f1`, `micro_f1`, plus `roc_auc` and `ap` for binary targets |
+| Regression | `rmse`, `mse`, `mae`, `r2` |
+
+The bridge supports `estimator_list`, `n_splits`, `split_ratio`, `max_iter`, `time_budget`, `seed`, `n_jobs`, `sample_weight`, `learner_selector`, `verbose`, `log_file_name`, `starting_points`, `custom_hp`, `hpo_method` and `early_stop`. A positive time budget limits search. Selection and final fitting add time. Local sequential trials use a shared split, full-size samples, no class augmentation or label overlap, and full retraining. FLAML fits its common preprocessing on the input to `fit` before the inner split. Keep test rows outside this call. Distributed search, grouped or time-based splits, custom metrics and automatic feature engineering are outside this version's scope.
+
+## Reproduce the benchmark
+
+Run from the repository root. The [manifest](benchmarks/manifest.json) pins task and dataset IDs, target columns, excluded columns, split URLs and checksums. The first run downloads the OpenML data. The runner validates cached inputs and resumes successful folds with matching configuration, data, sources and package versions. Use a new `--run-cache` path to measure fresh timings.
+
+```sh
+python -m benchmarks.data fetch
+python -m benchmarks.run --workers 3
+python -m benchmarks.run --workers 3 --control stacking
+python -m benchmarks.report
+```
+
+For a quick check that keeps the full artifacts intact, run a single fold on three tasks.
+
+```sh
+python -m benchmarks.run --tasks 146818 359959 359935 --folds 0 --output .cache/smoke.json
+```
+
+Each JSON file includes settings, software versions, source digests, task fingerprints, errors, per-fold scores, timings, trial trajectories and member weights. The stacking control records the fitted meta-learner. Its baseline validation score belongs to the single winner before stacking. The report command audits the paired records, member frequencies, automatic choices and repeatability before rebuilding `results/TABLES.md` and `results/folds.svg`.
+
+## Check selector parity with Microsoft's runtime
+
+The optional [diagnostic](benchmarks/azure_parity.py) checks the SHA-256 digest of the official Azure wheel before executing selected methods from its `EnsembleSelector` class. It supplies the same predictions, folds and metric evaluator to both selectors. The Python version flag only selects a compatible wheel for download. There is no need to install the Azure SDK or provide credentials.
+
+```sh
+python -m pip download --only-binary=:all: --no-deps --python-version 3.11 \
+  --index-url https://pypi.org/simple --dest .cache azureml-automl-runtime==1.62.0.post1
+python -m benchmarks.azure_parity \
+  --wheel .cache/azureml_automl_runtime-1.62.0.post1-py3-none-any.whl \
+  --output results/azure-parity.json
+```
+
+The check isolates selection. Azure's model training, metric implementation, deployment and managed job scheduling are outside this experiment. No Microsoft source files are redistributed here.
+
+## Earlier stacking investigation
+
+Run `python verify_stacking.py` for the 12 synthetic checks behind [microsoft/FLAML#1786](https://github.com/microsoft/FLAML/issues/1786). Compare `winner`, `supplied` and `fitted` in the output to identify the search winner and the supplied and fitted meta-learners.
