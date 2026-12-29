@@ -68,6 +68,23 @@ The vote beat FLAML on five task means and stacking on six. Against FLAML it won
 
 The results support **offering weighted voting as an option**. Regression is the clearest use case in this sample. For tight training or serving budgets the single winner remains a good starting point. The practical choice depends on the cost of the search and final refits, the task and the importance of inference latency. This small panel and the changes across seeds give insufficient grounds to replace the current default.
 
+### Method selection rules
+
+Apply the training and serving constraints first. Use the task-specific rows to choose which methods to evaluate within those constraints.
+
+| Situation | Recommendation | Evidence from the validation |
+|---|---|---|
+| Tight training budget | Start with **FLAML single**. Measure total fit time and reserve time for the final refit. | At 1× it beat voting on seven of nine tasks at comparable times. Stacking exceeded the three-way timing tolerance on seven tasks. |
+| Low inference latency is a priority | Start with **FLAML single**. Benchmark the candidates at the expected batch size and concurrency. | At 2×, prediction averaged 13.03 ms per test fold for the single model, 17.75 ms for stacking and 24.33 ms for voting. |
+| Regression with room for ensemble refits | Try **Caruana voting** first alongside the independent single-model baseline. | Voting had the lowest mean RMSE on all three regression tasks at 1.5×, 2× and 4×. Its RMSE reductions versus the single model at 2× ranged from 1.42% to 5.99%. |
+| Binary classification evaluated by ROC AUC | Start with **FLAML single** and compare it with voting if the budget allows. | The single model led on two of three tasks at every budget. Voting led on bank-marketing from 1.5× onward. |
+| Multiclass classification evaluated by log loss | Compare **all three** if the budget allows. Use **stacking** when it delivers a repeatable, practically meaningful gain within the measured constraints. | At 2× and 4×, each method led on one task. Stacking led on eucalyptus at both budgets. |
+| Dataset size is the only information available | Use **FLAML single** as the baseline and compare candidates on representative validation splits. | At 2× and 4×, voting led on two of the three tasks above 40,000 rows and the single model led on the third. |
+
+Set the minimum worthwhile improvement in the task metric before comparing methods. Compare the candidates on the same validation splits and several search seeds, charging the full measured fit time, including ensemble construction. Choose the simplest candidate that meets deployment constraints when the measured gains are too small or vary across seeds. Reserve the final test set for evaluating the selected procedure. The 1× to 4× multipliers describe the study's task-specific allowances. Calibrate time in seconds on the target hardware.
+
+[Results by task and budget](TABLES.md) · [Exploratory midpoint](1.5x/TABLES.md)
+
 ## How to read the experiment
 
 We selected nine new tasks from the [OpenML AutoML Benchmark classification suite](https://www.openml.org/s/271) and [regression suite](https://www.openml.org/s/269). None shares a task ID, dataset ID, name or data file checksum with the [earlier twenty tasks](../multiseed/REPORT.md). Six exceed the previous maximum of 7,063 rows. The [protocol](../../benchmarks/VALIDATION_PROTOCOL.md) and [panel](../../benchmarks/validation_panel.json) fixed the design and the primary budget before scoring. The nine tasks are a deliberate sample with three tasks per metric. Each task counts once.
