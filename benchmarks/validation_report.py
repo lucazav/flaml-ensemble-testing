@@ -7,7 +7,7 @@ import json
 from itertools import combinations
 from pathlib import Path
 
-from . import data
+from . import data, validation_midpoint
 from .run import _write_json
 from .summary import TOLERANCE, _direction, _win_tie_loss
 from .timed import METHODS, SEEDS
@@ -46,7 +46,7 @@ def check_run(raw, level):
     """Match the realized design to the frozen panel, including source identity."""
     check_panel(data._MANIFEST)
     config = raw["configuration"]
-    expected = budgets(level)
+    expected = validation_midpoint.budgets() if level == validation_midpoint.LEVEL else budgets(level)
     if (
         config.get("level") != level
         or (config["min_trials"], config["max_trials"]) != LIMITS
@@ -71,12 +71,18 @@ def check_run(raw, level):
     return rows
 
 
-def results_by_level(folder):
+def results_by_level(folder, include_midpoint=False):
     samples, summaries = {}, {}
     previous_config = None
-    for level in LEVELS:
+    levels = (*LEVELS, validation_midpoint.LEVEL) if include_midpoint else LEVELS
+    for level in levels:
         raw = json.loads((folder / f"{level}x" / "runs.json").read_text(encoding="utf-8"))
         config = {k: v for k, v in raw["configuration"].items() if k not in ("level", "budgets")}
+        if level == validation_midpoint.LEVEL:
+            # Compare the shared training code after accounting for the extra runner.
+            config["source_sha256"] = config["source_sha256"].copy()
+            if not config["source_sha256"].pop("benchmarks/validation_midpoint.py", None):
+                raise ValueError("Missing midpoint runner fingerprint")
         if previous_config is not None and config != previous_config:
             raise ValueError("Configuration changed between budgets")
         previous_config = config
@@ -123,7 +129,7 @@ def level_table(stats):
         "",
         (
             "Each cell counts task wins / ties / losses for the first method. Each task contributes one "
-            "mean over ten official outer folds and three HPO seeds. The primary level is 2×. Click a "
+            f"mean over ten official outer folds and three HPO seeds. The primary level is {PRIMARY}×. Click a "
             "level to inspect exact task scores, timing and seed variability."
         ),
         "",
@@ -323,30 +329,44 @@ def level_table(stats):
     return "\n".join([*rows, ""])
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results", type=Path, default=OUTPUT)
-    folder = parser.parse_args(argv).results
-    samples, stats = results_by_level(folder)
-    for level, summary in stats.items():
-        destination = folder / f"{level}x"
-        _write_json(destination / "summary.json", summary)
-        links = (
-            "[Study findings](../REPORT.md) · [All levels](../TABLES.md) · [Paired records](../paired.csv)"
-        )
-        (destination / "TABLES.md").write_text(
-            tables(summary, title=f"External validation at {level}× budget", links=links), encoding="utf-8"
-        )
-        print(f"{level}x: verified {len(samples[level])} paired cases, total spread {summary['spread']:.2%}")
-    (folder / "TABLES.md").write_text(level_table(stats), encoding="utf-8")
-    (folder / "overview.svg").write_text(overview(stats), encoding="utf-8")
-    (folder / "explore.html").write_text(explorer(stats), encoding="utf-8")
-    fields = ["level", *samples[PRIMARY][0]]
-    with (folder / "paired.csv").open("w", encoding="utf-8", newline="") as handle:
+def _write_pairs(path, samples):
+    fields = ["level", *next(iter(samples.values()))[0]]
+    with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for level, rows in samples.items():
             writer.writerows({"level": level, **r} for r in rows)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path, default=OUTPUT)
+    parser.add_argument("--midpoint", action="store_true", help="Also audit the separate 1.5× supplement")
+    args = parser.parse_args(argv)
+    folder = args.results
+    samples, stats = results_by_level(folder, args.midpoint)
+    for level, summary in stats.items():
+        destination = folder / f"{level}x"
+        _write_json(destination / "summary.json", summary)
+        title = f"External validation at {level}× budget"
+        links = (
+            "[Study findings](../REPORT.md) · [All levels](../TABLES.md) · [Paired records](../paired.csv)"
+        )
+        if level == validation_midpoint.LEVEL:
+            title = "Exploratory 1.5× budget"
+            links = (
+                "[Study findings](../REPORT.md) · [Supplement design](../../../benchmarks/VALIDATION_SUPPLEMENT.md)"
+                " · [Paired records](paired.csv)"
+            )
+            _write_pairs(destination / "paired.csv", {level: samples[level]})
+        (destination / "TABLES.md").write_text(tables(summary, title=title, links=links), encoding="utf-8")
+        print(f"{level}x: verified {len(samples[level])} paired cases, total spread {summary['spread']:.2%}")
+    # Preserve the three prespecified levels even when the supplement is available.
+    stats = {k: stats[k] for k in LEVELS}
+    _write_pairs(folder / "paired.csv", {k: samples[k] for k in LEVELS})
+    (folder / "TABLES.md").write_text(level_table(stats), encoding="utf-8")
+    (folder / "overview.svg").write_text(overview(stats), encoding="utf-8")
+    (folder / "explore.html").write_text(explorer(stats), encoding="utf-8")
 
 
 if __name__ == "__main__":

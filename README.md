@@ -105,6 +105,13 @@ python -m benchmarks.validation_report --results .cache/repeat
 
 The first command verifies suite membership, data hashes, training and test partitions, and counts repeated predictor vectors. The second uses four workers with one thread per model and resumes from matching checkpoints. The training targets sum to 6,741 seconds across workers. Machine load and speed affect how many trials can finish. Use a fresh checkpoint directory for a new measurement. The runner also accepts `--levels 2` to run only the primary level. The combined report needs all three levels.
 
+The [exploratory midpoint](benchmarks/VALIDATION_SUPPLEMENT.md) adds a separate 810 fits after the short budget proved too tight for stacking. To audit all four sets of published records, use `python -m benchmarks.validation_report --midpoint`. For a new measurement, run the three commands above followed by the two below. The [midpoint tables](results/validation/1.5x/TABLES.md) and [midpoint pairs](results/validation/1.5x/paired.csv) remain separate from the three prespecified levels.
+
+```sh
+python -m benchmarks.validation_midpoint --runs .cache/repeat/checkpoints --output .cache/repeat/1.5x
+python -m benchmarks.validation_report --midpoint --results .cache/repeat
+```
+
 ## Reproduce the matched-time study
 
 From the repository root, use the benchmark dependencies above. The [timing protocol](benchmarks/TIME_PROTOCOL.md) and [frozen budgets](benchmarks/time_budgets.json) define the comparison. Each method independently trains all 20 tasks on 10 official folds with 3 seeds. This entails 1,800 fits. The budget applies to the total of 30 fits per method and dataset, including selection, stacking and refitting. Each fit completes 18 to 150 trials. The runner uses four worker processes and limits model threads to one.

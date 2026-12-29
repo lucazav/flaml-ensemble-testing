@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from benchmarks import data, timed, validation
+from benchmarks import data, timed, validation, validation_midpoint
 from benchmarks.validation_data import _suite, repeated_inputs
 from benchmarks.validation_report import budget_changes, check_run, matched_pairs
 from benchmarks.validation_view import explorer, overview, winners
@@ -63,6 +63,22 @@ def test_cache_key_separates_levels_and_preserves_old_config():
         unique.add(validation._digest(config))
     assert len(unique) == 3
     assert previous == timed._config(4)
+
+
+def test_supplement_is_midway_between_the_two_shortest_budgets_and_separately_cached():
+    original = validation.configuration(4, 1)
+    supplement = validation_midpoint.configuration(4)
+    assert validation.LEVELS == (1, 2, 4)
+    assert supplement["level"] == 1.5
+    assert validation._digest(supplement) != validation._digest(original)
+    assert "benchmarks/validation_midpoint.py" in supplement["source_sha256"]
+    assert original == validation.configuration(4, 1)
+    assert sum(b["seconds_per_fit"] for b in supplement["budgets"].values()) * 30 == pytest.approx(481.5)
+    for k, b in supplement["budgets"].items():
+        assert b["seconds_per_fit"] == pytest.approx(1.5 * original["budgets"][k]["seconds_per_fit"])
+        assert b["pilot_seconds"] == original["budgets"][k]["pilot_seconds"]
+    with pytest.raises(ValueError, match="Incorrect"):
+        check_run({"configuration": supplement}, 2)
 
 
 def test_each_worker_uses_the_requested_time_account(monkeypatch):
