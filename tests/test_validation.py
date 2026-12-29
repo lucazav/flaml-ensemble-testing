@@ -12,7 +12,7 @@ import pytest
 
 from benchmarks import data, timed, validation
 from benchmarks.validation_data import _suite, repeated_inputs
-from benchmarks.validation_report import budget_changes, check_run
+from benchmarks.validation_report import budget_changes, check_run, matched_pairs
 from benchmarks.validation_view import explorer, overview, winners
 
 
@@ -131,16 +131,32 @@ def test_winners_preserve_ties_in_both_metric_directions():
     assert winners({"metric": "rmse", **scores}) == ["vote"]
 
 
+def test_pairwise_timing_filter_does_not_discard_a_matched_pair():
+    task = {
+        "metric": "roc_auc",
+        "single": 0.6,
+        "stack": 0.7,
+        "vote": 0.9,
+        "auto": 0.9,
+        "seconds": {"single": 20.0, "stack": 25.0, "vote": 20.5},
+    }
+    counts = matched_pairs([task])
+    assert counts["vote_vs_single"] == {"wins": 1, "ties": 0, "losses": 0}
+    for key in ("vote_vs_stack", "stack_vs_single"):
+        assert sum(counts[key].values()) == 0
+
+
 def test_offline_results_show_the_requested_seed_and_all_tasks():
     tasks = []
     for _, metric in validation.TASKS.values():
         scores = {"metric": metric, "single": 0.55, "stack": 0.60, "vote": 0.63}
         seeds = {str(seed): {**scores, "single": 0.88} for seed in timed.SEEDS}
-        tasks.append({**scores, "seed_means": seeds})
+        tasks.append({**scores, "seed_means": seeds, "spread": 0.2 if not tasks else 0.01})
     stats = {level: {"tasks": tasks} for level in validation.LEVELS}
     full = ET.fromstring(overview(stats))
     assert "All three search seeds" in full.findtext("{*}title")
     assert len(full.findall(".//{*}rect")) == 1 + len(tasks) * len(stats)
+    assert list(full.itertext()).count("Vote†") == len(stats)
     assert "0.88000" not in list(full.itertext())
     seed = ET.fromstring(overview(stats, 42))
     assert "Search seed 42" in seed.findtext("{*}title")

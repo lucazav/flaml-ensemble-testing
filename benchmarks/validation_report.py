@@ -14,10 +14,12 @@ from .timed import METHODS, SEEDS
 from .timed_report import (
     LABELS,
     METRICS,
+    TASK_LIMIT,
     _line,
     _wtl,
     comparisons,
     paired_rows,
+    spread,
     summarize,
     tables,
 )
@@ -27,6 +29,17 @@ from .validation_view import explorer, overview
 LIMITS = PANEL["min_trials"], PANEL["max_trials"]
 LARGE_ROWS = 40000
 PRIMARY = 2
+PAIRS = ("vote_vs_single", "vote_vs_stack", "stack_vs_single")
+
+
+def matched_pairs(tasks):
+    """Keep tasks with comparable fit times for just the two methods in each comparison."""
+    counts = {}
+    for pair in PAIRS:
+        methods = pair.split("_vs_")
+        matched = [t for t in tasks if spread({m: t["seconds"][m] for m in methods}) <= TASK_LIMIT]
+        counts[pair] = comparisons(matched)[pair]
+    return counts
 
 
 def check_run(raw, level):
@@ -75,6 +88,7 @@ def results_by_level(folder):
             [t for t in stats["tasks"] if SOURCES[t["task_id"]]["rows"] >= LARGE_ROWS]
         )
         stats["without_phishing"] = comparisons([t for t in stats["tasks"] if t["task_id"] != 359971])
+        stats["pairwise_within_5pct"] = matched_pairs(stats["tasks"])
         summaries[level] = stats
     return samples, summaries
 
@@ -96,7 +110,7 @@ def budget_changes(summaries):
 
 
 def level_table(stats):
-    keys = ("vote_vs_single", "vote_vs_stack", "stack_vs_single")
+    keys = PAIRS
     rows = [
         "# External validation across training budgets",
         "",
@@ -126,6 +140,25 @@ def level_table(stats):
                 ]
             )
         )
+    rows += [
+        "",
+        "## Sensitivity to realized training time",
+        "",
+        (
+            "The prespecified filter requires all three totals on a dataset to agree within 5%. "
+            "An additional exploratory filter applies the same threshold to just the two methods "
+            "being compared. The denominator for each cell is the sum of its wins, ties and losses."
+        ),
+        "",
+        "| Budget | Filter | Vote vs FLAML | Vote vs Stack | Stack vs FLAML |",
+        "|---|---|---:|---:|---:|",
+    ]
+    for level, s in stats.items():
+        for label, counts in [
+            ("All three", s["within_5pct"]["counts"]),
+            ("Pair only", s["pairwise_within_5pct"]),
+        ]:
+            rows.append(_line([f"{level}×", label, *(_wtl(counts[k]) for k in keys)]))
     rows += [
         "",
         "## Sensitivity to repeated predictors",

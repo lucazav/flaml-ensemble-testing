@@ -4,7 +4,7 @@ from html import escape
 
 from .summary import TOLERANCE, _direction
 from .timed import METHODS, SEEDS
-from .timed_report import LABELS, METRICS
+from .timed_report import LABELS, METRICS, TASK_LIMIT
 from .validation import LEVELS, SOURCES, TASKS, budgets
 
 COLORS = {"single": "#275492", "stack": "#a44920", "vote": "#006950"}
@@ -21,6 +21,10 @@ def winners(scores):
 def _results(stats, task_index, level, seed):
     data = stats[level]["tasks"][task_index]
     return data if seed is None else data["seed_means"][str(seed)]
+
+
+def _time_flag(stats, task_index, level):
+    return "†" if stats[level]["tasks"][task_index]["spread"] > TASK_LIMIT else ""
 
 
 def overview(stats, seed=None):
@@ -58,7 +62,7 @@ def overview(stats, seed=None):
             best = winners(scores)
             m = best[0]
             x = 340 + j * 205
-            label = LABELS[m] if len(best) == 1 else "Tie"
+            label = (LABELS[m] if len(best) == 1 else "Tie") + _time_flag(stats, i, k)
             color, fill = (COLORS[m], FILLS[m]) if len(best) == 1 else ("#415262", "#e2e8ef")
             value = scores[m]
             formatted = f"{value:,.2f}" if abs(value) >= 100 else f"{value:.5f}"
@@ -70,7 +74,7 @@ def overview(stats, seed=None):
                 ]
             )
     svg.append(
-        f'<text x="24" y="{height - 18}" fill="#50657b" font-size="14">Multipliers apply to each task’s own base time. ↑ Higher is better. ↓ Lower is better.</text>'
+        f'<text x="24" y="{height - 18}" fill="#50657b" font-size="14">Budgets scale each task’s base time. ↑ Higher is better. ↓ Lower is better. † Total fit times differ by more than 5%.</text>'
     )
     return "\n".join([*svg, "</g>", "</svg>", ""])
 
@@ -101,7 +105,9 @@ def explorer(stats):
                 lines.append('<tr class="start">' if j == 0 else "<tr>")
                 if j == 0:
                     lines.append(f'<th rowspan="3">{escape(name)}</th><td rowspan="3">{METRICS[metric]}</td>')
-                lines.append(f"<td>{k}×</td><td>{budgets(k)[t]['seconds_per_fit']:.1f}</td>")
+                lines.append(
+                    f"<td>{k}×{_time_flag(stats, i, k)}</td><td>{budgets(k)[t]['seconds_per_fit']:.1f}</td>"
+                )
                 for m in METHODS:
                     style = f' class="{m}"' if m in best else ""
                     lines.append(f"<td{style}>{scores[m]:,.6f}</td>")
@@ -136,7 +142,8 @@ tr.start {{border-top:1px solid #bdcbd9}}
 <p>Choose a search seed or average all three. FLAML selects a single model. Stack fits the native FLAML stack.
 Vote combines configurations using Caruana selection. Each budget starts a new search.</p>
 <p>The time target covers 30 complete fits per method and dataset, shared across seeds and folds.
-Individual fits may take more or less time. The primary comparison uses 2× and all seeds.</p>
+Individual fits may take more or less time. A dagger (†) flags a spread above 5% in the three
+methods’ total training times across all seeds. The primary comparison uses 2× and all seeds.</p>
 {"".join(tabs)}
 {"".join(panes)}
 <p>Scores average the ten official test folds. Bold values lead within 1e-10. All nine tasks are separate from the previous 20-task study.</p>
