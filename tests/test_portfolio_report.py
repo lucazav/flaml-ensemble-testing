@@ -25,6 +25,39 @@ def _pair(task, metric, fold=0, seed=42, **scores):
     }
 
 
+def test_stress_case_links_resolve_for_a_custom_report(tmp_path):
+    from benchmarks.portfolio_report import ROOT, render
+
+    summary = {
+        "fit_records": 0,
+        "failures": [],
+        "panels": {},
+        "draws": 10000,
+        "hybrid_votes_without_native": 0,
+        "raw_file": "runs.json",
+        "sha256": "0" * 64,
+        "inspections": {
+            "car": {
+                "published_cases": [],
+                "largest_log_loss": dict.fromkeys(("hybrid", "vote", "stack", "single"), 1.0),
+            },
+            "phishing_websites": {
+                "comparison": None,
+                "previously_audited_matching_rows": 1,
+                "previously_audited_total_rows": 2,
+                "practical_counts_excluding_task": {"wins": 0, "ties": 0, "losses": 0},
+            },
+        },
+    }
+    report = render(summary, output=tmp_path)
+    for label, filename in (
+        ("Published replay", "multiseed/REPORT.md"),
+        ("Input audit", "validation/data_checks.csv"),
+    ):
+        target = report.split(f"[{label}](", 1)[1].split(")", 1)[0]
+        assert (tmp_path / target).resolve() == ROOT / "results" / filename
+
+
 def test_time_breakdown_tracks_minimum_and_overruns_separately():
     from benchmarks.portfolio_report import _task_diagnostics
 

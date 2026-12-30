@@ -1144,6 +1144,7 @@ def _panel_report(panel, level, cell):
     resources = cell["resources"]
     n = len(resources["tasks"])
     four_matched = cell["four_method_timing_matched"]
+    pair_matched = cell["hybrid_vote_timing_matched"]
     rows = []
     for candidate, reference in COMPARISONS:
         key = f"{candidate}_vs_{reference}"
@@ -1166,6 +1167,14 @@ def _panel_report(panel, level, cell):
         f"### {panel.title()} panel, {level + '×' if level.isdigit() else level} allowance",
         "",
         f"{len(four_matched['tasks'])} of {n} datasets met the four-method 5% timing threshold. The overall spread was {_pct(resources['spread'])}.",
+        "",
+        (
+            f"For hybrid versus Azure vote alone, the overall fit-time spread was "
+            f"{_pct(resources['hybrid_vote_spread'])}. Within the {len(pair_matched['tasks'])} "
+            f"datasets meeting the pairwise 5% threshold, the hybrid recorded "
+            f"**{_wtl(pair_matched['practical'])}** practical wins/ties/losses. "
+            "The timing-matched column below uses the four-method threshold."
+        ),
         "",
         *_table(
             (
@@ -1255,7 +1264,7 @@ def _resource_report(primary):
     ]
 
 
-def render(summary):
+def render(summary, *, output=ROOT / runner.MAIN_OUTPUT):
     """Render the audited, reproducible numeric summary for readers."""
     panel_data = summary["panels"]
     primary = panel_data.get(PRIMARY[0], {}).get(PRIMARY[1])
@@ -1263,6 +1272,13 @@ def render(summary):
         "# Matched-time FLAML tree portfolios",
         "",
         f"The audit verified {summary['fit_records']:,} fit records, including {len(summary['failures']):,} failed fits.",
+        "",
+        (
+            "Each method received the same nominal time allowance. The minimum trial count "
+            "and full-data refits can force overruns. Use the timing-matched subsets when "
+            "comparing methods with different measured training costs. The overrun totals "
+            "sum only positive deviations from the adjusted targets."
+        ),
         "",
         (
             "Azure vote denotes the local Azure-style Caruana implementation on FLAML trials. "
@@ -1307,13 +1323,14 @@ def render(summary):
         ]
     )
     inspections = summary["inspections"]
+    results = relpath(ROOT / "results", Path(output).resolve())
     if inspections:
         lines.extend(["## Published stress cases", ""])
     if "car" in inspections:
         car = inspections["car"]
         lines.extend(
             [
-                "The previously replayed Car cases were folds 2 and 3 at seed 42. The table shows log loss on those same cases under this timing protocol. [Published replay](../../multiseed/REPORT.md)",
+                f"The previously replayed Car cases were folds 2 and 3 at seed 42. The table shows log loss on those same cases under this timing protocol. [Published replay]({results}/multiseed/REPORT.md)",
                 "",
                 *_table(
                     ("Case", *(LABELS[m] for m in METHODS)),
@@ -1343,7 +1360,7 @@ def render(summary):
                 (
                     f"The official PhishingWebsites folds have {phishing['previously_audited_matching_rows']:,} of "
                     f"{phishing['previously_audited_total_rows']:,} test rows with matching predictor vectors in training.{auc} "
-                    f"The sensitivity excluding this task gives a practical record of {_wtl(phishing['practical_counts_excluding_task'])} against Azure vote. [Input audit](../../validation/data_checks.csv)"
+                    f"The sensitivity excluding this task gives a practical record of {_wtl(phishing['practical_counts_excluding_task'])} against Azure vote. [Input audit]({results}/validation/data_checks.csv)"
                 ),
                 "",
             ]
@@ -1414,7 +1431,7 @@ def main(argv=None):
     )
     summary["sha256"] = _digest(summary)
     _write_json(output / "summary.json", summary)
-    (output / "REPORT.md").write_text(render(summary), encoding="utf-8")
+    (output / "REPORT.md").write_text(render(summary, output=output), encoding="utf-8")
     (output / "TASKS.md").write_text(_task_report(summary), encoding="utf-8")
     print(f"Audited {summary['fit_records']} fits. Summary SHA-256 {summary['sha256']}")
     return 0

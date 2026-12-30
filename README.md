@@ -2,7 +2,7 @@
 
 `CaruanaAutoML` trains a FLAML search once, saves held-out predictions from the trials and combines selected models by weighted voting. It supports binary classification, multiclass classification and single-output regression. The selector follows the public Azure AutoML tabular runtime. Training and inference run locally.
 
-- [Tree portfolio](#train-a-tree-portfolio) adds a fourth CPU method with learned starting points, adaptive search and a small weighted vote. See the [implementation plan](docs/superpowers/plans/2026-12-29-flaml-tree-portfolio.md) for the design and prespecified comparisons.
+- [Four-method benchmark](results/portfolio/main/REPORT.md) compares 5,640 fresh fits on the same 29 OpenML tasks. The [tree portfolio](#train-a-tree-portfolio) adds learned starting points, adaptive search and a small weighted vote. See [scores and timings by dataset](results/portfolio/main/TASKS.md) and the [implementation plan](docs/superpowers/plans/2026-12-29-flaml-tree-portfolio.md).
 - [Tabular AutoML research](research/automl/README.md) compares current approaches, reanalyzes historical AMLB results for the same 29 tasks and measures validation costs before proposing a fourth method. The [full-paper review](research/automl/PAPERS.md) checks dataset overlap with TabRepo and TabArena.
 - [External validation](results/validation/REPORT.md) compares the three procedures on nine new OpenML tasks with up to 53,940 rows. [Compare all budgets](results/validation/TABLES.md) or open the [interactive seed comparison](results/validation/explore.html) locally.
 - [Matched-time study](results/multiseed/REPORT.md) and [seed and timing tables](results/multiseed/TABLES.md) compare three training procedures on 20 datasets and three search seeds.
@@ -24,6 +24,21 @@ python -m pytest -q
 For inference and training alone, use `python -m pip install -e .`. The Azure runtime is optional and used only by the parity diagnostic.
 
 ## Train a tree portfolio
+
+**Keep the existing Azure-style vote as the reference for now.** The hybrid missed the prespecified confirmation rule on the nine later tasks at 2×. The median across tasks of each task's median paired warm prediction time ratio was 0.81 for hybrid versus vote. Total hybrid training time was 21% higher. Among the seven tasks with comparable training times, it had three practical wins and three losses. Only one of the three search seeds produced a positive balance on the full panel.
+
+| Panel and allowance | Hybrid vs Azure-style vote, W/T/L | Hybrid extra fit time | Tasks within 5% for the pair | W/T/L on those tasks |
+|---|---:|---:|---:|---:|
+| Original | 8/6/6 | 2.38% | 18/20 | 6/6/6 |
+| Later 1× | 8/0/1 | 90.67% | 3/9 | 2/0/1 |
+| Later 2×, primary | 3/2/4 | 21.26% | 7/9 | 3/1/3 |
+| Later 4× | 1/1/7 | 2.76% | 8/9 | 1/1/6 |
+
+Wins, ties and losses use 0.001 absolute ROC AUC or 1% relative loss as the practical margin. Each task contributes once after averaging the three seeds within each of ten official folds. The pairwise subset ignores timing differences in the other two arms. At 1× the hybrid stopped at the nine-trial minimum in 214 of 270 fits. Search alone exceeded the nominal allowance in 125 fits. Its eight wins came at a substantially higher training cost.
+
+The hybrid's deployed predictor beat its **own** single winner on seven of the nine primary tasks with two practical ties. It kept the single winner in 28 of 270 fits. Its independent search completed a median of 13 trials versus 34 for the Azure-style vote. These observations motivate a separate comparison at fixed trial counts. The experiment changes initialization and selection together, so it cannot isolate either effect.
+
+### Example
 
 The experimental `PortfolioAutoML` estimator loads [three lists of starting points](benchmarks/portfolio/v1.json) from this checkout. Training and prediction work offline. For example, try binary classification on a held-out split.
 
@@ -67,6 +82,19 @@ cmp benchmarks/portfolio/v1.json .cache/portfolio/replay.json
 ```
 
 For a fresh offline build, run `python -m benchmarks.portfolio_data --audit` and `python -m benchmarks.portfolio_build --output .cache/portfolio/rebuild --artifact .cache/portfolio/rebuild/v1.json`. This evaluates 24 configurations on the training rows of each of three official folds per development dataset. Equal objectives are resolved by measured training cost and then by configuration ID. A new measurement can change the order. The main runner checks the frozen artifact and provenance before scoring.
+
+To regenerate the tables from the committed fit records, run `python -m benchmarks.portfolio_report --matrix main`. A separate full rerun uses the frozen portfolio and regenerates all four methods. Keep new timings in their own directory.
+
+```sh
+python -m benchmarks.portfolio_run --matrix smoke --workers 1 \
+    --portfolio benchmarks/portfolio/v1.json \
+    --checkpoints .cache/portfolio/pilot/checkpoints --output .cache/portfolio/pilot/results
+python -m benchmarks.portfolio_run --matrix main --workers 4 \
+    --checkpoints .cache/portfolio/fresh/checkpoints --output .cache/portfolio/fresh/results
+python -m benchmarks.portfolio_report --matrix main --input .cache/portfolio/fresh/results/runs.json
+```
+
+The benchmark uses Linux process RSS sampling and file locks. The run used four single-threaded workers with a four-CPU quota and a 16 GiB memory limit on an AMD EPYC 9V45 host. Repeating the runner command with identical settings resumes completed cases. Timed runs can change the number of trials, predictions and scores across machines. The report can be regenerated deterministically from the same raw records.
 
 ## Train once and compare predictions
 
