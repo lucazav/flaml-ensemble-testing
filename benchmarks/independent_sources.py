@@ -67,7 +67,9 @@ def describe(panel):
             f"All {len(tasks)} tasks use ten disjoint outer test folds. {official} use published "
             "partitions. Other tasks use shuffled folds with seed 701, stratified for classification. "
             "The overlap column counts test rows with at least one identical predictor vector on the "
-            "training side of that split. No rows were removed to improve scores."
+            "training side of that split. No rows were removed to improve scores. To avoid unsupported "
+            "characters in LightGBM, all arms use positional predictor names x0, x1, and so on. "
+            "The original ordered names are stored in the manifest."
         ),
         "",
         (

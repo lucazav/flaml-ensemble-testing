@@ -179,7 +179,7 @@ def case(info, X, y, split, arm, level, seed, plan, choice, history):
         if extra * uses != choice["trials"]:
             raise ValueError("Noninteger pilot charge")
     row.update(procedure=procedure, pilot_trials=extra, pilot_seconds=overhead)
-    if mode == "t" and overhead >= nominal:
+    if mode == "t" and overhead >= target:
         return row | {"status": "infeasible", "seconds": overhead, "trials": extra}
     seconds = max(1e-9, target - overhead) if mode == "t" else UNLIMITED
     limit = 300 if mode == "t" else value - extra
@@ -191,13 +191,13 @@ def case(info, X, y, split, arm, level, seed, plan, choice, history):
             model, stats = _fit(
                 X_train, y_train, metric, info["kind"], procedure, seed, limit, seconds, pilot, recent
             )
+            row.update(_stats(stats, procedure))
         except Exception as error:  # noqa: BLE001 - record failure and charge all elapsed work
             return row | {
                 "status": "failed",
                 "error": repr(error),
                 "seconds": perf_counter() - start + overhead,
             }
-    row.update(_stats(stats, procedure))
     row.update(
         peak_rss=max(peak[0], choice.get("peak_rss", 0) if arm in "IJ" else 0),
         seconds=stats["seconds"] + overhead,

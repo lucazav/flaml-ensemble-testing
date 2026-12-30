@@ -88,7 +88,7 @@ def check_observation(row, choice):
             row["procedure"] == arm and row["pilot_trials"] == row["pilot_seconds"] == 0, "base assignment"
         )
     if status == "infeasible":
-        _check(row["pilot_seconds"] == row["seconds"] >= row["nominal"] and "score" not in row, "infeasible")
+        _check(row["pilot_seconds"] == row["seconds"] >= row["target"] and "score" not in row, "infeasible")
         return
     _check(row["model_trials"] + row["pilot_trials"] == row["trials"], "charged trials")
     _check(6 <= row["model_trials"] <= 300 and (level[0] == "t" or row["trials"] == int(level[1:])), "trials")

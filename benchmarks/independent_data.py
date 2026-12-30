@@ -109,6 +109,8 @@ def prepare(key, kind, meta, X, y, splits):
             ]
         ),
     }
+    info["source_features"] = list(X.columns)
+    X.columns = [f"x{i}" for i in range(X.shape[1])]
     return info, X, y, splits
 
 

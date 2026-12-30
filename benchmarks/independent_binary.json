@@ -1,0 +1,267 @@
+[
+  {
+    "name": "ionosphere",
+    "origin": "uci/ionosphere-radar-returns",
+    "url": "https://archive.ics.uci.edu/dataset/52/ionosphere",
+    "target": "class",
+    "notes": "Johns Hopkins Applied Physics Laboratory radar returns, labeled usable or unusable.",
+    "dataset_id": 59,
+    "task_id": 57,
+    "data_url": "https://openml.org/data/v1/download/59/ionosphere.arff",
+    "data_sha256": "bcbf8c656fe9a44a87df76003b9b2b6b36bfc52c01f0e316014cebbce9ccb701",
+    "splits_url": "https://www.openml.org/api_splits/get/57/Task_57_splits.arff",
+    "splits_sha256": "fece3c4cefe68092ea905df3a57efa0ec6e89810aa7c25088b4e62bcc900ff4c"
+  },
+  {
+    "name": "spambase",
+    "origin": "uci/hp-spambase-email",
+    "url": "https://archive.ics.uci.edu/dataset/94/spambase",
+    "target": "class",
+    "notes": "Hewlett-Packard email examples represented by word and character frequencies.",
+    "dataset_id": 44,
+    "task_id": 43,
+    "data_url": "https://openml.org/data/v1/download/44/spambase.arff",
+    "data_sha256": "f0f6ccd8e8c6b1feeb09c0565ac691d7906cca5373959981512b9934ab4112a6",
+    "splits_url": "https://www.openml.org/api_splits/get/43/Task_43_splits.arff",
+    "splits_sha256": "43f5314cf331835461509aa1a52d53c87a811449669ef47214e4ceefd69a2faf"
+  },
+  {
+    "name": "haberman",
+    "origin": "uci/haberman-survival",
+    "url": "https://archive.ics.uci.edu/dataset/43/haberman+s+survival",
+    "target": "Survival_status",
+    "notes": "Five-year survival following breast surgery at the University of Chicago Billings Hospital.",
+    "dataset_id": 43,
+    "task_id": 42,
+    "data_url": "https://openml.org/data/v1/download/43/haberman.arff",
+    "data_sha256": "ace4afc95cd85865c060d2abebd9cd807da6bdfdeebf94fd44373d71ca9ee390",
+    "splits_url": "https://openml.org/api_splits/get/42/Task_42_splits.arff",
+    "splits_sha256": "ef1865883833bc98d498a73a83ed9c94691544c12d34b57056a3696cff025e01"
+  },
+  {
+    "name": "congressional-voting",
+    "origin": "uci/1984-congressional-voting-records",
+    "url": "https://archive.ics.uci.edu/dataset/105/congressional+voting+records",
+    "target": "Class",
+    "notes": "Party affiliation of 1984 US House members from recorded votes.",
+    "dataset_id": 56,
+    "task_id": 55,
+    "data_url": "https://openml.org/data/v1/download/56/vote.arff",
+    "data_sha256": "ee647a77207729d73d02cea20646afcd274fe9de95711cbf9909c903636cd65f",
+    "splits_url": "https://www.openml.org/api_splits/get/55/Task_55_splits.arff",
+    "splits_sha256": "f5b7b5a3f7e111c8c7c2431aa430db7f7d890dce9cde496c711effdc4176af40"
+  },
+  {
+    "name": "cleveland-heart-disease",
+    "origin": "uci/cleveland-heart-disease",
+    "url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+    "target": "num",
+    "notes": "OpenML Cleveland release with two observed classes. Excluded ca because fluoroscopy is part of the angiographic diagnostic work-up.",
+    "excluded_predictors": [
+      "ca"
+    ],
+    "dataset_id": 49,
+    "task_id": 48,
+    "data_url": "https://openml.org/data/v1/download/49/heart-c.arff",
+    "data_sha256": "ac6ab4168b6acb8a675ff1f174f1b15e2a80ae194f15db7d2d52ec9b2eb1b3d8",
+    "splits_url": "https://openml.org/api_splits/get/48/Task_48_splits.arff",
+    "splits_sha256": "3c8842c1cd6e857e080fa1612df496a5b7dd56f10098f46415b7e7bad1bcf319"
+  },
+  {
+    "name": "hepatitis-prognosis",
+    "origin": "uci/hepatitis-prognosis",
+    "url": "https://archive.ics.uci.edu/dataset/46/hepatitis",
+    "target": "Class",
+    "notes": "Survival in a historical hepatitis patient series. The predictors describe clinical observations and treatment.",
+    "dataset_id": 55,
+    "task_id": 54,
+    "data_url": "https://openml.org/data/v1/download/55/hepatitis.arff",
+    "data_sha256": "a0fb4010d5c9d53eac80a59e5c3bb319743f8682455c68a7b2e87d9f4ce19ce9",
+    "splits_url": "https://www.openml.org/api_splits/get/54/Task_54_splits.arff",
+    "splits_sha256": "022e9d2bfb29166372f18e4724d306ceb492da9577ca40becd229718e3029117"
+  },
+  {
+    "name": "ljubljana-breast-recurrence",
+    "origin": "uci/ljubljana-breast-cancer-recurrence",
+    "url": "https://archive.ics.uci.edu/dataset/14/breast+cancer",
+    "target": "Class",
+    "notes": "Recurrence after treatment at the Institute of Oncology in Ljubljana, a different collection from Wisconsin diagnostics and Chicago survival.",
+    "dataset_id": 13,
+    "task_id": 13,
+    "data_url": "https://openml.org/data/v1/download/13/breast-cancer.arff",
+    "data_sha256": "00d7a136d08c36f1c1386b2deda0485c85a4e80825b7166a039e410ea4660464",
+    "splits_url": "https://openml.org/api_splits/get/13/Task_13_splits.arff",
+    "splits_sha256": "f07973bbebf2aca28cab1b6815fb9cb7e15de048cac52c92dd1976c8915ba0b6"
+  },
+  {
+    "name": "spect-heart",
+    "origin": "uci/kurgan-cios-spect-heart",
+    "url": "https://archive.ics.uci.edu/dataset/95/spect+heart",
+    "target": "OVERALL_DIAGNOSIS",
+    "notes": "Binary features from SPECT cardiac scans. Combined the two original files in order for the ten-fold interpolation study, using all 267 patients.",
+    "additional_data": {
+      "url": "https://raw.githubusercontent.com/renatopp/arff-datasets/c59f172882592bb58982cc54d2d3c8a2b57e9b73/classification/spect.test.arff",
+      "sha256": "688295f01638511c2f37ffd4f81178f7f94665325626b9256b93594166827040"
+    },
+    "data_url": "https://raw.githubusercontent.com/renatopp/arff-datasets/c59f172882592bb58982cc54d2d3c8a2b57e9b73/classification/spect.train.arff",
+    "data_sha256": "166ce359df8aed435dd3465f576fe8a81682fcf31684b906d961e33134873eb5"
+  },
+  {
+    "name": "irish-school-leaving",
+    "origin": "greaney-kellaghan/irish-education-1967",
+    "url": "https://www.openml.org/d/451",
+    "target": "Leaving_Certificate",
+    "notes": "Greaney and Kellaghan 1967 schoolchildren sample, analyzed by Raftery and Hout. Excluded later educational attainment and school track because they include leaving status.",
+    "excluded_predictors": [
+      "Educational_level",
+      "Type_school"
+    ],
+    "dataset_id": 451,
+    "task_id": 3543,
+    "data_url": "https://openml.org/data/v1/download/52563/irish.arff",
+    "data_sha256": "4d79ad272bdbdc5e4cdbcaa30e153aa50439d0e145a86c5ca9900d1224c502d2",
+    "splits_url": "https://openml.org/api_splits/get/3543/Task_3543_splits.arff",
+    "splits_sha256": "b09ebe13cec63bdac2c1fda8b0de689ef3e03a4d6de0deb9e12b29beba29a2b8"
+  },
+  {
+    "name": "leptograpsus-crabs",
+    "origin": "campbell-mahon/leptograpsus-crabs",
+    "url": "https://stat.ethz.ch/R-manual/R-devel/library/MASS/html/crabs.html",
+    "target": "sp",
+    "notes": "Campbell and Mahon (1974), blue and orange crab forms. Excluded the specimen index.",
+    "excluded_predictors": [
+      "index"
+    ],
+    "data_url": "https://raw.githubusercontent.com/renatopp/arff-datasets/c59f172882592bb58982cc54d2d3c8a2b57e9b73/statlib/nominal/prnn_crabs.arff",
+    "data_sha256": "9754fd4709ba40631991666cf917f985cd8dc8528fd683e1656b581bfd297877"
+  },
+  {
+    "name": "analcatdata-lawsuit",
+    "origin": "simonoff/employment-discrimination-lawsuit",
+    "url": "https://www.openml.org/d/450",
+    "target": "Laid.off",
+    "notes": "The employment lawsuit dataset from Jeffrey S. Simonoff, Analyzing Categorical Data, Springer, 2003.",
+    "dataset_id": 450,
+    "task_id": 3542,
+    "data_url": "https://openml.org/data/v1/download/52562/analcatdata_lawsuit.arff",
+    "data_sha256": "9cd574595af0cff69e0bdeaeef58de9ecbe0dd6cf782a615a08d8f6f6bbb5675",
+    "splits_url": "https://openml.org/api_splits/get/3542/Task_3542_splits.arff",
+    "splits_sha256": "93a021518e91f8089b08c0ab3e450e807b35b088174c9fe40d9d242a1ea7dd2d"
+  },
+  {
+    "name": "magic-gamma-telescope",
+    "origin": "uci/magic-gamma-telescope",
+    "url": "https://archive.ics.uci.edu/dataset/159/magic+gamma+telescope",
+    "target": "class:",
+    "notes": "Monte Carlo atmospheric showers for the MAGIC instrument. Excluded the row identifier.",
+    "excluded_predictors": [
+      "ID"
+    ],
+    "dataset_id": 1120,
+    "task_id": 3954,
+    "data_url": "https://openml.org/data/v1/download/54003/MagicTelescope.arff",
+    "data_sha256": "ff35972a47140925b0b698b3f0de8471d3d2f0ede19a553b2d3c58ba7caa19ee",
+    "splits_url": "https://openml.org/api_splits/get/3954/Task_3954_splits.arff",
+    "splits_sha256": "24876791f02f9a9e7c97028d8c84181c266391d593d2977f5943a4a5b031ce84"
+  },
+  {
+    "name": "banknote-authentication",
+    "origin": "uci/banknote-authentication",
+    "url": "https://archive.ics.uci.edu/dataset/267/banknote+authentication",
+    "target": "Class",
+    "notes": "Wavelet statistics from images of genuine and forged banknotes.",
+    "dataset_id": 1462,
+    "task_id": 10093,
+    "data_url": "https://openml.org/data/v1/download/1586223/banknote-authentication.arff",
+    "data_sha256": "ba23e986caffafbdce29c651278bb0455cdae5c2274e86afe4716c47a4fb278d",
+    "splits_url": "https://openml.org/api_splits/get/10093/Task_10093_splits.arff",
+    "splits_sha256": "5c9f53e4320ec6bb512f43da35b790c56bfa35aefd9b8520c2d0ee9acefadede"
+  },
+  {
+    "name": "thoracic-surgery",
+    "origin": "uci/wroclaw-thoracic-surgery",
+    "url": "https://archive.ics.uci.edu/dataset/277/thoracic+surgery+data",
+    "target": "Class",
+    "notes": "One-year survival following lung cancer surgery in Wroclaw from preoperative measurements.",
+    "dataset_id": 1506,
+    "task_id": 9969,
+    "data_url": "https://openml.org/data/v1/download/1592298/thoracic-surgery.arff",
+    "data_sha256": "f0682a9587b7c3d573dbcc7163bad9d451e4f802372775502e8db2b2396555f4",
+    "splits_url": "https://openml.org/api_splits/get/9969/Task_9969_splits.arff",
+    "splits_sha256": "19aba84a1c04d6ffdcb8c74a14504ca2504649a97ff86b39ae6becbf335550c8"
+  },
+  {
+    "name": "indian-liver-patient",
+    "origin": "uci/andhra-pradesh-liver-patients",
+    "url": "https://archive.ics.uci.edu/dataset/225/ilpd+indian+liver+patient+dataset",
+    "target": "Class",
+    "notes": "Presence of liver disease in patients from northeast Andhra Pradesh.",
+    "dataset_id": 1480,
+    "task_id": 9971,
+    "data_url": "https://openml.org/data/v1/download/1590565/ilpd.arff",
+    "data_sha256": "62b65e434ad612e1fa4cbd34888811f5f89d39e3f2744de5bd2a6a77b9926ddd",
+    "splits_url": "https://openml.org/api_splits/get/9971/Task_9971_splits.arff",
+    "splits_sha256": "15760dfd3ca757bee16589c1d39be638bcacc3b948fb9441bddb381ecd0c796a"
+  },
+  {
+    "name": "rice-cammeo-osmancik",
+    "origin": "uci/cinar-rice-cammeo-osmancik",
+    "url": "https://archive.ics.uci.edu/dataset/545/rice+cammeo+and+osmancik",
+    "target": "Class",
+    "notes": "Image-derived morphology of two rice varieties. The public CSV mirror retains the full UCI release.",
+    "data_url": "https://raw.githubusercontent.com/sbt5731/Rice-Cammeo-Osmancik/069c46f56ef16238cedba48f0732a88e5e0e1d44/Rice_Cammeo_Osmancik.csv",
+    "data_sha256": "d1982df059e34621f2fe5ef5c3c957dafa4722e262b0a9b3ef6752a07f994db1"
+  },
+  {
+    "name": "raisin-varieties",
+    "origin": "uci/cinar-raisin-cultivars",
+    "url": "https://archive.ics.uci.edu/dataset/850/raisin",
+    "target": "Class",
+    "notes": "Image-derived morphology of two raisin varieties. The public CSV mirror retains the full UCI release.",
+    "data_url": "https://raw.githubusercontent.com/achillesgsn/Raisin_Dataset/ff1f15018630c6ac7630db25ee39125fd0d99eb2/Raisin_Dataset.csv",
+    "data_sha256": "175ecbc52d351e0e0d9aa00605de09425b3a4826c5db294fabcbc24bcba955ab"
+  },
+  {
+    "name": "pumpkin-seeds",
+    "origin": "koklu-sarigil-ozbek/pumpkin-seed-cultivars",
+    "url": "https://doi.org/10.1007/s10722-021-01226-0",
+    "target": "SeedType",
+    "notes": "Image-derived morphology of two pumpkin seed varieties, distributed as OpenML dataset 46951.",
+    "dataset_id": 46951,
+    "task_id": 363657,
+    "data_url": "https://openml.org/data/v1/download/22125262/Pumpkin_Seeds.arff",
+    "data_sha256": "9a5eb9515b40239f36b62ed34434172cc1a278f8ace7d23858707e9e965fb6a1",
+    "splits_url": "https://openml.org/api_splits/get/363657/Task_363657_splits.arff",
+    "splits_sha256": "bc3ea0b8e5048b5280f5685bb88014e4b6a805af2199113353067adb62846d0e"
+  },
+  {
+    "name": "tic-tac-toe",
+    "origin": "uci/aha-tic-tac-toe-endgames",
+    "url": "https://archive.ics.uci.edu/dataset/101/tic+tac+toe+endgame",
+    "target": "Class",
+    "notes": "Enumerated Tic-Tac-Toe terminal board states, labeled by win status for X.",
+    "dataset_id": 50,
+    "task_id": 49,
+    "data_url": "https://openml.org/data/v1/download/50/tic-tac-toe.arff",
+    "data_sha256": "09cb4ceb7d410dc7663a5ae8a4d9da6d82270468bdfa5d73a4161204cbb90133",
+    "splits_url": "https://openml.org/api_splits/get/49/Task_49_splits.arff",
+    "splits_sha256": "e1661d4e98982a7525964fab33485f75d059bc0800756a56812b091215630413"
+  },
+  {
+    "name": "climate-model-crashes",
+    "origin": "uci/llnl-climate-model-simulation-crashes",
+    "url": "https://archive.ics.uci.edu/dataset/252/climate+model+simulation+crashes",
+    "target": "outcome",
+    "notes": "LLNL climate model crash labels across sampled parameter combinations. Removed study/batch and run identifiers.",
+    "excluded_predictors": [
+      "Study",
+      "Run"
+    ],
+    "dataset_id": 40994,
+    "task_id": 146819,
+    "data_url": "https://openml.org/data/v1/download/18237248/climate-model-simulation-crashes.arff",
+    "data_sha256": "5be0901079f4d3317631ad9e955cd5e45d5eb8c753565b197e49e461524085b8",
+    "splits_url": "https://openml.org/api_splits/get/146819/Task_146819_splits.arff",
+    "splits_sha256": "9041319312d018962c29cc68c3b34ef7bc9ded25f429498994032ab169e4196d"
+  }
+]

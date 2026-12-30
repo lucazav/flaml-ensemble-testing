@@ -99,6 +99,23 @@ def test_full_budget_diagnostic_uses_chosen_model_and_adds_selection():
     assert diagnostic.seconds.eq(3.0).all()
     assert diagnostic.trials.eq(231).all()
     assert len(diagnostic) == 90
+    for mode in [True, False]:
+        r = report.compare(report.aggregate(pd.concat([raw, diagnostic])), "U", "A", timed=mode)
+        assert r["tasks"] == 3 and r["matched_tasks"] == 0 and not r["matched"]
+
+
+def test_allowance_misses_separate_minimum_search_and_exhaustion():
+    raw = (
+        records()
+        .query('arm=="A"')
+        .head(4)
+        .assign(arm="I", model_trials=[6, 300, 6, 0], target=[1.0, 1.5, 0.9, 0.9], nominal=1.0)
+    )
+    raw.loc[raw.index[-1], "status"] = "infeasible"
+    r = report.allowance_checks(raw)["I"]
+    assert r["floor"] == 2 and r["ceiling"] == 1 and r["floor_over"] == 1
+    assert r["over"] == 1 and r["over_seconds"] == pytest.approx(0.1)
+    assert r["under"] == 1 and r["outside_5pct"] == 0
 
 
 def test_distribution_screen_ignores_row_order_names_and_column_order():
@@ -119,3 +136,17 @@ def test_smaller_time_subset_produces_its_own_ranks():
     assert report.ranks(scores)["mean"] == dict.fromkeys("ABCDEFGHI", 5.0)
     scores.loc[(scores.key == "b01") & (scores.arm == "I"), "score"] = np.nan
     assert report.ranks(scores)["complete"] == 2
+
+
+def test_cost_comparison_keeps_only_practical_ties_and_budget_change_is_paired():
+    t = report.aggregate(records().assign(ms_1=1.0, ms_100=2.0, ms_1000=3.0, model_bytes=100))
+    d = t[t.arm == "A"].assign(arm="D")
+    g = t[t.arm == "C"].assign(arm="G", ms_1=0.5)
+    result = report.tie_cost(pd.concat([d, g]))
+    assert result["tasks"] == 1 and result["ms_1"] == 0.5
+    short = t.assign(arm=t.arm.map({"A": "C", "C": "H"}))
+    long = short[short.key != "m01"].copy()
+    long.loc[long.arm == "H", "score"] = [0.9, 95.0]
+    change = report.budget_change(short, long)
+    assert change["tasks"] == 2
+    assert change["t2"] == "1/0/1" and change["t8"] == "1/1/0"

@@ -140,7 +140,7 @@ def compare(tasks, left, right, *, timed, scope="all", infer=True):
         a, b = sum(r["seconds_x"] for r in p), sum(r["seconds_y"] for r in p)
         return max(a, b) / min(a, b) - 1 if min(a, b) > 0 else None
 
-    short = [r for r in pairs if not timed or spread([r]) <= 0.05]
+    short = [] if "U" in (left, right) else [r for r in pairs if not timed or spread([r]) <= 0.05]
     complete = len(pairs) == tasks.key.nunique() and "U" not in (left, right)
     matched = bool(pairs) and complete and len(short) == len(pairs) and (not timed or spread(pairs) <= 0.02)
     result = {
@@ -222,6 +222,60 @@ def summarize(tasks, level):
     return {"ranks": ranks(tasks), "primary": main, "other": diagnostics, "metrics": by_metric}
 
 
+def allowance_checks(raw):
+    results = {}
+    for arm, group in raw.groupby("arm"):
+        valid = group[group.status == "ok"]
+        delta = valid.seconds - valid.target
+        floor = valid.model_trials == 6
+        by_task = group.groupby("key")[["seconds", "nominal"]].sum()
+        results[arm] = {
+            "floor": int(floor.sum()),
+            "ceiling": int((valid.model_trials == 300).sum()),
+            "floor_over": int((floor & (delta > 0)).sum()),
+            "over": int((delta > 0).sum()),
+            "under": int((delta < 0).sum()),
+            "over_seconds": float(delta.clip(lower=0).sum()),
+            "floor_over_seconds": float(delta[floor].clip(lower=0).sum()),
+            "outside_5pct": int(((by_task.seconds / by_task.nominal - 1).abs() > 0.05).sum()),
+        }
+    return results
+
+
+def _paired(tasks, left, right, qualify=False):
+    pair = (
+        tasks[tasks.arm == left]
+        .merge(tasks[tasks.arm == right], on=["key", "metric"], validate="1:1")
+        .dropna(subset=["score_x", "score_y"])
+    )
+    if qualify:
+        ratio = pair.seconds_x / pair.seconds_y
+        pair = pair[ratio.between(1 / 1.05, 1.05)]
+    return pair
+
+
+def tie_cost(tasks):
+    paired = _paired(tasks, "G", "D")
+    ties = [
+        r
+        for r in paired.to_dict("records")
+        if _delta(r["metric"], r["score_x"], r["score_y"])["practical_sign"] == 0
+    ]
+    return {"tasks": len(ties)} | {
+        col: float(np.median([r[col + "_x"] / r[col + "_y"] for r in ties])) if ties else None
+        for col in ("seconds", "ms_1", "ms_100", "ms_1000", "model_bytes")
+    }
+
+
+def budget_change(short, long, *, qualify=False):
+    pairs = [_paired(t, "H", "C", qualify) for t in (short, long)]
+    keys = set(pairs[0].key) & set(pairs[1].key)
+    return {"tasks": len(keys)} | {
+        level: _counts_for(p[p.key.isin(keys)].to_dict("records"))
+        for level, p in zip(("t2", "t8"), pairs, strict=True)
+    }
+
+
 def analysis(directory, level, context):
     raw = independent_audit.read_level(directory, level, context)
     selected = full_budget(raw, context[2])
@@ -229,6 +283,7 @@ def analysis(directory, level, context):
     auto = diagnostics.assign(arm=diagnostics.arm + "_auto", score=diagnostics.auto_score)
     tasks = aggregate(pd.concat([raw, rule(raw), selected, auto], ignore_index=True))
     entry = summarize(tasks, level)
+    entry["hybrid_cost_on_ties"] = tie_cost(tasks)
     entry["status"] = raw.status.value_counts().to_dict()
     entry["actual_model_seconds"] = float(raw.model_seconds.sum())
     entry["actual_model_trials"] = int(raw.model_trials.sum())
@@ -257,6 +312,7 @@ def analysis(directory, level, context):
             r[col] = float(values.median()) if len(values) else None
         entry["charges"][arm] = r
     if level[0] == "t":
+        entry["allowance_checks"] = allowance_checks(pd.concat([raw, rule(raw)], ignore_index=True))
         entry["ceilings"] = raw[raw.model_trials == 300].arm.value_counts().to_dict()
         entry["floors"] = raw[raw.model_trials == 6].arm.value_counts().to_dict()
     entry["cost_projection"] = {}
@@ -388,7 +444,8 @@ def tables(entries):
                 "Training seconds are sums across all attempts per method. Resource columns are medians "
                 "of within-task medians on completed tasks. Prediction times use warm calls in milliseconds. "
                 "The two trial columns include and exclude the advisor debit, respectively. H and U reuse "
-                "existing observations. J may exhaust the budget during selection."
+                "existing observations. J may exhaust the budget during selection. Size covers the "
+                "serialized estimator core and excludes the outer AutoML preprocessing wrapper."
             ),
             "",
         ]
@@ -427,12 +484,51 @@ def tables(entries):
             ],
             rows,
         )
+        if "allowance_checks" in e:
+            lines += [
+                "### Timing deviations",
+                "",
+                (
+                    "Over and under compare successful fits with the adjusted allowance. Excess seconds "
+                    "sum positive deviations only. Floor and ceiling count six and 300 completed final "
+                    "trials. The last column counts tasks more than 5% off their cumulative nominal target, "
+                    "including unsuccessful attempts. Pairwise timing checks compare the arms directly."
+                ),
+                "",
+            ]
+            lines += _table(
+                [
+                    "Arm",
+                    "Over",
+                    "Under",
+                    "Excess s",
+                    "Floor",
+                    "Over at floor",
+                    "Excess s at floor",
+                    "Ceiling",
+                    "Off target",
+                ],
+                [
+                    [
+                        arm,
+                        r["over"],
+                        r["under"],
+                        _fmt(r["over_seconds"]),
+                        r["floor"],
+                        r["floor_over"],
+                        _fmt(r["floor_over_seconds"]),
+                        r["ceiling"],
+                        r["outside_5pct"],
+                    ]
+                    for arm, r in e["allowance_checks"].items()
+                ],
+            )
         lines += [
             "### Paired results",
             "",
             (
                 "The time subset requires at most 5% per-task spread. At fixed trial count, all complete "
-                "pairs qualify. The spread columns compare cumulative training time. Sensitivity replaces "
+                "pairs qualify except for U, which always pays extra. The spread columns compare cumulative training time. Sensitivity replaces "
                 "failed fits with a training prior. Infeasible fits remain unavailable."
             ),
             "",
@@ -446,7 +542,7 @@ def tables(entries):
                     f"{r['tasks']}/{r['planned']}",
                     r["wtl"],
                     r["large"],
-                    r["matched_wtl"],
+                    "—" if r["left"] == "U" else r["matched_wtl"],
                     _pct(r["spread"]),
                     _pct(r["subset_spread"]),
                     r["sensitivity_wtl"],
@@ -473,6 +569,37 @@ def tables(entries):
             ["Contrast", "Metric", "W/T/L", "Subset W/T/L"],
             [[r["left"] + " vs " + r["right"], r["scope"], r["wtl"], r["matched_wtl"]] for r in e["metrics"]],
         )
+    if "t8" in entries and "rule_change" in entries["t8"]:
+        lines += [
+            "## Task rule at longer budgets",
+            "",
+            "Practical wins, ties and losses for H against C on the same tasks at both budgets. The restricted set checks the 5% timing condition at both levels.",
+            "",
+        ]
+        lines += _table(
+            ["Scope", "Tasks", "2×", "8×"],
+            [[s, r["tasks"], r["t2"], r["t8"]] for s, r in entries["t8"]["rule_change"].items()],
+        )
+    lines += [
+        "## Hybrid cost at comparable quality",
+        "",
+        "Median per-task ratios for G divided by D where the scores tie at the practical margin. A value below one means G uses less of that resource. This is a descriptive subset selected by quality.",
+        "",
+    ]
+    lines += _table(
+        ["Allowance", "Ties", "Training", "1 row", "100 rows", "1,000 rows", "Bytes"],
+        [
+            [
+                _label(l),
+                e["hybrid_cost_on_ties"]["tasks"],
+                *[
+                    _fmt(e["hybrid_cost_on_ties"][c])
+                    for c in ("seconds", "ms_1", "ms_100", "ms_1000", "model_bytes")
+                ],
+            ]
+            for l, e in entries.items()
+        ],
+    )
     lines += [
         "## Cost of repeating a choice",
         "",
@@ -520,6 +647,12 @@ def main():
         print(level, result["status"], flush=True)
         entries[level] = result
         frames.append(frame)
+    by_level = dict(zip(entries, frames, strict=True))
+    if "t2" in entries and "t8" in entries:
+        entries["t8"]["rule_change"] = {
+            s: budget_change(by_level["t2"], by_level["t8"], qualify=q)
+            for s, q in [("Complete", False), ("Within 5%", True)]
+        }
     pd.concat(frames, ignore_index=True).to_csv(output / "tasks.csv", index=False)
     (output / "summary.json").write_text(json.dumps(entries, indent=2, allow_nan=False) + "\n")
     (output / "TABLES.md").write_text(tables(entries))

@@ -47,6 +47,15 @@ def test_overlapping_split_is_rejected():
         data.prepare("fixture", "binary", meta, X, y, folds)
 
 
+def test_preserve_source_columns_but_supply_safe_names_to_lightgbm():
+    meta, X, y, folds = sample()
+    X.columns = [f"f {i}:" for i in range(X.shape[1])]
+    info, safe, _, _ = data.prepare("fixture", "binary", meta, X, y, folds)
+    assert safe.columns.str.fullmatch(r"x[0-9]+").all()
+    assert info["source_features"] == list(X.columns)
+    np.testing.assert_array_equal(safe.to_numpy(), X.to_numpy())
+
+
 def test_same_content_rejected_across_names_and_row_orders():
     meta, X, y, _folds = sample()
     other = meta | {"name": "renamed", "origin": "another", "data_sha256": "b" * 64}
@@ -103,17 +112,27 @@ def test_advisor_times_and_unavailable_budget():
 
 
 def test_job_count_never_charges_a_second_search_for_task_rule():
-    plan = {f"x{i}": {"base": .3} for i in range(60)}
+    plan = {f"x{i}": {"base": 0.3} for i in range(60)}
     jobs = list(runner.schedule(plan))
     assert len(set(jobs)) == 3600
     assert all(arm != "H" and (arm != "J" or level.startswith("t")) for key, level, arm in jobs)
+
+
+def test_prior_overrun_can_exhaust_the_next_adjusted_allowance():
+    meta, X, y, folds = sample()
+    choice = {"status": "ok", "choice": "single", "trials": 216, "seconds": 0.9}
+    row = fit.case(
+        meta, X, y, folds[0], "J", "t1", 42, {"base": 1.0, "pilot": {}}, choice, [{"seconds": 1.6}]
+    )
+    assert row["target"] == pytest.approx(0.8)
+    assert row["status"] == "infeasible"
 
 
 def test_resume_verifies_record_and_configuration(tmp_path):
     task = sample()
     ctx = {"fixture": task}
     key = ("fixture", "n15", "F")
-    plans = {"fixture": {"base":.4, "pilot":dict.fromkeys(("single","stack","selection","refit"),.1)}}
+    plans = {"fixture": {"base": 0.4, "pilot": dict.fromkeys(("single", "stack", "selection", "refit"), 0.1)}}
     runner.install(ctx, tmp_path, "id1", plans, {})
     record = runner.block(key, count=1)
     assert record["ok"] == 1
@@ -122,10 +141,9 @@ def test_resume_verifies_record_and_configuration(tmp_path):
     runner.block(key, count=1)
     assert path.read_bytes() == first
     runner.install(ctx, tmp_path, "id2", plans, {})
-    with pytest.raises(ValueError,match="checkpoint"):
+    with pytest.raises(ValueError, match="checkpoint"):
         runner.block(key, count=1)
     runner.install(ctx, tmp_path, "id1", plans, {})
-    path.write_bytes(first.replace(b'"trials":15',b'"trials":16'))
-    with pytest.raises(ValueError,match="checkpoint"):
+    path.write_bytes(first.replace(b'"trials":15', b'"trials":16'))
+    with pytest.raises(ValueError, match="checkpoint"):
         runner.block(key, count=1)
-
