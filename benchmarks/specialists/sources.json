@@ -1,0 +1,133 @@
+[
+  {
+    "key": "lb1",
+    "kind": "binary",
+    "origin": "AER/SmokeBan",
+    "name": "Workplace smoking survey",
+    "filename": "SmokeBan",
+    "target": "smoker",
+    "rows": 10000,
+    "exclude": [],
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/SmokeBan.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/AER/SmokeBan.csv",
+    "data_sha256": "fcc29a76369ea6c5c18ace3d61e88d1d558a5e18d7bff2516683ddd6b5391d10"
+  },
+  {
+    "key": "lb2",
+    "kind": "binary",
+    "origin": "ISLR/Default",
+    "name": "Simulated credit default",
+    "filename": "Default",
+    "target": "default",
+    "rows": 10000,
+    "exclude": [],
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/ISLR/Default.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/ISLR/Default.csv",
+    "data_sha256": "032b79d6f3de539777af8d211c8113c0087fb0e2cf2984bb9deba27573e3203d"
+  },
+  {
+    "key": "lb3",
+    "kind": "binary",
+    "origin": "modeldata/taxi",
+    "name": "Chicago taxi tips",
+    "filename": "taxi",
+    "target": "tip",
+    "rows": 10000,
+    "exclude": [],
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/modeldata/taxi.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/modeldata/taxi.csv",
+    "data_sha256": "62ef3cda977571d7fc198b51c9b80050b6c5a65443bfa04161a5eb463c253d66"
+  },
+  {
+    "key": "lm1",
+    "kind": "multiclass",
+    "origin": "UCI/32",
+    "name": "Pen digits",
+    "filename": "32",
+    "target": "class",
+    "rows": 10992,
+    "exclude": [],
+    "url": "https://www.openml.org/d/32",
+    "data_url": "https://data.openml.org/datasets/0000/0032/dataset_32.arff",
+    "data_sha256": "5be0ce5f618a248a15e953bb63bd2c6bd99c1b9cdcd59c0a6abf06ae58758bca",
+    "dataset_id": 32
+  },
+  {
+    "key": "lm2",
+    "kind": "multiclass",
+    "origin": "stevedata/mm_nhis",
+    "name": "National Health Interview Survey health rating",
+    "filename": "mm_nhis",
+    "target": "hlth",
+    "rows": 18790,
+    "exclude": [
+      "perweight"
+    ],
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/stevedata/mm_nhis.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/stevedata/mm_nhis.csv",
+    "data_sha256": "1ce036e4294d46ed31f75645c6b0945550604fe4ea36fb86141f8c4fac8fe080"
+  },
+  {
+    "key": "lm3",
+    "kind": "multiclass",
+    "origin": "openintro/comics",
+    "name": "Comic character alignment",
+    "filename": "comics",
+    "target": "align",
+    "rows": 18727,
+    "exclude": [
+      "name",
+      "first_appear"
+    ],
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/comics.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/openintro/comics.csv",
+    "data_sha256": "e3e2403392a17b1d363a315f3ea8788201c16f5fb7c91e21ba50f050ecdf9636",
+    "classes_kept": [
+      "Good",
+      "Bad",
+      "Neutral"
+    ]
+  },
+  {
+    "key": "lr1",
+    "kind": "regression",
+    "origin": "carData/GSSvocab",
+    "name": "General Social Survey vocabulary",
+    "filename": "GSSvocab",
+    "target": "vocab",
+    "rows": 27519,
+    "exclude": [
+      "ageGroup",
+      "educGroup"
+    ],
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/carData/GSSvocab.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/carData/GSSvocab.csv",
+    "data_sha256": "5f3df1ca8b0a6c81f78108c99fa3a43b8467ff5b6a78766f5da9d3fe421e9566"
+  },
+  {
+    "key": "lr2",
+    "kind": "regression",
+    "origin": "openintro/yrbss",
+    "name": "Youth survey body weight",
+    "filename": "yrbss",
+    "target": "weight",
+    "rows": 12579,
+    "exclude": [],
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/yrbss.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/openintro/yrbss.csv",
+    "data_sha256": "35a423b60beda0697f7c9f572676ef00bbdc2647c4a3fe93f39c9fcec5b3a8d2"
+  },
+  {
+    "key": "lr3",
+    "kind": "regression",
+    "origin": "AER/Fertility2",
+    "name": "Weeks worked by mothers",
+    "filename": "Fertility2",
+    "target": "work",
+    "rows": 30000,
+    "exclude": [],
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/Fertility2.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/AER/Fertility2.csv",
+    "data_sha256": "d037045571bd7e96c31a2f96fd6e854fcace0c1e67a18c9ea3316c84fc0c86d9"
+  }
+]
