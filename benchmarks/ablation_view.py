@@ -56,6 +56,9 @@ table{min-width:0}td,th{padding:4px}tr{break-inside:avoid}}
 
 
 def _cell(effect, margins):
+    if effect is not None and effect["units"] == "absolute_loss":
+        absolute = f"{effect['change']:+.6g}".replace("-", "−")
+        return f'<td title="Zero reference loss">{absolute} abs.</td>'
     if effect is None or effect["practical"] is None:
         return '<td title="Unavailable on the common scale">—</td>'
     change = effect["change"]

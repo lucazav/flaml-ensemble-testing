@@ -313,6 +313,31 @@ def _timing(rows):
     return output
 
 
+def _seed_replay(rows):
+    """Count repeated validation inputs across seeds without inflating the task count."""
+    seeds = {row["seed"] for row in rows}
+    output = {}
+    for prefix in PREFIXES:
+        tag = f"p{prefix}_"
+        groups = defaultdict(list)
+        valid = [row for row in rows if row[tag + "status"] == "ok"]
+        for row in valid:
+            groups[row["panel"], row["task_id"], row["fold"]].append(row)
+        complete = [
+            group for group in groups.values() if len(seeds) > 1 and {r["seed"] for r in group} == seeds
+        ]
+        output[str(prefix)] = {
+            "complete_folds": len(complete),
+            "identical_holdouts": sum(
+                len({r[tag + "inner_digest"] for r in group}) == 1 for group in complete
+            ),
+            "identical_pools": sum(len({r[tag + "pool_digest"] for r in group}) == 1 for group in complete),
+            "duplicate_trials": sum(row[tag + "duplicate_trials"] for row in valid),
+            "invalid_trials": sum(row[tag + "invalid_trials"] for row in valid),
+        }
+    return output
+
+
 def summarize_pairs(pairs, *, seed=BOOTSTRAP_SEED, draws=BOOTSTRAP_DRAWS):
     """Summarize complete task effects and retain both paired and factorial estimates."""
     panels = sorted({row["panel"] for row in pairs}, key=lambda panel: (panel != "original", panel))
@@ -348,6 +373,7 @@ def summarize_pairs(pairs, *, seed=BOOTSTRAP_SEED, draws=BOOTSTRAP_DRAWS):
                     for contrast in _diagnostics(trials)
                 },
                 "timing": _timing(rows),
+                "seed_replay": _seed_replay(rows),
             }
     return summary
 
@@ -576,6 +602,36 @@ def render(summary, *, output):
         text += f"## {trials} completed trials\n\n" + _primary_table(groups)
         text += "### Effects by metric across panels\n\n" + _metric_table(groups["all"])
         text += "### Practical counts by seed\n\n" + _seed_table(groups)
+        replay = groups["all"]["seed_replay"]
+        if any(group["complete_folds"] for group in replay.values()):
+            text += (
+                "### Repeated inputs across search seeds\n\n"
+                "Each fold counts once when all seeds succeeded. Identical pools have exactly the same ordered "
+                "candidate identifiers, validation losses and prediction bytes. At 15 trials the longest "
+                "prefix leaves no adaptive proposals. The last two columns count individual trials across all "
+                "successful searches. Repeated effective configurations are removed before selection.\n\n"
+            )
+            text += _table(
+                (
+                    "Prefix",
+                    "Complete folds",
+                    "Identical holdouts",
+                    "Identical pools",
+                    "Duplicate trials",
+                    "Invalid trials",
+                ),
+                (
+                    (
+                        prefix,
+                        group["complete_folds"],
+                        group["identical_holdouts"],
+                        group["identical_pools"],
+                        group["duplicate_trials"],
+                        group["invalid_trials"],
+                    )
+                    for prefix, group in replay.items()
+                ),
+            )
         text += "### Secondary pairwise contrasts\n\n" + _diagnostic_table(groups)
         text += "### Fit-time and selection diagnostics\n\n" + _timing_table(groups)
     text += (

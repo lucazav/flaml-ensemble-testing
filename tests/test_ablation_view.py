@@ -1,6 +1,13 @@
 """Check the self-contained effect chart without a browser dependency."""
 
-from benchmarks.ablation_view import render
+from benchmarks.ablation_view import _cell, render
+
+
+def test_zero_reference_has_no_percentage_bar():
+    cell = _cell(
+        {"units": "absolute_loss", "change": -0.01, "practical": -1, "metric": "rmse"}, {"rmse": [0.01, 0.05]}
+    )
+    assert "−0.01" in cell and "%" not in cell and "track" not in cell
 
 
 def test_two_budgets_and_metric_specific_bar_scales():

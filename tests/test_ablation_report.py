@@ -62,6 +62,18 @@ def _analyze(rows):
     return summarize_pairs(pair_rows(rows), draws=100)["trials"]["15"]
 
 
+def test_identical_seed_replays_are_counted_per_complete_task_fold():
+    rows = [row for seed in (42, 137, 2026) for fold in (0, 1) for row in _case(seed=seed, fold=fold)]
+    rows[0]["pool_digest"] = "e" * 64
+    result = _analyze(rows)["all"]["seed_replay"]
+    assert result["0"]["complete_folds"] == 2
+    assert result["0"]["identical_pools"] == 1
+    assert result["15"]["identical_pools"] == 2
+    assert result["3"]["identical_holdouts"] == 2
+    assert result["3"]["duplicate_trials"] == 6 * 9
+    assert _analyze(list(_case()))["all"]["seed_replay"]["15"]["complete_folds"] == 0
+
+
 def test_factorial_effects_share_a_loss_baseline_and_keep_the_signed_interaction():
     rows = list(_case()) + list(
         _case(task=2, metric="log_loss", panel="later", scores=(0.40, 0.30, 0.20, 0.16))
