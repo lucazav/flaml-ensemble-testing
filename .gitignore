@@ -10,3 +10,4 @@ dist/
 results/portfolio/**/.runner.lock
 results/ablation/.runner.lock
 results/cost_portfolio/**/.runner.lock
+results/expanded_portfolio/**/.runner.lock
