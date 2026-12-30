@@ -123,7 +123,8 @@ function showDetails(level,stats){
   get("title").textContent=levels[level]+" · "+get("left").value+" vs "+get("right").value;
   get("candidate").textContent=get("left").value;
   get("reference").textContent=get("right").value;
-  get("summary").textContent=counts[0]+" wins, "+counts[1]+" ties and "+counts[2]+" losses across "+rows.length+" comparable tasks.";
+  const count=(n,label,plural=label+"s")=>n+" "+(n===1?label:plural);
+  get("summary").textContent=count(counts[0],"win")+", "+count(counts[1],"tie")+" and "+count(counts[2],"loss","losses")+" across "+count(rows.length,"comparable task")+".";
   const body=get("detail").tBodies[0];
   body.replaceChildren();
   for(const {key,d,a,b,i,gain,outcome} of rows){
