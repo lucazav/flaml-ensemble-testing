@@ -1,0 +1,524 @@
+[
+  {
+    "name": "Dermatology",
+    "origin": "uci/erythemato-squamous-dermatology",
+    "url": "https://archive.ics.uci.edu/dataset/33/dermatology",
+    "data_url": "https://data.openml.org/datasets/0000/0035/dataset_35.arff",
+    "data_sha256": "98ea137f64d308cf099b552f9276bc82f91e5c85af564477f8887e45cce6ce14",
+    "target": "class",
+    "rows": 366,
+    "format": "arff",
+    "dataset_id": 35,
+    "task_id": 35,
+    "splits_url": "https://www.openml.org/api_splits/get/35/Task_35_splits.arff",
+    "splits_sha256": "4984d6fee0af40ec1a865cd4228876707d098b38e9b2479e146ed4763b5f3786",
+    "origin_evidence": "Istanbul University differential diagnosis of six skin diseases from clinical signs and pathology."
+  },
+  {
+    "name": "Wheat Seeds",
+    "origin": "uci/charytanowicz-lublin-wheat-kernels",
+    "url": "https://archive.ics.uci.edu/dataset/236/seeds",
+    "data_url": "https://data.openml.org/datasets/0000/1499/dataset_1499.arff",
+    "data_sha256": "046bdfe0e5fd61facc8866ed04cece5720f23827290cb3a1461c53155e746847",
+    "target": "Class",
+    "rows": 210,
+    "format": "arff",
+    "dataset_id": 1499,
+    "task_id": 9962,
+    "splits_url": "https://www.openml.org/api_splits/get/9962/Task_9962_splits.arff",
+    "splits_sha256": "e90c512984fabc56d5f0fc925eeedf17547d6e12697044e6efab223425d62ed6",
+    "origin_evidence": "X-ray measurements of kernels of three wheat varieties from the Institute of Agrophysics, Lublin."
+  },
+  {
+    "name": "Wholesale Customer Region",
+    "origin": "uci/abreu-portugal-wholesale-customers",
+    "url": "https://archive.ics.uci.edu/dataset/292/wholesale+customers",
+    "data_url": "https://data.openml.org/datasets/0000/1511/dataset_1511.arff",
+    "data_sha256": "ab54ee21e3603460f975014e59f06e48c6347ad6c4effcae123598703b055e83",
+    "target": "Region",
+    "rows": 440,
+    "format": "arff",
+    "dataset_id": 1511,
+    "exclude": [
+      "V1"
+    ],
+    "task_id": 9991,
+    "splits_url": "https://www.openml.org/api_splits/get/9991/Task_9991_splits.arff",
+    "splits_sha256": "4c496c6aa358769a75c4013c4a552e8d14c9a7a578ba4d2b0032cd283cf2ae3f",
+    "origin_evidence": "Portuguese wholesale distributor customers with annual spending in six product categories.",
+    "notes": "Use the official Region task. V1 duplicates Region in this OpenML version. Channel identifies the customer's business type."
+  },
+  {
+    "name": "Palmer Penguins",
+    "origin": "gorman-palmer-lter/palmer-archipelago-penguins",
+    "url": "https://doi.org/10.1371/journal.pone.0090081",
+    "data_url": "https://data.openml.org/datasets/0004/42585/dataset_42585.arff",
+    "data_sha256": "cdcf5e42702ee56fcbb0b06e0db2746005da4e1826be32434e0c458bf4f58371",
+    "target": "species",
+    "rows": 344,
+    "format": "arff",
+    "dataset_id": 42585,
+    "exclude": [
+      "island"
+    ],
+    "task_id": 360914,
+    "splits_url": "https://www.openml.org/api_splits/get/360914/Task_360914_splits.arff",
+    "splits_sha256": "c96ff4d6c280fd3b3ab129e35de83d6cf4471eb7c2585fb68dbb092bf145ffa3",
+    "origin_evidence": "Gorman et al. Palmer Station penguin measurements from three Antarctic species.",
+    "notes": "Remove island to focus on morphology and sex. Treat the two undocumented or unknown sex placeholders as missing.",
+    "missing_categories": {
+      "sex": [
+        "?",
+        "_"
+      ]
+    }
+  },
+  {
+    "name": "Vertebral Column",
+    "origin": "uci/da-mota-lyon-vertebral-column",
+    "url": "https://archive.ics.uci.edu/dataset/212/vertebral-column",
+    "data_url": "https://raw.githubusercontent.com/log0/vertebral/eb42aa7d2510cf36697070d19bf8b5f5a12df72e/data/column_3C.dat",
+    "data_sha256": "fb5fc4ae49d9f2586158f3368058309364ec3153954cd2ff01fb15d739fe552f",
+    "target": "class",
+    "rows": 310,
+    "format": "csv",
+    "read_csv": {
+      "sep": "\\s+",
+      "header": null,
+      "names": [
+        "pelvic_incidence",
+        "pelvic_tilt",
+        "lumbar_lordosis_angle",
+        "sacral_slope",
+        "pelvic_radius",
+        "degree_spondylolisthesis",
+        "class"
+      ]
+    },
+    "exclude": [
+      "degree_spondylolisthesis"
+    ],
+    "origin_evidence": "Lyon orthopaedic patient cohort with six biomechanical measurements and three separate diagnostic classes.",
+    "notes": "Remove the measured degree of vertebral slippage because it directly characterizes one diagnosis."
+  },
+  {
+    "name": "Dry Bean Cultivars",
+    "origin": "uci/koklu-ozkan-dry-bean",
+    "url": "https://archive.ics.uci.edu/dataset/602/dry+bean+dataset",
+    "data_url": "https://raw.githubusercontent.com/Apress/reinforcement-learning-finance/792cdfe0d582477dd2a1e3d55dfc0e5a2a879062/Dry_Bean_Dataset.csv",
+    "data_sha256": "4c0dc65987b30c725a72e3076fe601e3cb3ea6cc2e203201d9d8e0bd57ed15e9",
+    "target": "Class",
+    "rows": 13611,
+    "format": "csv",
+    "origin_evidence": "Koklu and Ozkan's image-derived measurements of seven registered dry bean cultivars."
+  },
+  {
+    "name": "Date Fruit Varieties",
+    "origin": "koklu-incicek/date-fruit-morphology",
+    "url": "https://www.muratkoklu.com/datasets/",
+    "data_url": "https://raw.githubusercontent.com/DataRohit/Date-Fruit-Classification/1438440ab34b99717470d8a014da53b605022144/Date_Fruit_Datasets.xlsx",
+    "data_sha256": "77bbb519bfc521840ff9a71c19c3e63e67275ecbff78b3818897156cbc64f201",
+    "target": "Class",
+    "rows": 898,
+    "format": "xlsx",
+    "origin_evidence": "Tabulated morphology and color measurements of seven varieties of date fruit. Separate crop, samples and collection from Dry Bean.",
+    "notes": "Read the first worksheet containing the measurement table."
+  },
+  {
+    "name": "Egyptian HCV Biopsy Stage",
+    "origin": "uci/elsalamony-egyptian-hcv",
+    "url": "https://archive.ics.uci.edu/dataset/503/hepatitis+c+virus+hcv+for+egyptian+patients",
+    "data_url": "https://raw.githubusercontent.com/phganh/HCVpatientsDatasetVisualization-JupyterNotebook/e141772fe2e72909f45be927e1c0dac5d8a7a752/HCV-Egy-Data.csv",
+    "data_sha256": "6a9ca49f4ce8b7bb73acb413dcbad71a299c6c006c6df0511a216542ddd0e401",
+    "target": "Baselinehistological staging",
+    "rows": 1385,
+    "format": "csv",
+    "exclude": [
+      "AST 1",
+      "ALT 1",
+      "ALT4",
+      "ALT 12",
+      "ALT 24",
+      "ALT 36",
+      "ALT 48",
+      "ALT after 24 w",
+      "RNA 4",
+      "RNA 12",
+      "RNA EOT",
+      "RNA EF",
+      "Baseline histological Grading"
+    ],
+    "categorical": [
+      "Gender",
+      "Fever",
+      "Nausea/Vomting",
+      "Headache",
+      "Diarrhea",
+      "Fatigue & generalized bone ache",
+      "Jaundice",
+      "Epigastric pain"
+    ],
+    "origin_evidence": "Egyptian hepatitis C patients with fibrosis stage assessed by histology.",
+    "notes": "Retain documented baseline demographics, symptoms, blood count and RNA. Exclude histological grade and labs with follow-up or ambiguous timing."
+  },
+  {
+    "name": "Portuguese Secondary-School Grades",
+    "origin": "uci/cortez-silva-alentejo-secondary-2005-2006",
+    "url": "https://archive.ics.uci.edu/dataset/320/student",
+    "data_url": "https://raw.githubusercontent.com/AuFeld/student_performance/cdb722540968644f9c68bc4d9023febf76396cfb/data/student-por.csv",
+    "data_sha256": "a7594a11d7771c0efe1a740824e0e833da9c4cad07c39a9766a874575563fb3f",
+    "target": "G3",
+    "rows": 649,
+    "format": "csv",
+    "read_csv": {
+      "sep": ";"
+    },
+    "target_bins": {
+      "bins": [
+        -1,
+        9,
+        11,
+        13,
+        15,
+        20
+      ],
+      "labels": [
+        "V",
+        "IV",
+        "III",
+        "II",
+        "I"
+      ]
+    },
+    "exclude": [
+      "school",
+      "G1",
+      "G2",
+      "absences"
+    ],
+    "categorical": [
+      "sex",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Medu",
+      "Fedu",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "traveltime",
+      "studytime",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health"
+    ],
+    "origin_evidence": "Cortez and Silva's 2005–2006 Portuguese language records from two Alentejo public secondary schools. Separate cohort from the reserved higher-education admissions and dropout dataset.",
+    "notes": "Use the authors' five final-grade bands. Exclude prior period grades, school identifier and total absences of unspecified timing."
+  },
+  {
+    "name": "Cannabis Use Recency",
+    "origin": "uci/fehrman-drug-use-personality",
+    "url": "https://archive.ics.uci.edu/dataset/373/drug+consumption+quantified",
+    "data_url": "https://raw.githubusercontent.com/matilde-t/Drug-consumption-quantified-Data-Set-Analysis/0fc0cd3d99815779fb09b3634e488661dda994b9/drug_consumption.data",
+    "data_sha256": "a13afcfc5b9c005554c50baed6835a76d0806c8fb2fb05927678b3b2f91de95e",
+    "target": "Cannabis",
+    "rows": 1885,
+    "format": "csv",
+    "read_csv": {
+      "header": null,
+      "names": [
+        "ID",
+        "Age",
+        "Gender",
+        "Education",
+        "Country",
+        "Ethnicity",
+        "Nscore",
+        "Escore",
+        "Oscore",
+        "Ascore",
+        "Cscore",
+        "Impulsive",
+        "SS",
+        "Alcohol",
+        "Amphet",
+        "Amyl",
+        "Benzos",
+        "Caff",
+        "Cannabis",
+        "Choc",
+        "Coke",
+        "Crack",
+        "Ecstasy",
+        "Heroin",
+        "Ketamine",
+        "Legalh",
+        "LSD",
+        "Meth",
+        "Mushrooms",
+        "Nicotine",
+        "Semer",
+        "VSA"
+      ]
+    },
+    "exclude": [
+      "ID",
+      "Alcohol",
+      "Amphet",
+      "Amyl",
+      "Benzos",
+      "Caff",
+      "Choc",
+      "Coke",
+      "Crack",
+      "Ecstasy",
+      "Heroin",
+      "Ketamine",
+      "Legalh",
+      "LSD",
+      "Meth",
+      "Mushrooms",
+      "Nicotine",
+      "Semer",
+      "VSA"
+    ],
+    "categorical": [
+      "Age",
+      "Gender",
+      "Education",
+      "Country",
+      "Ethnicity"
+    ],
+    "origin_evidence": "Cross-sectional personality and drug consumption questionnaire by Fehrman et al.",
+    "notes": "Predict the original seven recorded cannabis recency categories. Use demographic and psychometric predictors and omit the respondent ID and other substance responses."
+  },
+  {
+    "name": "Italian Olive Oil Region",
+    "origin": "forina-arlorio/italian-olive-oil-fatty-acid",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/dslabs/olive.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/dslabs/olive.csv",
+    "data_sha256": "cf7cc19bf4ad3c8e52ef719dd81a7655511011152caba17a015e4184da289a05",
+    "target": "region",
+    "rows": 572,
+    "format": "csv",
+    "exclude": [
+      "rownames",
+      "area"
+    ],
+    "origin_evidence": "Italian olive oil specimens from nine areas in three regions represented by eight fatty-acid measurements.",
+    "notes": "Area is a geographic subdivision that directly identifies the target region."
+  },
+  {
+    "name": "Faculty Rank",
+    "origin": "cardata/2008-us-college-faculty-salary",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/carData/Salaries.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/carData/Salaries.csv",
+    "data_sha256": "72b916f5dc90dfe897975484944e5354197a79f97a5ee3f94f1ab6602367e975",
+    "target": "rank",
+    "rows": 397,
+    "format": "csv",
+    "exclude": [
+      "rownames",
+      "salary"
+    ],
+    "categorical": [
+      "discipline",
+      "sex"
+    ],
+    "origin_evidence": "Records for faculty at a U.S. college in the 2008–2009 academic year.",
+    "notes": "Exclude salary, which is set in connection with academic rank."
+  },
+  {
+    "name": "Bank Job Category",
+    "origin": "aer/us-bank-personnel-wages",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/BankWages.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/BankWages.csv",
+    "data_sha256": "15d5fec92754ac3f351d6d3b65922adbc72bc5f7350a686e3f2c09df92b5d91c",
+    "target": "job",
+    "rows": 474,
+    "format": "csv",
+    "exclude": [
+      "rownames",
+      "gender"
+    ],
+    "categorical": [
+      "minority"
+    ],
+    "origin_evidence": "Observed job categories and education in a U.S. bank's personnel dataset from Econometrics in R.",
+    "notes": "Use education and minority status. The documentation identifies a structural association between gender and job category, so exclude gender."
+  },
+  {
+    "name": "Australian Intercity Travel Mode",
+    "origin": "greene/australian-intercity-mode-choice",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/TravelMode.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/TravelMode.csv",
+    "data_sha256": "19eba878f6f0c7f2318f6724e83f6eb0de73a43aeecb586fab39d53963507657",
+    "target": "mode",
+    "rows": 210,
+    "format": "csv",
+    "source_rows": 840,
+    "reshape": "travel_mode",
+    "exclude": [
+      "rownames"
+    ],
+    "origin_evidence": "Australian intercity travel decisions, supplied as four alternative offers for each of 210 people.",
+    "notes": "Flatten the offer attributes for all alternatives into one row per traveler. Exclude the traveler identifier and retain the mode of the single selected alternative as the target."
+  },
+  {
+    "name": "Recreational Fishing Mode",
+    "origin": "herriges-kling/fishing-mode-choice",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/camerondata/fishing.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/camerondata/fishing.csv",
+    "data_sha256": "f9f97b66c23065ff11597e7c05cd2a65a53638fd8a13225b6efdcf994fd671f7",
+    "target": "mode",
+    "rows": 1182,
+    "format": "csv",
+    "exclude": [
+      "rownames",
+      "price",
+      "crate",
+      "dbeach",
+      "dpier",
+      "dprivate",
+      "dcharter"
+    ],
+    "origin_evidence": "Recreational angler survey, with four fishing alternatives and one row per observation. Distinct from intercity travel records.",
+    "notes": "Retain the ex-ante prices and catch rates of all four alternatives. Exclude choice indicators and price and catch rate of the realized mode."
+  },
+  {
+    "name": "ANES 1996 Party Identification",
+    "origin": "anes/1996-election-study-pid",
+    "url": "https://www.statsmodels.org/stable/datasets/generated/anes96.html",
+    "data_url": "https://raw.githubusercontent.com/statsmodels/statsmodels/045018d80200b39e162a2d886f4bf3f17ff9efcd/statsmodels/datasets/anes96/anes96.csv",
+    "data_sha256": "c124d8556d6f8c4329b1fea61e3dc6891c5e663f15b7fe5791235963420ba896",
+    "target": "PID",
+    "rows": 944,
+    "format": "csv",
+    "read_csv": {
+      "sep": "\t",
+      "quotechar": "'"
+    },
+    "exclude": [
+      "selfLR",
+      "ClinLR",
+      "DoleLR",
+      "vote"
+    ],
+    "categorical": [
+      "educ",
+      "income"
+    ],
+    "origin_evidence": "American National Election Study interviews from 1996, distributed as a 944-respondent curated statsmodels release.",
+    "notes": "Predict the original seven party-identification levels from demographic attributes and television news viewing. Exclude vote choice and ideology ratings."
+  },
+  {
+    "name": "Stack Overflow Developer Country",
+    "origin": "stackoverflow/2017-developer-survey",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/modeldata/stackoverflow.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/stackoverflow.csv",
+    "data_sha256": "e26c3fb90766b403f64ba96b65bdf7960dc934e350b518090dc35deb240df143",
+    "target": "Country",
+    "rows": 5594,
+    "format": "csv",
+    "exclude": [
+      "rownames",
+      "Salary"
+    ],
+    "categorical": [
+      "OpenSource",
+      "Hobby",
+      "Remote",
+      "Data_scientist",
+      "Database_administrator",
+      "Desktop_applications_developer",
+      "Developer_with_stats_math_background",
+      "DevOps",
+      "Embedded_developer",
+      "Graphic_designer",
+      "Graphics_programming",
+      "Machine_learning_specialist",
+      "Mobile_developer",
+      "Quality_assurance_engineer",
+      "Systems_administrator",
+      "Web_developer"
+    ],
+    "origin_evidence": "Five-country sample of the Stack Overflow developer survey published in modeldata.",
+    "notes": "Exclude reported salary because national markets and currency conversions may encode country."
+  },
+  {
+    "name": "Student Exercise Frequency",
+    "origin": "venables-ripley/university-of-adelaide-student-survey",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/survey.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/MASS/survey.csv",
+    "data_sha256": "83a07639ec2bf521cf67c6b377cb6f77eb9467b15969356db44466476a09f766",
+    "target": "Exer",
+    "rows": 237,
+    "format": "csv",
+    "exclude": [
+      "rownames"
+    ],
+    "categorical": [
+      "Sex",
+      "W.Hnd",
+      "Fold",
+      "Clap",
+      "Smoke",
+      "M.I"
+    ],
+    "origin_evidence": "Survey of University of Adelaide statistics students, one self-reported exercise-frequency label per respondent.",
+    "notes": "None is a recorded exercise category. Missing predictor values retain the archive's explicit NA markers."
+  },
+  {
+    "name": "Lake MacBride Hawks",
+    "origin": "black-cornell-college/lake-macbride-hawks",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/Hawks.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Stat2Data/Hawks.csv",
+    "data_sha256": "5c5f2cca3b3c7165c910abe076ac10e4a26279d4e5096a827ca788dbb72dd4be",
+    "target": "Species",
+    "rows": 908,
+    "format": "csv",
+    "exclude": [
+      "rownames",
+      "Month",
+      "Day",
+      "Year",
+      "CaptureTime",
+      "ReleaseTime",
+      "BandNumber"
+    ],
+    "categorical": [
+      "Age",
+      "Sex"
+    ],
+    "origin_evidence": "Cornell College sampling of three hawk species in Iowa. The 906 disclosed band IDs are unique.",
+    "notes": "Remove capture timing and bird band IDs. Retain the published specimens with missing band IDs alongside the other rows."
+  },
+  {
+    "name": "Cuckoo Egg Host Species",
+    "origin": "latter/1902-cuckoo-eggs",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/Cuckoo.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Stat2Data/Cuckoo.csv",
+    "data_sha256": "85e9a1ac9c95830c21bbaf217dbd31576c3cb3f654dbb8e62ed1662ad06e4eef",
+    "target": "Bird",
+    "rows": 120,
+    "format": "csv",
+    "exclude": [
+      "rownames"
+    ],
+    "minimum_class_count": 14,
+    "origin_evidence": "Latter's measurements of common cuckoo eggs from six host-nest species published in Biometrika in 1902.",
+    "notes": "Use all 120 specimens. The smallest host class has 14 eggs, sufficient for a test case in each of ten stratified folds."
+  }
+]
