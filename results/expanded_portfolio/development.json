@@ -1,0 +1,900 @@
+{
+  "schema_version": 1,
+  "portfolio_sha256": "241a84594ffab277e5a637feb1061c86d2cd1e125e292192ca8b94a7650851d9",
+  "provenance": {
+    "builder_sha256": "09f0966e3bb66ae539b6e332da7b27c940d27fb572ca585b8941e0777b8bbba5",
+    "source_manifest_sha256": "428fbd997f39d3d6e09cc711b00585741f3e83508083fcae8b73a118d8b8ea9a",
+    "grid_sha256": "61ec9dceced3d1c63034bbdc159cd82964630de31ff9bc95493be70a2dfc6cfd",
+    "offline_manifest_sha256": "ad7a6f2a09acda8095d90737a6b6206fb442854554f5f96d8898b0eb68838255",
+    "offline_scores_sha256": "7d7828e00800c1c101481cf096266824aaf7ccafd5889bf16144f8c01ae53a1f",
+    "incumbent_portfolio_sha256": "afda4e8686a614521c68868500a46c67eff9d92bd0662ebcb68e7fd29f73f50f",
+    "cost_v1_portfolio_sha256": "d43a5a34bb9ff8032616ebde1e9b9cc4050bbbb71e2353425369ad1e01097a76",
+    "cost_v1_development_report_sha256": "984b84dc24cf098d46c9e2b83dff117981b8efa5b7f832bff018b71403e50a48",
+    "trials": 1080,
+    "failed_trials": 0,
+    "datasets": 15,
+    "folds": [
+      0,
+      1,
+      2
+    ],
+    "seed": 701
+  },
+  "design": {
+    "learner_order": [
+      "rf",
+      "extra_tree",
+      "lgbm"
+    ],
+    "prefix_size": 6,
+    "max_trees_per_start": 12,
+    "cost_ratio_limit": 1.0,
+    "cost_limit_rationale": "The 1.0 ceiling retains the original v1 three-start trial-time budget on development datasets while supplying two full learner cycles.",
+    "eligibility": "Keep the cost-v1 first triplet fixed. Enumerate one unused grid point per family with at most 12 trees and valid observations on all development folds.",
+    "quality": "Average validation loss over the three folds for each point and rank all valid fold-complete grid points within each dataset, averaging tied ranks. Take the best rank among the six starts on each dataset and average over datasets of the problem type. Lower is better.",
+    "cost": "Sum the fold-mean elapsed trial times of the six starts on each dataset, divide by the same sum for the v1 three-start prefix, then take the geometric mean of the dataset ratios. These grid trial times approximate the prefix time. Ratios relative to the cost-v1 three-start prefix use the same calculation.",
+    "selection": "Minimize mean best rank among six-start prefixes within the v1 cost ceiling, breaking ties by lower cost then by canonical IDs of the second triplet in learner order. If no prefix meets the ceiling, minimize cost, then mean best rank, then those IDs.",
+    "leave_one_development_dataset_out": "Omit one dataset from the extension's quality and cost objectives, then assess the selected extension on the omitted dataset. Keep the cost-v1 start and eligibility screen fixed at their full-development values.",
+    "untested_tail": "For positions 7 through 15, retain the earliest unused cost-v1 tail points per family in their original family order. Fill shortages from the full grid."
+  },
+  "by_kind": {
+    "binary": {
+      "grid_triplets": 27,
+      "eligible_triplets": 27,
+      "ineligible_point_ids": [],
+      "triplets_within_cost_limit": 18,
+      "used_cheapest_fallback": false,
+      "selected": {
+        "point_ids": [
+          "6a4f2e8da008c59062b08d265cf365f08be579cd19b9bddc2cdf5c3e5bc9bcc7",
+          "fe7accc9aad4b7af7642e23062a392b78259033bab8f3d66b674470c653c5b4b",
+          "599ab9c0fa33bd83bf983767d4c00eb981854169048a513cb126cc9312b8ed04",
+          "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+          "61be99bc9b29e24e011307a8533003bd5646c8f5276b966574e816ee2c4938eb",
+          "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+        ],
+        "n_estimators": [
+          4,
+          4,
+          12,
+          4,
+          4,
+          12
+        ],
+        "mean_best_rank": 5.8,
+        "geomean_trial_seconds_ratio": 0.6938785606988556,
+        "by_task": [
+          {
+            "task_id": 146820,
+            "task_name": "wilt",
+            "best_rank": 1.0,
+            "summed_mean_trial_seconds": 0.09073154131571451,
+            "trial_seconds_ratio": 0.9474548603590257,
+            "trial_seconds_ratio_to_cost_v1": 2.318482190000406
+          },
+          {
+            "task_id": 359966,
+            "task_name": "Internet-Advertisements",
+            "best_rank": 7.0,
+            "summed_mean_trial_seconds": 4.405148029327393,
+            "trial_seconds_ratio": 0.8493873922426591,
+            "trial_seconds_ratio_to_cost_v1": 2.4434355689971707
+          },
+          {
+            "task_id": 359975,
+            "task_name": "Satellite",
+            "best_rank": 11.0,
+            "summed_mean_trial_seconds": 0.23888532320658368,
+            "trial_seconds_ratio": 0.5642586546311431,
+            "trial_seconds_ratio_to_cost_v1": 3.152604679602751
+          },
+          {
+            "task_id": 359983,
+            "task_name": "adult",
+            "best_rank": 5.0,
+            "summed_mean_trial_seconds": 0.5498471260070801,
+            "trial_seconds_ratio": 0.6559112689643875,
+            "trial_seconds_ratio_to_cost_v1": 2.5239255124602504
+          },
+          {
+            "task_id": 359991,
+            "task_name": "kick",
+            "best_rank": 5.0,
+            "summed_mean_trial_seconds": 2.331800699234009,
+            "trial_seconds_ratio": 0.540044671123349,
+            "trial_seconds_ratio_to_cost_v1": 2.8825180694993064
+          }
+        ],
+        "second_triplet_point_ids": [
+          "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+          "61be99bc9b29e24e011307a8533003bd5646c8f5276b966574e816ee2c4938eb",
+          "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+        ],
+        "geomean_trial_seconds_ratio_to_cost_v1": 2.646942753369458
+      },
+      "incumbent": {
+        "point_ids": [
+          "be336dac542fd60c84129ebba4c739f1e6365624f23ff497f9864c5aa4f17890",
+          "7258cdc8994524d746f5f66a2c03e13a481335665e67f1fd85ddbad8dab6486e",
+          "599ab9c0fa33bd83bf983767d4c00eb981854169048a513cb126cc9312b8ed04"
+        ],
+        "n_estimators": [
+          12,
+          12,
+          12
+        ],
+        "mean_best_rank": 6.2,
+        "geomean_trial_seconds_ratio": 1.0,
+        "by_task": [
+          {
+            "task_id": 146820,
+            "task_name": "wilt",
+            "best_rank": 1.0,
+            "summed_mean_trial_seconds": 0.0957634449005127,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359966,
+            "task_name": "Internet-Advertisements",
+            "best_rank": 7.0,
+            "summed_mean_trial_seconds": 5.186264912287394,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359975,
+            "task_name": "Satellite",
+            "best_rank": 8.0,
+            "summed_mean_trial_seconds": 0.4233613808949788,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359983,
+            "task_name": "adult",
+            "best_rank": 5.0,
+            "summed_mean_trial_seconds": 0.8382949829101562,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359991,
+            "task_name": "kick",
+            "best_rank": 10.0,
+            "summed_mean_trial_seconds": 4.317792256673177,
+            "trial_seconds_ratio": 1.0
+          }
+        ]
+      },
+      "cost_v1": {
+        "point_ids": [
+          "6a4f2e8da008c59062b08d265cf365f08be579cd19b9bddc2cdf5c3e5bc9bcc7",
+          "fe7accc9aad4b7af7642e23062a392b78259033bab8f3d66b674470c653c5b4b",
+          "599ab9c0fa33bd83bf983767d4c00eb981854169048a513cb126cc9312b8ed04"
+        ],
+        "n_estimators": [
+          4,
+          4,
+          12
+        ],
+        "mean_best_rank": 7.4,
+        "geomean_trial_seconds_ratio": 0.26214339536265924,
+        "by_task": [
+          {
+            "task_id": 146820,
+            "task_name": "wilt",
+            "best_rank": 1.0,
+            "summed_mean_trial_seconds": 0.03913402557373047,
+            "trial_seconds_ratio": 0.4086530681345712
+          },
+          {
+            "task_id": 359966,
+            "task_name": "Internet-Advertisements",
+            "best_rank": 7.0,
+            "summed_mean_trial_seconds": 1.802850087483724,
+            "trial_seconds_ratio": 0.3476201308599525
+          },
+          {
+            "task_id": 359975,
+            "task_name": "Satellite",
+            "best_rank": 11.0,
+            "summed_mean_trial_seconds": 0.07577395439147949,
+            "trial_seconds_ratio": 0.17898173478009408
+          },
+          {
+            "task_id": 359983,
+            "task_name": "adult",
+            "best_rank": 5.0,
+            "summed_mean_trial_seconds": 0.21785394350687665,
+            "trial_seconds_ratio": 0.25987742733541447
+          },
+          {
+            "task_id": 359991,
+            "task_name": "kick",
+            "best_rank": 13.0,
+            "summed_mean_trial_seconds": 0.8089457352956135,
+            "trial_seconds_ratio": 0.1873517036502584
+          }
+        ]
+      },
+      "leave_one_development_dataset_out": {
+        "mean_best_rank": 7.2,
+        "geomean_trial_seconds_ratio": 0.6907223162380175,
+        "v1_mean_best_rank": 6.2,
+        "cost_v1_mean_best_rank": 7.4,
+        "by_task": [
+          {
+            "task_id": 146820,
+            "task_name": "wilt",
+            "best_rank": 1.0,
+            "summed_mean_trial_seconds": 0.09073154131571451,
+            "trial_seconds_ratio": 0.9474548603590257,
+            "v1_best_rank": 1.0,
+            "cost_v1_best_rank": 1.0,
+            "selected_second_triplet_point_ids": [
+              "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+              "61be99bc9b29e24e011307a8533003bd5646c8f5276b966574e816ee2c4938eb",
+              "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+            ],
+            "matches_full_selection": true,
+            "training_mean_best_rank": 7.0,
+            "training_geomean_trial_seconds_ratio": 0.6418960514840969,
+            "training_triplets_within_cost_limit": 18,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 2.318482190000406
+          },
+          {
+            "task_id": 359966,
+            "task_name": "Internet-Advertisements",
+            "best_rank": 7.0,
+            "summed_mean_trial_seconds": 4.405148029327393,
+            "trial_seconds_ratio": 0.8493873922426591,
+            "v1_best_rank": 7.0,
+            "cost_v1_best_rank": 7.0,
+            "selected_second_triplet_point_ids": [
+              "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+              "61be99bc9b29e24e011307a8533003bd5646c8f5276b966574e816ee2c4938eb",
+              "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+            ],
+            "matches_full_selection": true,
+            "training_mean_best_rank": 5.5,
+            "training_geomean_trial_seconds_ratio": 0.6596717462322836,
+            "training_triplets_within_cost_limit": 18,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 2.4434355689971707
+          },
+          {
+            "task_id": 359975,
+            "task_name": "Satellite",
+            "best_rank": 11.0,
+            "summed_mean_trial_seconds": 0.23888532320658368,
+            "trial_seconds_ratio": 0.5642586546311431,
+            "v1_best_rank": 8.0,
+            "cost_v1_best_rank": 11.0,
+            "selected_second_triplet_point_ids": [
+              "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+              "61be99bc9b29e24e011307a8533003bd5646c8f5276b966574e816ee2c4938eb",
+              "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+            ],
+            "matches_full_selection": true,
+            "training_mean_best_rank": 4.5,
+            "training_geomean_trial_seconds_ratio": 0.7306927175141337,
+            "training_triplets_within_cost_limit": 18,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 3.152604679602751
+          },
+          {
+            "task_id": 359983,
+            "task_name": "adult",
+            "best_rank": 5.0,
+            "summed_mean_trial_seconds": 0.5498471260070801,
+            "trial_seconds_ratio": 0.6559112689643875,
+            "v1_best_rank": 5.0,
+            "cost_v1_best_rank": 5.0,
+            "selected_second_triplet_point_ids": [
+              "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+              "61be99bc9b29e24e011307a8533003bd5646c8f5276b966574e816ee2c4938eb",
+              "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+            ],
+            "matches_full_selection": true,
+            "training_mean_best_rank": 6.0,
+            "training_geomean_trial_seconds_ratio": 0.7037089314340814,
+            "training_triplets_within_cost_limit": 18,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 2.5239255124602504
+          },
+          {
+            "task_id": 359991,
+            "task_name": "kick",
+            "best_rank": 12.0,
+            "summed_mean_trial_seconds": 2.2792476812998452,
+            "trial_seconds_ratio": 0.527873400527145,
+            "v1_best_rank": 10.0,
+            "cost_v1_best_rank": 13.0,
+            "selected_second_triplet_point_ids": [
+              "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+              "61be99bc9b29e24e011307a8533003bd5646c8f5276b966574e816ee2c4938eb",
+              "28e25592e2d5995bc11f50520c3f31cdf09868c30cdbf4cb07ae5e42869bf895"
+            ],
+            "matches_full_selection": false,
+            "training_mean_best_rank": 6.0,
+            "training_geomean_trial_seconds_ratio": 0.7337911506889616,
+            "training_triplets_within_cost_limit": 18,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 2.8175532447388925
+          }
+        ],
+        "geomean_trial_seconds_ratio_to_cost_v1": 2.6349026084843588
+      }
+    },
+    "multiclass": {
+      "grid_triplets": 27,
+      "eligible_triplets": 27,
+      "ineligible_point_ids": [],
+      "triplets_within_cost_limit": 6,
+      "used_cheapest_fallback": false,
+      "selected": {
+        "point_ids": [
+          "6a4f2e8da008c59062b08d265cf365f08be579cd19b9bddc2cdf5c3e5bc9bcc7",
+          "7258cdc8994524d746f5f66a2c03e13a481335665e67f1fd85ddbad8dab6486e",
+          "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a",
+          "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+          "fe7accc9aad4b7af7642e23062a392b78259033bab8f3d66b674470c653c5b4b",
+          "53196beb0b8235840bf5e8f7365ba2f4982e38c1669038e00c37a98a41fa281d"
+        ],
+        "n_estimators": [
+          4,
+          12,
+          12,
+          4,
+          4,
+          4
+        ],
+        "mean_best_rank": 7.6,
+        "geomean_trial_seconds_ratio": 0.936399955015344,
+        "by_task": [
+          {
+            "task_id": 2073,
+            "task_name": "yeast",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.07446066538492838,
+            "trial_seconds_ratio": 1.1852966999046124,
+            "trial_seconds_ratio_to_cost_v1": 1.79920422161967
+          },
+          {
+            "task_id": 359957,
+            "task_name": "cnae-9",
+            "best_rank": 9.0,
+            "summed_mean_trial_seconds": 0.3063937028249105,
+            "trial_seconds_ratio": 0.9576206015883985,
+            "trial_seconds_ratio_to_cost_v1": 1.5442505648756872
+          },
+          {
+            "task_id": 359961,
+            "task_name": "mfeat-factors",
+            "best_rank": 10.0,
+            "summed_mean_trial_seconds": 0.982532580693563,
+            "trial_seconds_ratio": 0.7680678855278802,
+            "trial_seconds_ratio_to_cost_v1": 1.8040432470009151
+          },
+          {
+            "task_id": 359977,
+            "task_name": "connect-4",
+            "best_rank": 6.0,
+            "summed_mean_trial_seconds": 1.8971343040466306,
+            "trial_seconds_ratio": 0.914979540143657,
+            "trial_seconds_ratio_to_cost_v1": 1.4337948422130227
+          },
+          {
+            "task_id": 359993,
+            "task_name": "okcupid-stem",
+            "best_rank": 9.0,
+            "summed_mean_trial_seconds": 1.018675724665324,
+            "trial_seconds_ratio": 0.9025585304792806,
+            "trial_seconds_ratio_to_cost_v1": 1.7593329529515709
+          }
+        ],
+        "second_triplet_point_ids": [
+          "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+          "fe7accc9aad4b7af7642e23062a392b78259033bab8f3d66b674470c653c5b4b",
+          "53196beb0b8235840bf5e8f7365ba2f4982e38c1669038e00c37a98a41fa281d"
+        ],
+        "geomean_trial_seconds_ratio_to_cost_v1": 1.6610245261152128
+      },
+      "incumbent": {
+        "point_ids": [
+          "be336dac542fd60c84129ebba4c739f1e6365624f23ff497f9864c5aa4f17890",
+          "7258cdc8994524d746f5f66a2c03e13a481335665e67f1fd85ddbad8dab6486e",
+          "599ab9c0fa33bd83bf983767d4c00eb981854169048a513cb126cc9312b8ed04"
+        ],
+        "n_estimators": [
+          12,
+          12,
+          12
+        ],
+        "mean_best_rank": 6.2,
+        "geomean_trial_seconds_ratio": 1.0,
+        "by_task": [
+          {
+            "task_id": 2073,
+            "task_name": "yeast",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.06282027562459311,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359957,
+            "task_name": "cnae-9",
+            "best_rank": 9.0,
+            "summed_mean_trial_seconds": 0.31995312372843426,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359961,
+            "task_name": "mfeat-factors",
+            "best_rank": 6.0,
+            "summed_mean_trial_seconds": 1.2792262236277263,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359977,
+            "task_name": "connect-4",
+            "best_rank": 5.0,
+            "summed_mean_trial_seconds": 2.0734171867370605,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359993,
+            "task_name": "okcupid-stem",
+            "best_rank": 7.0,
+            "summed_mean_trial_seconds": 1.1286533673604329,
+            "trial_seconds_ratio": 1.0
+          }
+        ]
+      },
+      "cost_v1": {
+        "point_ids": [
+          "6a4f2e8da008c59062b08d265cf365f08be579cd19b9bddc2cdf5c3e5bc9bcc7",
+          "7258cdc8994524d746f5f66a2c03e13a481335665e67f1fd85ddbad8dab6486e",
+          "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+        ],
+        "n_estimators": [
+          4,
+          12,
+          12
+        ],
+        "mean_best_rank": 8.0,
+        "geomean_trial_seconds_ratio": 0.5637484217077677,
+        "by_task": [
+          {
+            "task_id": 2073,
+            "task_name": "yeast",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.04138533274332682,
+            "trial_seconds_ratio": 0.6587894168220609
+          },
+          {
+            "task_id": 359957,
+            "task_name": "cnae-9",
+            "best_rank": 9.0,
+            "summed_mean_trial_seconds": 0.19840931892395022,
+            "trial_seconds_ratio": 0.6201199619865364
+          },
+          {
+            "task_id": 359961,
+            "task_name": "mfeat-factors",
+            "best_rank": 10.0,
+            "summed_mean_trial_seconds": 0.5446280638376872,
+            "trial_seconds_ratio": 0.4257480450120776
+          },
+          {
+            "task_id": 359977,
+            "task_name": "connect-4",
+            "best_rank": 6.0,
+            "summed_mean_trial_seconds": 1.3231560389200845,
+            "trial_seconds_ratio": 0.6381523445372501
+          },
+          {
+            "task_id": 359993,
+            "task_name": "okcupid-stem",
+            "best_rank": 11.0,
+            "summed_mean_trial_seconds": 0.5790124734242758,
+            "trial_seconds_ratio": 0.5130117803824967
+          }
+        ]
+      },
+      "leave_one_development_dataset_out": {
+        "mean_best_rank": 7.6,
+        "geomean_trial_seconds_ratio": 0.9702554861426518,
+        "v1_mean_best_rank": 6.2,
+        "cost_v1_mean_best_rank": 8.0,
+        "by_task": [
+          {
+            "task_id": 2073,
+            "task_name": "yeast",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.083816925684611,
+            "trial_seconds_ratio": 1.3342336507004762,
+            "v1_best_rank": 4.0,
+            "cost_v1_best_rank": 4.0,
+            "selected_second_triplet_point_ids": [
+              "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+              "fe7accc9aad4b7af7642e23062a392b78259033bab8f3d66b674470c653c5b4b",
+              "599ab9c0fa33bd83bf983767d4c00eb981854169048a513cb126cc9312b8ed04"
+            ],
+            "matches_full_selection": false,
+            "training_mean_best_rank": 8.25,
+            "training_geomean_trial_seconds_ratio": 0.9778349692906669,
+            "training_triplets_within_cost_limit": 11,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 2.025280942029542
+          },
+          {
+            "task_id": 359957,
+            "task_name": "cnae-9",
+            "best_rank": 9.0,
+            "summed_mean_trial_seconds": 0.3250862757364909,
+            "trial_seconds_ratio": 1.016043450203704,
+            "v1_best_rank": 9.0,
+            "cost_v1_best_rank": 9.0,
+            "selected_second_triplet_point_ids": [
+              "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+              "fe7accc9aad4b7af7642e23062a392b78259033bab8f3d66b674470c653c5b4b",
+              "28e25592e2d5995bc11f50520c3f31cdf09868c30cdbf4cb07ae5e42869bf895"
+            ],
+            "matches_full_selection": false,
+            "training_mean_best_rank": 7.25,
+            "training_geomean_trial_seconds_ratio": 0.9186542475097456,
+            "training_triplets_within_cost_limit": 7,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 1.63846273703049
+          },
+          {
+            "task_id": 359961,
+            "task_name": "mfeat-factors",
+            "best_rank": 10.0,
+            "summed_mean_trial_seconds": 0.982532580693563,
+            "trial_seconds_ratio": 0.7680678855278802,
+            "v1_best_rank": 6.0,
+            "cost_v1_best_rank": 10.0,
+            "selected_second_triplet_point_ids": [
+              "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+              "fe7accc9aad4b7af7642e23062a392b78259033bab8f3d66b674470c653c5b4b",
+              "53196beb0b8235840bf5e8f7365ba2f4982e38c1669038e00c37a98a41fa281d"
+            ],
+            "matches_full_selection": true,
+            "training_mean_best_rank": 7.0,
+            "training_geomean_trial_seconds_ratio": 0.9839586059141782,
+            "training_triplets_within_cost_limit": 2,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 1.8040432470009151
+          },
+          {
+            "task_id": 359977,
+            "task_name": "connect-4",
+            "best_rank": 6.0,
+            "summed_mean_trial_seconds": 1.8971343040466306,
+            "trial_seconds_ratio": 0.914979540143657,
+            "v1_best_rank": 5.0,
+            "cost_v1_best_rank": 6.0,
+            "selected_second_triplet_point_ids": [
+              "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+              "fe7accc9aad4b7af7642e23062a392b78259033bab8f3d66b674470c653c5b4b",
+              "53196beb0b8235840bf5e8f7365ba2f4982e38c1669038e00c37a98a41fa281d"
+            ],
+            "matches_full_selection": true,
+            "training_mean_best_rank": 8.0,
+            "training_geomean_trial_seconds_ratio": 0.9418329593666704,
+            "training_triplets_within_cost_limit": 4,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 1.4337948422130227
+          },
+          {
+            "task_id": 359993,
+            "task_name": "okcupid-stem",
+            "best_rank": 9.0,
+            "summed_mean_trial_seconds": 1.018675724665324,
+            "trial_seconds_ratio": 0.9025585304792806,
+            "v1_best_rank": 7.0,
+            "cost_v1_best_rank": 11.0,
+            "selected_second_triplet_point_ids": [
+              "2dde91cd382deefd4e74d4ef5a4ca39dfd98ade3c9359298d72bf1812041b121",
+              "fe7accc9aad4b7af7642e23062a392b78259033bab8f3d66b674470c653c5b4b",
+              "53196beb0b8235840bf5e8f7365ba2f4982e38c1669038e00c37a98a41fa281d"
+            ],
+            "matches_full_selection": true,
+            "training_mean_best_rank": 7.25,
+            "training_geomean_trial_seconds_ratio": 0.9450567456669683,
+            "training_triplets_within_cost_limit": 4,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 1.7593329529515709
+          }
+        ],
+        "geomean_trial_seconds_ratio_to_cost_v1": 1.721078851455493
+      }
+    },
+    "regression": {
+      "grid_triplets": 27,
+      "eligible_triplets": 27,
+      "ineligible_point_ids": [],
+      "triplets_within_cost_limit": 3,
+      "used_cheapest_fallback": false,
+      "selected": {
+        "point_ids": [
+          "39a641669446b701e4348939c0e7ec104cc69db7d0a6d56a9097381973f5e244",
+          "498b8df2b2f55e16d091de605222785bd1ab7366630fd2a2498d158bf941180e",
+          "28e25592e2d5995bc11f50520c3f31cdf09868c30cdbf4cb07ae5e42869bf895",
+          "8fa2ea4554e31e37ecc029d21424cdd14a4a676ec4bd3499f2e4bfb97829cb54",
+          "842f8ae24810c5b5c5b873e28cbd7c61797016b7cb54640ea43d02fd1c71c161",
+          "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+        ],
+        "n_estimators": [
+          4,
+          12,
+          4,
+          4,
+          4,
+          12
+        ],
+        "mean_best_rank": 5.2,
+        "geomean_trial_seconds_ratio": 0.9570816791866468,
+        "by_task": [
+          {
+            "task_id": 233215,
+            "task_name": "Mercedes_Benz_Greener_Manufacturing",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.7510741551717123,
+            "trial_seconds_ratio": 1.144197562252752,
+            "trial_seconds_ratio_to_cost_v1": 1.4264133161894672
+          },
+          {
+            "task_id": 359938,
+            "task_name": "Brazilian_houses",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.174058198928833,
+            "trial_seconds_ratio": 0.864558061319954,
+            "trial_seconds_ratio_to_cost_v1": 1.9588238608566861
+          },
+          {
+            "task_id": 359945,
+            "task_name": "us_crime",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.30605459213256836,
+            "trial_seconds_ratio": 0.8261310917937736,
+            "trial_seconds_ratio_to_cost_v1": 2.005651780138878
+          },
+          {
+            "task_id": 359949,
+            "task_name": "house_sales",
+            "best_rank": 9.0,
+            "summed_mean_trial_seconds": 0.46402891476949054,
+            "trial_seconds_ratio": 0.7698023032756087,
+            "trial_seconds_ratio_to_cost_v1": 1.8535183877775436
+          },
+          {
+            "task_id": 359950,
+            "task_name": "boston",
+            "best_rank": 5.0,
+            "summed_mean_trial_seconds": 0.048316001892089844,
+            "trial_seconds_ratio": 1.2765024660537052,
+            "trial_seconds_ratio_to_cost_v1": 1.879162352213894
+          }
+        ],
+        "second_triplet_point_ids": [
+          "8fa2ea4554e31e37ecc029d21424cdd14a4a676ec4bd3499f2e4bfb97829cb54",
+          "842f8ae24810c5b5c5b873e28cbd7c61797016b7cb54640ea43d02fd1c71c161",
+          "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+        ],
+        "geomean_trial_seconds_ratio_to_cost_v1": 1.8117217622131212
+      },
+      "incumbent": {
+        "point_ids": [
+          "ea569692afd489e4ec44af42483269992dd8ed6b494d72f2cc0005c77959f312",
+          "498b8df2b2f55e16d091de605222785bd1ab7366630fd2a2498d158bf941180e",
+          "28e25592e2d5995bc11f50520c3f31cdf09868c30cdbf4cb07ae5e42869bf895"
+        ],
+        "n_estimators": [
+          12,
+          12,
+          4
+        ],
+        "mean_best_rank": 7.0,
+        "geomean_trial_seconds_ratio": 1.0,
+        "by_task": [
+          {
+            "task_id": 233215,
+            "task_name": "Mercedes_Benz_Greener_Manufacturing",
+            "best_rank": 15.0,
+            "summed_mean_trial_seconds": 0.6564199924468994,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359938,
+            "task_name": "Brazilian_houses",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.20132621129353842,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359945,
+            "task_name": "us_crime",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.3704673449198405,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359949,
+            "task_name": "house_sales",
+            "best_rank": 7.0,
+            "summed_mean_trial_seconds": 0.6027897198994954,
+            "trial_seconds_ratio": 1.0
+          },
+          {
+            "task_id": 359950,
+            "task_name": "boston",
+            "best_rank": 5.0,
+            "summed_mean_trial_seconds": 0.03785030047098795,
+            "trial_seconds_ratio": 1.0
+          }
+        ]
+      },
+      "cost_v1": {
+        "point_ids": [
+          "39a641669446b701e4348939c0e7ec104cc69db7d0a6d56a9097381973f5e244",
+          "498b8df2b2f55e16d091de605222785bd1ab7366630fd2a2498d158bf941180e",
+          "28e25592e2d5995bc11f50520c3f31cdf09868c30cdbf4cb07ae5e42869bf895"
+        ],
+        "n_estimators": [
+          4,
+          12,
+          4
+        ],
+        "mean_best_rank": 6.6,
+        "geomean_trial_seconds_ratio": 0.5282718898389326,
+        "by_task": [
+          {
+            "task_id": 233215,
+            "task_name": "Mercedes_Benz_Greener_Manufacturing",
+            "best_rank": 10.0,
+            "summed_mean_trial_seconds": 0.5265473524729412,
+            "trial_seconds_ratio": 0.8021500845977597
+          },
+          {
+            "task_id": 359938,
+            "task_name": "Brazilian_houses",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.08885852495829265,
+            "trial_seconds_ratio": 0.44136590256861685
+          },
+          {
+            "task_id": 359945,
+            "task_name": "us_crime",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.15259607632954916,
+            "trial_seconds_ratio": 0.4119015573763107
+          },
+          {
+            "task_id": 359949,
+            "task_name": "house_sales",
+            "best_rank": 10.0,
+            "summed_mean_trial_seconds": 0.2503503163655599,
+            "trial_seconds_ratio": 0.4153194855534388
+          },
+          {
+            "task_id": 359950,
+            "task_name": "boston",
+            "best_rank": 5.0,
+            "summed_mean_trial_seconds": 0.025711456934611,
+            "trial_seconds_ratio": 0.679293337560654
+          }
+        ]
+      },
+      "leave_one_development_dataset_out": {
+        "mean_best_rank": 6.4,
+        "geomean_trial_seconds_ratio": 0.9844000290768145,
+        "v1_mean_best_rank": 7.0,
+        "cost_v1_mean_best_rank": 6.6,
+        "by_task": [
+          {
+            "task_id": 233215,
+            "task_name": "Mercedes_Benz_Greener_Manufacturing",
+            "best_rank": 10.0,
+            "summed_mean_trial_seconds": 0.8218325773874919,
+            "trial_seconds_ratio": 1.251991997263815,
+            "v1_best_rank": 15.0,
+            "cost_v1_best_rank": 10.0,
+            "selected_second_triplet_point_ids": [
+              "8fa2ea4554e31e37ecc029d21424cdd14a4a676ec4bd3499f2e4bfb97829cb54",
+              "ddc804ba52a267c2e88817a971217216e7c0a0a5422574610aa0322787381e5d",
+              "53196beb0b8235840bf5e8f7365ba2f4982e38c1669038e00c37a98a41fa281d"
+            ],
+            "matches_full_selection": false,
+            "training_mean_best_rank": 5.25,
+            "training_geomean_trial_seconds_ratio": 0.9547299441992292,
+            "training_triplets_within_cost_limit": 9,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 1.5607951944449767
+          },
+          {
+            "task_id": 359938,
+            "task_name": "Brazilian_houses",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.174058198928833,
+            "trial_seconds_ratio": 0.864558061319954,
+            "v1_best_rank": 4.0,
+            "cost_v1_best_rank": 4.0,
+            "selected_second_triplet_point_ids": [
+              "8fa2ea4554e31e37ecc029d21424cdd14a4a676ec4bd3499f2e4bfb97829cb54",
+              "842f8ae24810c5b5c5b873e28cbd7c61797016b7cb54640ea43d02fd1c71c161",
+              "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+            ],
+            "matches_full_selection": true,
+            "training_mean_best_rank": 5.5,
+            "training_geomean_trial_seconds_ratio": 0.9817201666982178,
+            "training_triplets_within_cost_limit": 2,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 1.9588238608566861
+          },
+          {
+            "task_id": 359945,
+            "task_name": "us_crime",
+            "best_rank": 4.0,
+            "summed_mean_trial_seconds": 0.30605459213256836,
+            "trial_seconds_ratio": 0.8261310917937736,
+            "v1_best_rank": 4.0,
+            "cost_v1_best_rank": 4.0,
+            "selected_second_triplet_point_ids": [
+              "8fa2ea4554e31e37ecc029d21424cdd14a4a676ec4bd3499f2e4bfb97829cb54",
+              "842f8ae24810c5b5c5b873e28cbd7c61797016b7cb54640ea43d02fd1c71c161",
+              "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+            ],
+            "matches_full_selection": true,
+            "training_mean_best_rank": 5.5,
+            "training_geomean_trial_seconds_ratio": 0.9929422987407253,
+            "training_triplets_within_cost_limit": 2,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 2.005651780138878
+          },
+          {
+            "task_id": 359949,
+            "task_name": "house_sales",
+            "best_rank": 9.0,
+            "summed_mean_trial_seconds": 0.46402891476949054,
+            "trial_seconds_ratio": 0.7698023032756087,
+            "v1_best_rank": 7.0,
+            "cost_v1_best_rank": 10.0,
+            "selected_second_triplet_point_ids": [
+              "8fa2ea4554e31e37ecc029d21424cdd14a4a676ec4bd3499f2e4bfb97829cb54",
+              "842f8ae24810c5b5c5b873e28cbd7c61797016b7cb54640ea43d02fd1c71c161",
+              "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+            ],
+            "matches_full_selection": true,
+            "training_mean_best_rank": 4.25,
+            "training_geomean_trial_seconds_ratio": 1.0106282923314363,
+            "training_triplets_within_cost_limit": 0,
+            "training_used_cheapest_fallback": true,
+            "trial_seconds_ratio_to_cost_v1": 1.8535183877775436
+          },
+          {
+            "task_id": 359950,
+            "task_name": "boston",
+            "best_rank": 5.0,
+            "summed_mean_trial_seconds": 0.0508280595143636,
+            "trial_seconds_ratio": 1.3428707006784009,
+            "v1_best_rank": 5.0,
+            "cost_v1_best_rank": 5.0,
+            "selected_second_triplet_point_ids": [
+              "8fa2ea4554e31e37ecc029d21424cdd14a4a676ec4bd3499f2e4bfb97829cb54",
+              "bb3a3d3d6d0401fde80537f8eab7433c190a91559806b00ef0058820afd5dd3c",
+              "2744cc10d1abe4a3c47a6b8300751d9a90e7234798630f2d8e25d4c43e60e24a"
+            ],
+            "matches_full_selection": false,
+            "training_mean_best_rank": 5.0,
+            "training_geomean_trial_seconds_ratio": 0.9572427561388873,
+            "training_triplets_within_cost_limit": 15,
+            "training_used_cheapest_fallback": false,
+            "trial_seconds_ratio_to_cost_v1": 1.9768642299667722
+          }
+        ],
+        "geomean_trial_seconds_ratio_to_cost_v1": 1.8634344321764935
+      }
+    }
+  }
+}
