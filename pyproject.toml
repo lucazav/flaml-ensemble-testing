@@ -20,7 +20,7 @@ benchmark = ["requests>=2.31", "liac-arff>=2.5"]
 test = ["pytest>=8", "ruff>=0.9"]
 
 [tool.setuptools]
-packages = ["flaml_ensemble", "flaml_portfolio"]
+packages = ["flaml_ensemble"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

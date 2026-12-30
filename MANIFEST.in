@@ -1,0 +1,5 @@
+prune flaml_portfolio
+include benchmark-constraints.txt verify_stacking.py examples/compare_stacking.py
+# Only include tests that run with the distributed library.
+prune tests
+include tests/test_automl.py tests/test_selection.py tests/test_trial_capture.py tests/test_voting.py
