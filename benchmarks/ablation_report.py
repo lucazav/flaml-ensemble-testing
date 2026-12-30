@@ -555,6 +555,42 @@ def _timing_table(groups):
     )
 
 
+def _overview(summary):
+    rows = []
+    for trials, groups in summary["trials"].items():
+        group = groups["all"]
+        counts = group["contrasts"]
+        timing = group["timing"]
+        baseline = timing["0"]["search_seconds"]
+        warm = timing["3"]["search_seconds"]
+        ratio = "—"
+        if (
+            baseline
+            and warm
+            and baseline["total"] > 0
+            and all(timing[p]["searches"] == timing[p]["expected_searches"] for p in ("0", "3"))
+        ):
+            ratio = f"{warm['total'] / baseline['total']:.2f}×"
+        rows.append(
+            (
+                trials,
+                *(
+                    _wtl(counts[k]["practical"])
+                    for k in ("portfolio_main", "selector_main", "joint", "interaction")
+                ),
+                ratio,
+            )
+        )
+    return (
+        "## Results at a glance\n\n"
+        "The first two columns of effects isolate three learned starts and the capped greedy selector. "
+        "Each averages over both settings of the other factor. Counts are practical wins/ties/losses. "
+        "For interaction they count positive, negligible and negative differences. "
+        "The search time ratio compares total search seconds for prefix 3 with CFO, before replay and refits.\n\n"
+        + _table(("Trials", "Portfolio", "Selector", "Combined", "Interaction", "Search time ratio"), rows)
+    )
+
+
 def render(summary, *, output):
     protocol = quote(relpath(ROOT / "benchmarks" / "ABLATION_PROTOCOL.md", output))
     source = summary["source"]
@@ -568,6 +604,8 @@ def render(summary, *, output):
         f"{study}Each trial budget uses fresh searches. CFO handles all trials in prefix 0, "
         "follows three learned starts in prefix 3, and follows 15 learned starts in prefix 15 if trials remain. "
         f"The two budgets are analyzed independently. [Protocol]({protocol})\n\n"
+        f"{_overview(summary)}"
+        "## Reading the comparisons\n\n"
         "All six selectors replay the same validation predictions for each search. They share a pool with one "
         "candidate per learner and effective configuration. The earlier matched-time Azure-style vote could "
         "keep repeated configurations. Azure uses the local Azure-style first group and tie policy. Greedy "
@@ -648,6 +686,12 @@ def render(summary, *, output):
         "identifiers and prediction hashes. Repeating the six selection algorithms on newly captured predictions "
         "requires another training run.\n"
     )
+    if summary.get("validation_auc_roundoff"):
+        text += (
+            f"\nThe archive preserves {summary['validation_auc_roundoff']} validation AUC scores "
+            "of 1.0000000000000002. The audit accepts one floating-point step above one for the internal "
+            "integration result. Outer scores still require AUC in [0, 1]. No stored score was clipped.\n"
+        )
     if summary["failures"]:
         text += "\n## Failed searches\n\n" + _table(
             ("Panel", "Task", "Fold", "Seed", "Trials", "Prefix", "Error"),
@@ -680,7 +724,37 @@ def render_tasks(summary):
         for contrast, result in groups["all"]["contrasts"].items():
             for row in result["task_results"]:
                 tasks[(row["panel"], row["task_id"], row["name"], row["metric"])][contrast] = row
-        text += f"## {trials} completed trials\n\n" + _table(
+        text += f"## {trials} completed trials\n\n"
+        text += (
+            "### Mean outer scores\n\nHigher AUC and lower losses are better. Each column identifies "
+            "the starting prefix and the selector. The last column is a secondary comparison.\n\n"
+        )
+        long_scores = {
+            r["task_id"]: r["candidate_score"]
+            for r in groups["all"]["diagnostics"]["long_vs_short"]["task_results"]
+        }
+        scores = []
+        for (panel, task_id, name, metric), effects in sorted(tasks.items()):
+            values = (
+                effects.get("joint", {}).get("reference_score"),
+                effects.get("portfolio_at_azure", {}).get("candidate_score"),
+                effects.get("selector_at_cfo", {}).get("candidate_score"),
+                effects.get("joint", {}).get("candidate_score"),
+                long_scores.get(task_id),
+            )
+            scores.append(
+                (
+                    panel,
+                    _text(name),
+                    METRICS[metric],
+                    *("—" if value is None else f"{value:.6f}" for value in values),
+                )
+            )
+        text += _table(
+            ("Panel", "Task", "Metric", "CFO azure15", "3 azure15", "CFO cap15", "3 cap15", "15 cap15"),
+            scores,
+        )
+        text += "### Paired effects\n\n" + _table(
             (
                 "Panel",
                 "Task ID",
@@ -727,6 +801,12 @@ def main(argv=None):
     audit_run(raw)
     pairs = pair_rows(raw["rows"])
     summary = summarize_pairs(pairs)
+    summary["validation_auc_roundoff"] = sum(
+        variant.get("validation", 0) > 1
+        for row in raw["rows"]
+        if row["metric"] == "roc_auc"
+        for variant in row.get("variants", {}).values()
+    )
     summary["source"] = {
         "configuration_id": raw["configuration_id"],
         "path": quote(relpath(args.input, args.output)),

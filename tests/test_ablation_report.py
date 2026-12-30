@@ -192,4 +192,7 @@ def test_cli_audits_gzip_and_publishes_all_report_artifacts(tmp_path, monkeypatc
     report = (output / "REPORT.md").read_text()
     assert "../source%20runs.json.gz" in report
     assert "Difference in differences" in report
-    assert "Task 1" in (output / "TASKS.md").read_text()
+    assert "Search time ratio" in report
+    tasks = (output / "TASKS.md").read_text()
+    assert "Task 1" in tasks
+    assert "0.500000 | 0.540000 | 0.530000 | 0.580000" in tasks

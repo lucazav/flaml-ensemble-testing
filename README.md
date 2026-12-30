@@ -2,6 +2,7 @@
 
 `CaruanaAutoML` trains a FLAML search once, saves held-out predictions from the trials and combines selected models by weighted voting. It supports binary classification, multiclass classification and single-output regression. The selector follows the public Azure AutoML tabular runtime. Training and inference run locally.
 
+- [Fixed-trial ablation](results/ablation/README.md) isolates the portfolio and the selector on all 29 tasks. Three learned starts improved 27 tasks at 15 trials and 25 at 30, at about four times the aggregate search cost. The capped greedy selector had no practical main-effect wins. See the [interactive chart](results/ablation/effects.html) or the [task-level tables](results/ablation/TASKS.md).
 - [Four-method benchmark](results/portfolio/main/REPORT.md) compares 5,640 fresh fits on the same 29 OpenML tasks. The [tree portfolio](#train-a-tree-portfolio) adds learned starting points, adaptive search and a small weighted vote. See [scores and timings by dataset](results/portfolio/main/TASKS.md) and the [implementation plan](docs/superpowers/plans/2026-12-29-flaml-tree-portfolio.md).
 - [Tabular AutoML research](research/automl/README.md) compares current approaches, reanalyzes historical AMLB results for the same 29 tasks and measures validation costs before proposing a fourth method. The [full-paper review](research/automl/PAPERS.md) checks dataset overlap with TabRepo and TabArena.
 - [External validation](results/validation/REPORT.md) compares the three procedures on nine new OpenML tasks with up to 53,940 rows. [Compare all budgets](results/validation/TABLES.md) or open the [interactive seed comparison](results/validation/explore.html) locally.
@@ -36,7 +37,7 @@ For inference and training alone, use `python -m pip install -e .`. The Azure ru
 
 Wins, ties and losses use 0.001 absolute ROC AUC or 1% relative loss as the practical margin. Each task contributes once after averaging the three seeds within each of ten official folds. The pairwise subset ignores timing differences in the other two arms. At 1× the hybrid stopped at the nine-trial minimum in 214 of 270 fits. Search alone exceeded the nominal allowance in 125 fits. Its eight wins came at a substantially higher training cost.
 
-The hybrid's deployed predictor beat its **own** single winner on seven of the nine primary tasks with two practical ties. It kept the single winner in 28 of 270 fits. Its independent search completed a median of 13 trials versus 34 for the Azure-style vote. These observations motivate a separate comparison at fixed trial counts. The experiment changes initialization and selection together, so it cannot isolate either effect.
+The hybrid's deployed predictor beat its **own** single winner on seven of the nine primary tasks with two practical ties. It kept the single winner in 28 of 270 fits. Its independent search completed a median of 13 trials versus 34 for the Azure-style vote. The [fixed-trial follow-up](results/ablation/README.md) separates initialization and selection by replaying the selectors on the same validation predictions. Its results support learned starts when the number of trials is the limiting resource.
 
 ### Example
 

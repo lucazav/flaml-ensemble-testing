@@ -235,6 +235,8 @@ Use repeat 0 and sample 0, folds 0–9 and search seeds 42, 137 and 2026. Preser
 
 ## Controlled follow-ups and contribution boundary
 
+Follow-ups A and B are complete. The [fixed-trial ablation](../../../results/ablation/README.md) compares all three prefixes at both trial counts and replays six selectors per search. The [protocol](../../../benchmarks/ABLATION_PROTOCOL.md) records the analysis before scoring. Follow-ups C through E remain separate.
+
 | Order | Separate comparison | Fixed conditions and reporting |
 |---|---|---|
 | A | Standard CFO vs portfolio alone vs prefix of three followed by CFO | At exactly 15 completed trials, use the same greedy selector and common families. The portfolio-only arm exhausts 15 explicit starts. Report actual time separately. Repeat with a 15-point warm start at 30 trials against a 3-point warm start and plain CFO. |
