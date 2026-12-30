@@ -1,0 +1,406 @@
+[
+  {
+    "name": "auto-mpg",
+    "origin": "uci/auto-mpg-asa-1983",
+    "url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+    "origin_evidence": "UCI and the 1983 ASA Exposition StatLib automobile tests. The released OpenML version removes the car name and retains all 398 measured fuel economy records.",
+    "dataset_id": 196,
+    "task_id": 2287,
+    "dataset_version": 1,
+    "openml_name": "autoMpg",
+    "openml_url": "https://www.openml.org/t/2287",
+    "target": "class",
+    "target_description": "City-cycle fuel economy in miles per gallon.",
+    "rows": 398,
+    "features": 7,
+    "excluded_predictors": {},
+    "data_url": "https://data.openml.org/datasets/0000/0196/dataset_196.arff",
+    "data_sha256": "fe7e942c14f790bc7a350b030244519d0d96453ebf1b1c743b368fa3500bc05f",
+    "data_md5": "fefd80d00774553658b04b29c97cb3ca",
+    "splits_url": "https://www.openml.org/api_splits/get/2287/Task_2287_splits.arff",
+    "splits_sha256": "95794f706bb02531753ca27454b5cac7e14d0604c6fc0ad0450b1c391f599dbe"
+  },
+  {
+    "name": "relative-cpu-performance",
+    "origin": "uci/computer-hardware-ein-dor-feldmesser",
+    "url": "https://archive.ics.uci.edu/dataset/29/computer+hardware",
+    "origin_evidence": "Ein-Dor and Feldmesser (1987), computer hardware configurations. This OpenML version uses only six hardware measurements and omits the model and vendor identifiers and the estimated performance proxy.",
+    "dataset_id": 230,
+    "task_id": 2318,
+    "dataset_version": 1,
+    "openml_name": "machine_cpu",
+    "openml_url": "https://www.openml.org/t/2318",
+    "target": "class",
+    "target_description": "Published relative machine performance (PRP).",
+    "rows": 209,
+    "features": 6,
+    "excluded_predictors": {},
+    "data_url": "https://data.openml.org/datasets/0000/0230/dataset_230.arff",
+    "data_sha256": "a07e9467e9daec5cb93a73eb791b9703795c2c4b920a4f16677d79976e323ede",
+    "data_md5": "e26d62e83069b74dff6cf492e06868a0",
+    "splits_url": "https://www.openml.org/api_splits/get/2318/Task_2318_splits.arff",
+    "splits_sha256": "707b8e32cde409eb08413e9d7fd683f5b06c3a92ed7b48d78766c505b52464fe"
+  },
+  {
+    "name": "fishcatch-weight",
+    "origin": "statlib/puranen-laengelmavesi-fish",
+    "url": "https://www.openml.org/d/232",
+    "origin_evidence": "Juha Puranen contributed the Lake Längelmävesi specimen measurements from Brofeldt’s Finnish fish survey to StatLib. The OpenML version omits the source row identifier and retains its 158 recorded outcomes.",
+    "dataset_id": 232,
+    "task_id": 2320,
+    "dataset_version": 1,
+    "openml_name": "fishcatch",
+    "openml_url": "https://www.openml.org/t/2320",
+    "target": "class",
+    "target_description": "Individual fish weight in grams.",
+    "rows": 158,
+    "features": 7,
+    "excluded_predictors": {},
+    "data_url": "https://data.openml.org/datasets/0000/0232/dataset_232.arff",
+    "data_sha256": "6a7c3222640be297d378cc423fb34b0fa51d3ab32a5d804cdc2512a51b3f0b7e",
+    "data_md5": "c22bc998b76237f090c1fc760f61eae7",
+    "splits_url": "https://www.openml.org/api_splits/get/2320/Task_2320_splits.arff",
+    "splits_sha256": "e86114d3d3d058b3550adbaa7903334859a0f1614a9713d2b3cb28bd9e5f2bfb"
+  },
+  {
+    "name": "baystate-infant-birthweight",
+    "origin": "hosmer-lemeshow/baystate-birthweight-1986",
+    "url": "https://www.openml.org/d/203",
+    "origin_evidence": "Hosmer and Lemeshow (1989), infants born at Baystate Medical Center in 1986. The observations are a separate cohort from general population birth survey releases.",
+    "dataset_id": 203,
+    "task_id": 2294,
+    "dataset_version": 1,
+    "openml_name": "lowbwt",
+    "openml_url": "https://www.openml.org/t/2294",
+    "target": "class",
+    "target_description": "Infant birth weight in grams.",
+    "rows": 189,
+    "features": 8,
+    "excluded_predictors": {
+      "LOW": "Indicator determined by the observed birth weight."
+    },
+    "data_url": "https://data.openml.org/datasets/0000/0203/dataset_203.arff",
+    "data_sha256": "c4a384c5b50a4cab6f2f3e0970c54ea23f2fa26d749ebf90d644cf43f6ab34d5",
+    "data_md5": "f4a1a8578d9ac3ce0d003b4ed50dc9d2",
+    "splits_url": "https://www.openml.org/api_splits/get/2294/Task_2294_splits.arff",
+    "splits_sha256": "de2ff7e5e4b6c98575a5e972da2f72655a80e24a1bfc6baaf7de51b379f7ca40"
+  },
+  {
+    "name": "plasma-retinol",
+    "origin": "nierenberg/dartmouth-plasma-retinol",
+    "url": "https://www.openml.org/d/511",
+    "origin_evidence": "Nierenberg and colleagues’ cross-sectional study of personal and dietary factors in blood micronutrient concentrations. The predictors use participant and dietary measures.",
+    "dataset_id": 511,
+    "task_id": 4839,
+    "dataset_version": 1,
+    "openml_name": "plasma_retinol",
+    "openml_url": "https://www.openml.org/t/4839",
+    "target": "RETPLASMA",
+    "target_description": "Blood plasma retinol concentration in ng/mL.",
+    "rows": 315,
+    "features": 12,
+    "excluded_predictors": {
+      "BETAPLASMA": "Companion blood assay obtained with the response."
+    },
+    "data_url": "https://data.openml.org/datasets/0000/0511/dataset_511.arff",
+    "data_sha256": "6b0e5e13b0f2d6bf01dc841d62338e388465a9232a839c38fa6950301acfd0ca",
+    "data_md5": "1091d28aaf5574ab8c1d84fe88ec0197",
+    "splits_url": "https://www.openml.org/api_splits/get/4839/Task_4839_splits.arff",
+    "splits_sha256": "cba185745eeef2bd51a981e1cabf5fc088bfe114f03ae2bd0c494d5c33d097f3"
+  },
+  {
+    "name": "combined-cycle-power-plant",
+    "origin": "uci/tufekci-kaya-combined-cycle-power-plant",
+    "url": "https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant",
+    "origin_evidence": "Tüfekci and Kaya’s full-load Combined Cycle Power Plant measurements. The published task interpolates plant output from ambient and operating conditions and uses shuffled evaluation. The CSV mirror matches the row multiset of the workbook’s first sheet. The original workbook design uses five two-fold repeats.",
+    "target": "PE",
+    "target_description": "Net hourly electrical output in MW.",
+    "rows": 9568,
+    "features": 4,
+    "categorical_predictors": [],
+    "excluded_predictors": {},
+    "data_url": "https://raw.githubusercontent.com/YungChunLu/UCI-Power-Plant/a62e095b180a0c7e6efbd4cafc89e45a015ee2a1/data.csv",
+    "data_sha256": "d9d2d0b03d40b2740e3ffb348133eda7a1cf2ecf8440182cb3189ac8401b2f98"
+  },
+  {
+    "name": "australian-doctor-visits",
+    "origin": "abs/australian-health-survey-1977-1978",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/DoctorVisits.html",
+    "origin_evidence": "Cameron and Trivedi (1986), cross-sectional 1977–1978 Australian Health Survey records.",
+    "target": "visits",
+    "target_description": "Doctor visits in the prior two weeks.",
+    "rows": 5190,
+    "features": 11,
+    "categorical_predictors": [
+      "gender",
+      "private",
+      "freepoor",
+      "freerepat",
+      "nchronic",
+      "lchronic"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/DoctorVisits.csv",
+    "data_sha256": "156452d7b7e2d5c8758517f33c19dd15443f5ab180bdefabae6da94413bd0bad"
+  },
+  {
+    "name": "cps-1988-wages",
+    "origin": "census/cps-march-1988-bierens-ginther",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/CPS1988.html",
+    "origin_evidence": "Bierens and Ginther (2001), the March 1988 Current Population Survey sample of employed men. It predates the 1994 census-income data and uses a separate survey and sampling frame.",
+    "target": "wage",
+    "target_description": "Weekly wage in dollars.",
+    "rows": 28155,
+    "features": 6,
+    "categorical_predictors": [
+      "ethnicity",
+      "smsa",
+      "region",
+      "parttime"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/CPS1988.csv",
+    "data_sha256": "ef5ee9cbf3674f9cf242549517cf7801bffc5e98c1006055c9fdefebaf386251"
+  },
+  {
+    "name": "spanish-household-food-share",
+    "origin": "delgado-mora/spain-1980-household-budget",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/BudgetFood.html",
+    "origin_evidence": "Delgado and Mora (1998), cross-sectional 1980 Spanish household expenditure records. Overall household expenditure does not give the food expenditure numerator.",
+    "target": "wfood",
+    "target_description": "Share of total household spending spent on food.",
+    "rows": 23972,
+    "features": 5,
+    "categorical_predictors": [
+      "sex",
+      "town"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Ecdat/BudgetFood.csv",
+    "data_sha256": "f1a308b45002f856eddffb3f23ac2e255a4542fb1c846a6e48cdb49d61ca0eeb"
+  },
+  {
+    "name": "fair-affair-frequency",
+    "origin": "fair/psychology-today-1969-survey",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/Affairs.html",
+    "origin_evidence": "Fair (1978), a 1969 Psychology Today cross-sectional survey. The target uses the documented numeric frequency coding, with grouped counts at the upper end.",
+    "target": "affairs",
+    "target_description": "Reported past-year affairs on the published frequency scale.",
+    "rows": 601,
+    "features": 8,
+    "categorical_predictors": [
+      "gender",
+      "children",
+      "occupation"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/Affairs.csv",
+    "data_sha256": "68fbf471924508e2b86c913b7ade8adf291498517bb12bbd8e5318fe04482a0b"
+  },
+  {
+    "name": "egyptian-skull-breadth",
+    "origin": "thomson-randall-maciver/thebaid-skulls",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/HSAUR/skulls.html",
+    "origin_evidence": "Thomson and Randall-Maciver (1905), individual archaeological specimens from five epochs. Epoch describes the specimen cohort for interpolation within this collection.",
+    "target": "mb",
+    "target_description": "Maximum skull breadth.",
+    "rows": 150,
+    "features": 4,
+    "categorical_predictors": [
+      "epoch"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/HSAUR/skulls.csv",
+    "data_sha256": "76c2a9c5cced735cc6a15b2ae66bcc226b07de42de55a2d588c3008fdf75d34b"
+  },
+  {
+    "name": "forbes-2000-sales",
+    "origin": "forbes/global-2000-2004",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/HSAUR/Forbes2000.html",
+    "origin_evidence": "November 2004 Forbes ranking, a cross-section of publicly listed companies. Predictors use company sector, country, assets and market value.",
+    "target": "sales",
+    "target_description": "Annual company sales in billions of US dollars.",
+    "rows": 2000,
+    "features": 4,
+    "categorical_predictors": [
+      "country",
+      "category"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label.",
+      "rank": "Ranking score uses the response.",
+      "name": "Company identifier.",
+      "profits": "Sales are part of the calculation of reported profit."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/HSAUR/Forbes2000.csv",
+    "data_sha256": "f3ea1add7d9d48464672918bc356941cea6114a4055450b5cc9825ed20148850"
+  },
+  {
+    "name": "anthropometric-body-weight",
+    "origin": "heinz-peterson-johnson-kerk/body-dimensions-2003",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/bdims.html",
+    "origin_evidence": "Heinz et al. (2003), measurements of 507 physically active people, with one row per person.",
+    "target": "wgt",
+    "target_description": "Measured body weight in kg.",
+    "rows": 507,
+    "features": 24,
+    "categorical_predictors": [
+      "sex"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/bdims.csv",
+    "data_sha256": "f8bdfb32096409c61dadcfbf0bc1fef7f57fa990713fb086eb37611fd422d071"
+  },
+  {
+    "name": "fast-food-sodium",
+    "origin": "fastfoodnutrition/chain-menu-item-nutrition",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/fastfood.html",
+    "origin_evidence": "The OpenIntro collection records individual menu items from eight chains. Sodium is an independently reported nutrient.",
+    "target": "sodium",
+    "target_description": "Menu item sodium content in mg.",
+    "rows": 515,
+    "features": 14,
+    "categorical_predictors": [
+      "restaurant"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label.",
+      "item": "Near-unique menu item label.",
+      "salad": "Constant in this version."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/fastfood.csv",
+    "data_sha256": "32e88303f37a788981e22efd3ac38bc0091cda89f62959a01d129719211bffdb"
+  },
+  {
+    "name": "high-school-and-beyond-math",
+    "origin": "nces/high-school-and-beyond-hsb2",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/hsb2.html",
+    "origin_evidence": "UCLA IDRE’s 200-student random sample from the NCES High School and Beyond survey. Predictors are demographic and school data.",
+    "target": "math",
+    "target_description": "Standardized high-school mathematics score.",
+    "rows": 200,
+    "features": 5,
+    "categorical_predictors": [
+      "gender",
+      "race",
+      "ses",
+      "schtyp",
+      "prog"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label.",
+      "id": "Student identifier.",
+      "read": "Companion standardized score.",
+      "write": "Companion standardized score.",
+      "science": "Companion standardized score.",
+      "socst": "Companion standardized score."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/hsb2.csv",
+    "data_sha256": "50b18e31ea0eeafd855b57456ea2e1e3c333a0ac5104b4c4d3ba754a3c962d25"
+  },
+  {
+    "name": "first-year-college-gpa",
+    "origin": "ets/sat-college-gpa-validation",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/satgpa.html",
+    "origin_evidence": "Educational Testing Service’s 1,000 individual records at an unnamed college. Admission measures and precollege grades precede the target. This is an ETS collection distinct from the NCES high-school study.",
+    "target": "fy_gpa",
+    "target_description": "First-year college grade point average.",
+    "rows": 1000,
+    "features": 4,
+    "categorical_predictors": [
+      "sex"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label.",
+      "sat_sum": "Exact sum of two retained entrance exam scores."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/satgpa.csv",
+    "data_sha256": "785be55b4748beb70412fe60a475415a38e2efea6943afa4d5fffd65d0cbefec"
+  },
+  {
+    "name": "blue-jay-body-mass",
+    "origin": "tarvin-oberlin/blue-jay-morphology",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/BlueJays.html",
+    "origin_evidence": "Keith Tarvin’s Oberlin College specimen records. The archive averages captures to one row per bird.",
+    "target": "Mass",
+    "target_description": "Measured blue-jay body mass in grams.",
+    "rows": 123,
+    "features": 6,
+    "categorical_predictors": [
+      "KnownSex"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label.",
+      "BirdID": "Bird tag identifier.",
+      "Sex": "Numeric copy of KnownSex."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Stat2Data/BlueJays.csv",
+    "data_sha256": "c48cfbbb7bc42cf3ef4e23acbecc7f49ee85e7e77fb93395857c5b6e7a72b896"
+  },
+  {
+    "name": "african-elephant-shoulder-height",
+    "origin": "lee-amboseli/elephants-early-drought-2013",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/ElephantsMF.html",
+    "origin_evidence": "Lee et al. (2013), a cross-section of African elephants that lived through early-life droughts. The released table contains one height per animal.",
+    "target": "Height",
+    "target_description": "Measured shoulder height in cm.",
+    "rows": 288,
+    "features": 2,
+    "categorical_predictors": [
+      "Sex"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Stat2Data/ElephantsMF.csv",
+    "data_sha256": "c0248a495d450847224fb5deb5ed57f01778a48f8ffaabcc7d47b631a2638b34"
+  },
+  {
+    "name": "metropolitan-commute-time",
+    "origin": "census/american-housing-survey-2007-commutes",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/MetroCommutes.html",
+    "origin_evidence": "Stat2Data’s random samples of 500 commuters per city from the 2007 metropolitan American Housing Survey file. The response is travel time, and the inputs are commute distance and city.",
+    "target": "Time",
+    "target_description": "Daily one-way commute time in minutes.",
+    "rows": 2000,
+    "features": 2,
+    "categorical_predictors": [
+      "City"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Stat2Data/MetroCommutes.csv",
+    "data_sha256": "1557656eac66b7f48af510d3b5af500f456a6e08dbd33aeeec803ce323bd0c57"
+  },
+  {
+    "name": "domestic-cat-heart-weight",
+    "origin": "fisher/digitalis-experiment-cats-1947",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/cats.html",
+    "origin_evidence": "Fisher (1947), individual measurements from adult cats used in digitalis experiments. The independent physical predictor is body weight.",
+    "target": "Hwt",
+    "target_description": "Measured heart weight in grams.",
+    "rows": 144,
+    "features": 2,
+    "categorical_predictors": [
+      "Sex"
+    ],
+    "excluded_predictors": {
+      "rownames": "R archive row label."
+    },
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/MASS/cats.csv",
+    "data_sha256": "b6beba5da29b0f64fc72fda982e01bd9080bfa19866196be087904127d0f713d"
+  }
+]
