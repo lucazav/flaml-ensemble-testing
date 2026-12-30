@@ -1,4 +1,5 @@
 from copy import deepcopy
+from math import inf, nextafter
 
 import pytest
 
@@ -62,6 +63,20 @@ def raw():
         _seal(row)
         rows.append(row)
     return {"configuration": config, "configuration_id": _digest(config), "rows": rows}
+
+
+def test_auc_roundoff_at_upper_boundary(raw):
+    row = next(row for row in raw["rows"] if row["metric"] == "roc_auc")
+    above = nextafter(1.0, inf)
+    for key in ("azure15", "azure40"):
+        row["variants"][key]["validation"] = above
+    _seal(row)
+    audit_run(raw)
+    assert row["variants"]["azure40"]["validation"] == above
+    row["variants"]["azure40"]["validation"] = nextafter(above, inf)
+    _seal(row)
+    with pytest.raises(ValueError, match="validation"):
+        audit_run(raw)
 
 
 def test_complete_experiment_and_explicit_failure(raw):

@@ -1,7 +1,7 @@
 """Check the fixed-trial ablation archive before aggregating scores."""
 
 from collections import Counter
-from math import fsum, isclose
+from math import fsum, inf, isclose, nextafter
 
 from flaml_portfolio.portfolio import LEARNERS
 
@@ -121,7 +121,13 @@ def _audit_selector(row, variant, maximum, candidate_ids, *, capped):
         raise ValueError("Member counts differ from the weights implied by the retained prefix")
 
     metric = row["metric"]
-    if any(not _score_value(variant[key], metric) for key in ("validation", "score", "gated_score")):
+    # Trapezoidal ROC integration can sum to the very next float above one.
+    # Preserve the measured value, including for the exact validation gate audit.
+    validation = variant["validation"]
+    valid_inner = _score_value(validation, metric) or (
+        metric == "roc_auc" and validation == nextafter(1.0, inf)
+    )
+    if not valid_inner or any(not _score_value(variant[key], metric) for key in ("score", "gated_score")):
         raise ValueError("Invalid selector validation or test score")
     single = row["single_validation"]
     gain = _direction(metric) * (variant["validation"] - single)
