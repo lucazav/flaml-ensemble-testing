@@ -193,11 +193,29 @@ def _paired_rows(raw):
             else:
                 times = [event["seconds"] for event in starts["events"]]
                 accepted = starts["accepted"]
+            members = row["members"] if row["status"] == "ok" else []
+            by_learner = {
+                learner: {member["config_id"] for member in members if member["learner"] == learner}
+                for learner in LEARNERS
+            }
+            chosen_starts = {
+                member["trial_id"]: member["config_id"]
+                for member in members
+                if member["trial_id"] < (len(times) if times is not None else 0)
+            }
             values.update(
                 {
                     f"{method}_portfolio_seconds": sum(times) if times is not None else None,
                     f"{method}_second_cycle_seconds": sum(times[3:]) if times and len(times) > 3 else None,
                     f"{method}_accepted_starts": accepted,
+                    f"{method}_vote_uses_second_cycle": any(index >= 3 for index in chosen_starts),
+                    f"{method}_vote_same_family_distinct": any(len(ids) > 1 for ids in by_learner.values()),
+                    f"{method}_vote_both_starts": any(
+                        i in chosen_starts
+                        and i + 3 in chosen_starts
+                        and chosen_starts[i] != chosen_starts[i + 3]
+                        for i in range(3)
+                    ),
                 }
             )
     for pair in paired:
@@ -215,6 +233,11 @@ def _method_resources(rows, method):
         fits_at_maximum=sum(row[f"{method}_trials"] == row["max_trials"] for row in completed),
         portfolio_seconds=sum(row.get(f"{method}_portfolio_seconds") or 0 for row in completed),
         second_cycle_seconds=sum(row.get(f"{method}_second_cycle_seconds") or 0 for row in completed),
+        votes_using_second_cycle=sum(bool(row.get(f"{method}_vote_uses_second_cycle")) for row in rows),
+        votes_with_same_family_distinct=sum(
+            bool(row.get(f"{method}_vote_same_family_distinct")) for row in rows
+        ),
+        votes_using_both_starts=sum(bool(row.get(f"{method}_vote_both_starts")) for row in rows),
         start_diagnostics={
             field: _quantiles(
                 [row[f"{method}_{field}"] for row in completed if row.get(f"{method}_{field}") is not None]
@@ -487,6 +510,27 @@ def _panel_report(title, cell):
                 "Repeated prediction s",
             ),
             _trial_rows(cell),
+        )
+    )
+    lines.extend(
+        _table(
+            (
+                "Arm",
+                "Votes scored",
+                "Votes using a second-cycle point",
+                "Votes using both starts of a family",
+                "Votes with distinct configurations from one family",
+            ),
+            (
+                (
+                    LABELS[method],
+                    row["scored_cases"],
+                    row["votes_using_second_cycle"],
+                    row["votes_using_both_starts"],
+                    row["votes_with_same_family_distinct"],
+                )
+                for method, row in cell["resources"]["by_method"].items()
+            ),
         )
     )
     lines.extend(

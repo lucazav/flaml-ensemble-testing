@@ -178,6 +178,24 @@ def test_report_cli_writes_audited_smoke_outputs(smoke_inputs, tmp_path):
         report.audit_run(raw)
 
 
+def test_distinct_same_family_members_and_second_cycle_counts(smoke_inputs):
+    config, artifacts, partitions = smoke_inputs
+    blocks = [_block(config, artifacts, partitions, task, method) for task, method, _ in runner.jobs(config)]
+    selected = next(block for block in blocks if block["method"] == "six")
+    row = selected["rows"][0]
+    member = row["members"][0]
+    row["members"].append(dict(member, trial_id=3))
+    pairs, _ = report._paired_rows({"blocks": blocks})
+    pair = next(pair for pair in pairs if pair["task_id"] == selected["task_id"])
+    assert pair["six_vote_uses_second_cycle"]
+    assert not pair["six_vote_same_family_distinct"]
+    row["members"][-1]["config_id"] = row["starts"]["events"][3]["effective_id"]
+    pairs, _ = report._paired_rows({"blocks": blocks})
+    pair = next(pair for pair in pairs if pair["task_id"] == selected["task_id"])
+    assert pair["six_vote_same_family_distinct"]
+    assert pair["six_vote_both_starts"]
+
+
 def test_pairwise_time_subset_retains_failure_sensitivity(smoke_inputs):
     config, artifacts, partitions = smoke_inputs
     blocks = [_block(config, artifacts, partitions, task, method) for task, method, _ in runner.jobs(config)]
