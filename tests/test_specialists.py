@@ -113,3 +113,45 @@ def test_freeze_filters_unstable_changes_and_breaks_regional_ties():
     )
     assert report.decide({"D": [1, 1, 0], "E": [0, 1, 2]}) == "E"
     assert report.decide({"C": [0, 0, 3], "G": [1, 1, -2]}) == "B"
+
+
+def test_tied_roc_scores_match_reference_to_the_last_bit():
+    rng = np.random.default_rng(2026)
+    y = rng.integers(2, size=47)
+    positive = rng.integers(5, size=(12, len(y))) / 4
+    positive[0] = 0.5
+    pred = np.stack([1 - positive, positive], axis=2)
+    losses = [1.0 - roc_auc_score(y, col) for col in positive]
+    np.testing.assert_array_equal(selection.auc_loss(positive, y), losses)
+
+    def auc(p):
+        return 1.0 - (1.0 - roc_auc_score(y, p[:, 1]))
+
+    ref = select_ensemble(pred, auc, maximize=True, classification=True, iterations=12)
+    w, order = selection.greedy(pred, y, "roc_auc", 12, with_order=True)
+    assert order == ref.indices
+    np.testing.assert_array_equal(w[list(order)], ref.weights)
+
+
+def test_combination_preserves_the_reference_weighted_vote_order():
+    from flaml_ensemble.voting import WeightedVote
+
+    class Classifier:
+        classes_ = np.arange(2)
+
+        def __init__(self, probabilities):
+            self.probabilities = probabilities
+
+        def predict_proba(self, x):
+            return self.probabilities
+
+    order = (2, 0, 3, 1)
+    weights = np.array([1.0, 2.0, 3.0, 5.0]) / 11
+    positive = np.array([[0.4, 0.7], [0.3, 0.5], [0.5, 0.4], [0.4, 0.2]])
+    predictions = np.stack([1 - positive, positive], axis=2)
+    x = pd.DataFrame({"value": [1, 2]})
+    ref = WeightedVote(
+        [Classifier(predictions[i]) for i in order], weights[list(order)], classes=np.arange(2)
+    )
+    combination = selection.Combination(np.arange(4), np.ones(4), weights[None], order=order)
+    np.testing.assert_array_equal(combination.predict(predictions, x), ref.predict_proba(x))
