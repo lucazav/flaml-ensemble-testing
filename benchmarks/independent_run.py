@@ -43,7 +43,7 @@ def configuration(panel, workers):
         "benchmarks/portfolio/cost-v1.json",
         "benchmarks/portfolio/cost-six.json",
     ]
-    for stem in ("binary", "multiclass", "regression", "data", "fit", "run"):
+    for stem in ("binary", "multiclass", "regression", "data", "fit", "run", "sources", "audit", "report"):
         paths += [
             p.relative_to(ROOT).as_posix()
             for p in (ROOT / "benchmarks").glob("independent_" + stem + ".*")
@@ -249,7 +249,17 @@ def main():
     args.checkpoints.mkdir(parents=True, exist_ok=True)
     with (args.checkpoints / ".lock").open("a") as guard, threadpool_limits(1):
         fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        run(args, data.panel(args.cache))
+        panel = data.panel(args.cache)
+        from .independent_sources import screen
+
+        evidence = _read_json(args.output / "screen.json", None)
+        if (
+            evidence is None
+            or len(evidence["prior"]) != 44
+            or screen(panel, evidence["prior"]) != evidence["current"]
+        ):
+            raise ValueError("First run python -m benchmarks.independent_sources to check the panel")
+        run(args, panel)
 
 
 if __name__ == "__main__":
