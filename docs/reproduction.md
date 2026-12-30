@@ -1,6 +1,17 @@
 # Reproducing the earlier FLAML studies
 
-Start with the [installation instructions](../README.md#install-from-this-checkout) and run these commands from the repository root. The [independent 60-dataset study](../results/independent/REPORT.md#reproduce-or-inspect) has a separate protocol and reproduction instructions. These earlier experiments use different datasets, budgets and criteria for counting ties.
+The [independent 60-dataset study](../results/independent/REPORT.md#reproduce-or-inspect) has a separate protocol and reproduction instructions. These earlier experiments use different datasets, budgets and criteria for counting ties.
+
+## Use the training code that produced the published results
+
+The audit compares each training file with the version recorded for the study. The public portfolio option changed the adapter after the experiments. To verify the published results, run the following commands at the root of a Git clone. They put the last revision before that change in a separate directory and leave your current checkout in place.
+
+```sh
+git worktree add --detach ../flaml-studies 6cc5a8562b5e74fcb25ab57967bf3577be5928dd
+cd ../flaml-studies
+```
+
+Follow the [installation instructions](../README.md#install-from-this-checkout) in that directory. Run the study commands from there as well. If you train with the current adapter, keep those new results in a separate output directory.
 
 ## Reproduce the external validation
 

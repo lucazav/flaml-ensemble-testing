@@ -3,6 +3,7 @@
 from copy import deepcopy
 from dataclasses import dataclass
 from time import perf_counter
+from warnings import warn
 
 import flaml
 import numpy as np
@@ -11,6 +12,7 @@ from flaml.automl.state import AutoMLState
 from sklearn.exceptions import NotFittedError
 
 from ._capture import ValidationMetric
+from ._starts import LEARNERS, matches_start, starting_points
 from .selection import select_ensemble
 from .voting import WeightedVote
 
@@ -103,18 +105,77 @@ class _TrialSearch(AutoML):
         self._state.metric = metric.metric
 
 
+def _plain_config(config):
+    return {k: v.item() if isinstance(v, np.generic) else v for k, v in AutoMLState.sanitize(config).items()}
+
+
+class _WarmStartSearch(_TrialSearch):
+    """Check FLAML's native queues and record each completed portfolio trial."""
+
+    def _search(self):
+        # FLAML can silently drop points outside a data-dependent search space.
+        # Check the resolved domains before the first learner is fitted.
+        for learner, points in self.starts.items():
+            state = self._search_states[learner]
+            for point in points:
+                for name, value in point.items():
+                    if not state.valid_starting_point_one_dim(value, state.search_space.get(name)):
+                        raise ValueError(
+                            f"Portfolio start for {learner} uses {name}={value!r} outside the search space "
+                            "for these data and custom_hp. Use portfolio=None or adjust the search space."
+                        )
+            if state.init_config != points:
+                raise RuntimeError(f"FLAML changed the starting points for {learner}.")
+        self.start_trials = []
+        self.planned = sum(map(len, self.starts.values()))
+        super()._search()
+        if len(self.start_trials) < self.planned:
+            warn(
+                f"Search stopped after {len(self.start_trials)} of {self.planned} portfolio starts. "
+                "Only completed trials were available for selection.",
+                stacklevel=3,
+            )
+
+    def _update_search_state(self, search_state, result, time_used):
+        trial_id = self.n_trials
+        if trial_id >= self.planned:
+            return super()._update_search_state(search_state, result, time_used)
+        round_id, index = divmod(trial_id, len(LEARNERS))
+        learner = LEARNERS[index]
+        requested = self.starts[learner][round_id]
+        # SearchState.update can replace the requested tree count with the fitted one.
+        dispatched = _plain_config(result["config"])
+        if search_state is not self._search_states[learner] or not matches_start(requested, dispatched):
+            raise RuntimeError(f"Unexpected portfolio configuration at trial {trial_id} for {learner}.")
+        super()._update_search_state(search_state, result, time_used)
+        self.start_trials.append(
+            {
+                "trial_id": trial_id,
+                "learner": learner,
+                "requested": requested,
+                "dispatched": dispatched,
+                "effective": _plain_config(search_state.config),
+            }
+        )
+
+
 class CaruanaAutoML:
     """Search once with FLAML and fit a weighted soft vote on the selected trials.
 
     strategy='vote' returns the raw Azure-style vote. 'auto' selects voting only
     for a strictly better validation score. 'single' uses FLAML's winner.
     Each prediction call can override the strategy without refitting.
+
+    portfolio=None keeps FLAML's standard initialization. 'cost-three' and
+    'cost-six' spend the first three or six trials on task-specific starts
+    before CFO proposes further configurations in the same search.
     """
 
-    def __init__(self, *, strategy="vote", iterations=None, max_candidates=50):
+    def __init__(self, *, strategy="vote", iterations=None, max_candidates=50, portfolio=None):
         self.strategy = strategy
         self.iterations = iterations
         self.max_candidates = max_candidates
+        self.portfolio = portfolio
 
     def fit(
         self,
@@ -222,9 +283,17 @@ class CaruanaAutoML:
         options.update(fixed)
         options.update(settings)
         if estimator_list is None:
-            estimator_list = ["rf", "extra_tree", "lgbm"]
+            estimator_list = list(LEARNERS)
         scorer = ValidationMetric(metric, classes, n_splits if eval_method == "cv" else 1)
-        search = _TrialSearch()
+        if self.portfolio is None:
+            search = _TrialSearch()
+        else:
+            kind = "regression" if classes is None else "binary" if len(classes) == 2 else "multiclass"
+            search = _WarmStartSearch()
+            search.starts = starting_points(self.portfolio, kind, max_iter, estimator_list, options)
+            estimator_list = list(LEARNERS)
+            options["starting_points"] = deepcopy(search.starts)
+            options["hpo_method"] = "cfo"
         search.max_candidates = self.max_candidates
         search.iterations = iterations
         search.started = perf_counter()
@@ -258,6 +327,8 @@ class CaruanaAutoML:
         self.selection_positions_ = search.selection.best_size
         self.trajectory_ = search.trajectory
         self.n_trials_ = search.n_trials
+        self.start_trials_ = search.start_trials if self.portfolio is not None else []
+        self.n_starts_ = len(self.start_trials_)
         self.n_candidates_ = search.n_candidates
         self.search_seconds_ = search.search_seconds
         self.selection_seconds_ = search.selection_seconds

@@ -1,6 +1,6 @@
 # When does combining models improve FLAML predictions?
 
-[Choosing a setting](#what-should-i-configure) · [A worked example](#a-real-example-of-the-result-that-prompted-this-project) · [How Azure inspired the vote](#why-azure-machine-learning-led-me-to-caruana-selection) · [Results on 60 datasets](#what-happened-on-60-new-datasets) · [Running the examples](#run-the-examples-locally)
+[Choosing a setting](#what-should-i-configure) · [A worked example](#a-real-example-of-the-result-that-prompted-this-project) · [How Azure inspired the vote](#why-azure-machine-learning-led-me-to-caruana-selection) · [Results on 60 datasets](#what-happened-on-60-new-datasets) · [Choosing a portfolio](#which-configurations-should-flaml-try-first) · [Running the examples](#run-the-examples-locally)
 
 ## Why I started this project
 
@@ -33,6 +33,8 @@ The table distinguishes two tools. `AutoML` is part of FLAML. `CaruanaAutoML` is
 **For the original requirement, use `strategy="auto"` if the decision should depend on FLAML's internal validation results.** For native FLAML stacking, make the decision yourself on a separate comparison sample. If the business requires a minimum improvement, apply that threshold on the comparison sample for either method. The extension's automatic rule accepts even a very small improvement.
 
 No setting can guarantee that an ensemble will outperform the best individual model on future cases. We can control the evidence required to choose it and then measure how well that decision holds up.
+
+If training time is limited, you can also choose **which configurations FLAML tries first**. Start with `CaruanaAutoML()` for standard FLAML search and a weighted vote. Compare it with `CaruanaAutoML(portfolio="cost-three")` or `CaruanaAutoML(portfolio="cost-six")` to see whether a [prepared list of starting configurations](#which-configurations-should-flaml-try-first) helps. You can use any of the three prediction strategies with each starting option.
 
 ## What FLAML means by the best model
 
@@ -176,6 +178,43 @@ The study also tested equal numbers of trials. At 15, 30 and 60 trials the vote 
 
 See the [independent report](results/independent/REPORT.md), [dataset inventory](results/independent/SOURCES.md) and [per-dataset scores](results/independent/tasks.csv). In the [offline comparison tool](results/independent/explore.html), choose A for the single model, B for native stacking and C for Caruana voting with FLAML's usual starting configurations.
 
+## Which configurations should FLAML try first?
+
+Imagine the claims team can afford to train 15 candidate models before tomorrow's forecast. It could let FLAML choose all 15 configurations. It could also use the first few trials to try settings that worked well at a modest training cost on earlier problems. The choice matters most when there is little time for the search to recover from an unhelpful start.
+
+**A portfolio is an ordered list of settings to try at the beginning of one search.** Each entry names an algorithm and sets values such as how many trees to train and how many leaves each tree can have. Leaves are the groups of records for which a tree gives the same prediction. Allowing more leaves can help the model capture finer differences between groups. Each trial learns from your own training records. The package supplies the settings, so you need no previously trained models or benchmark downloads.
+
+FLAML uses **Cost-Frugal Optimization (CFO)** by default in this local search. CFO starts with inexpensive settings and uses the results of earlier trials to decide which settings to try next. With a portfolio, CFO evaluates the supplied settings first. It then uses what it learned from those trials to choose further configurations. It keeps the same search history throughout.
+
+| What to choose | First trials | How a limit of 15 trials is spent | When to try it |
+| --- | --- | --- | --- |
+| `portfolio=None` (default) | FLAML chooses its usual starting settings. | All 15 follow standard CFO. | Establish a baseline on a new problem. Keep it when the search has ample time, or when you need a different set of algorithms. |
+| `portfolio="cost-three"` | One configuration each for random forest, Extra Trees and LightGBM, in that order. | 3 prepared trials and up to 12 further CFO trials. | Try it when training time is short and you want to leave more trials for adjustments based on your data. It is a useful first comparison for classification. |
+| `portfolio="cost-six"` | The same three trials, followed by a second configuration for each algorithm in the same order. | 6 prepared trials and up to 9 further CFO trials. | Try it when you can afford a second round of settings early in the search. It is particularly worth comparing for short regression searches. |
+
+For example, on a regression problem, the first random forest uses four trees, up to eight leaves per tree and 60% of the available features at each split. The second random forest also uses four trees, but allows up to 32 leaves and considers all features at each split. This gives the search two ways to model the same relationships. You can see the exact values for all three algorithms in the [starting configurations](flaml_ensemble/_starts.py).
+
+We prepared separate lists for binary classification, multiclass classification and regression. The extension selects the appropriate list from the task and, for classification, the number of different outcomes in the training data. We used [15 development datasets](benchmarks/portfolio/SOURCES.md), five of each kind, to look for combinations that included a strong individual candidate while keeping the total time for the initial trials low. We kept the first three settings fixed when choosing the second round. The word *cost* refers to the training time used in that selection process. It gives no guarantee about the total training time on your data.
+
+**Six starts do not mean six models in the final vote.** The original Caruana procedure considers the strongest valid trials from the entire search. A prepared configuration can receive no weight at all, while two different random forests can both receive a weight. The `portfolio` option controls the start of training. The `strategy` option controls whether predictions come from the vote, the individual winner or the internal comparison between them.
+
+### What the portfolio comparisons showed
+
+We compared each portfolio with standard CFO on the same independent panel described above. All three used `strategy="vote"`. Each cell lists the number of datasets where the portfolio was **better / practically tied / worse** than the standard start, using the same thresholds as above. For example, 32 / 13 / 13 means the three starts improved the result on 32 datasets, made little difference on 13 and made it worse on 13.
+
+| Budget for each search | Three starts vs standard CFO | Six starts vs standard CFO |
+| --- | ---: | ---: |
+| Short training time (1×) | 32 / 13 / 13 | 31 / 15 / 10 |
+| Primary training time (2×) | 23 / 20 / 17 | 30 / 17 / 13 |
+| Longer training time (8×) | 13 / 32 / 15 | 17 / 28 / 15 |
+| Exactly 15 trials, with no time limit | 35 / 11 / 14 | 35 / 14 / 11 |
+
+The time comparisons include datasets where the two procedures used total training times within 5% of each other. At 1× this left 58 datasets for three starts and 56 for six. The other rows include all 60. To compare the two portfolios directly at 1×, use the 55 datasets where their times matched. Six starts beat three on 19, tied on 26 and lost on 10. On the 20 regression datasets the corresponding counts were 7, 12 and 1.
+
+These results suggest which option to **test first**. The planned statistical comparisons did not establish a general advantage for either portfolio. With more time, many more results fell within the practical tie range. At 15 trials, the three-start searches used about 34% more total training time than standard CFO, and the six-start searches used about 40% more. If the deadline matters, measure the time until the complete predictor is ready.
+
+The [paired results](results/independent/pairs.csv) use C for standard CFO, E for three starts and F for six. The study also limited the search to 4–128 trees per model and managed time across repeated runs, including final training. Selecting a portfolio in the library changes only the starting configurations. The [example below](#compare-the-three-starting-options) shows how to compare them under an equal trial limit.
+
 ## How to decide which prediction to use
 
 Before running AutoML, agree on the business measure and the smallest improvement worth paying for. For example, a claims team could require a 2% reduction in RMSE and a response time below 20 milliseconds per claim. Those are illustrative requirements. The right limits depend on the cost of errors and the service that will use the prediction.
@@ -303,18 +342,71 @@ In our run, the single model's comparison error was 54.62 and the vote's was 54.
 
 For classification, use `task="classification"` and select a suitable metric. `model.predict_proba(rows)` returns one probability per class in the order shown by `model.classes_`. `model.predict(rows)` returns class labels. For ROC AUC, a higher score is better, so the error reduction rule in the examples must change. For instance, an absolute improvement above 0.001 requires `vote_auc > single_auc + 0.001`.
 
+### Compare the three starting options
+
+This example asks a different question from the previous one. We have already chosen the weighted vote and want to see whether changing the first trials improves it. We use the same training rows, comparison rows, scoring rule, seed and 15-trial limit for each option. We measure the entire call to `fit`, including selection and final training. The three searches together can use 45 trials. Once you have chosen an option, you can run that one search on its own.
+
+```python
+from time import perf_counter
+from sklearn.datasets import load_diabetes
+from sklearn.metrics import root_mean_squared_error
+from sklearn.model_selection import train_test_split
+from flaml_ensemble import CaruanaAutoML
+
+X, y = load_diabetes(return_X_y=True, as_frame=True)
+X_dev, X_test, y_dev, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+X_fit, X_check, y_fit, y_check = train_test_split(
+    X_dev, y_dev, test_size=0.25, random_state=42
+)
+
+models = {}
+errors = {}
+for name in (None, "cost-three", "cost-six"):
+    model = CaruanaAutoML(portfolio=name, strategy="vote")
+    start = perf_counter()
+    model.fit(
+        X_fit, y_fit, task="regression", metric="rmse",
+        max_iter=15, eval_method="holdout", split_ratio=0.2, seed=42,
+    )
+    seconds = perf_counter() - start
+    models[name] = model
+    errors[name] = root_mean_squared_error(y_check, model.predict(X_check))
+    print(name or "Standard CFO", "starts", model.n_starts_, "trials", model.n_trials_,
+          "seconds", round(seconds, 3), "comparison RMSE", round(errors[name], 3))
+
+for trial in models["cost-six"].start_trials_:
+    print(trial["trial_id"], trial["learner"], trial["effective"])
+
+choice = None
+for name in ("cost-three", "cost-six"):
+    if errors[name] < 0.99 * errors[choice]:
+        choice = name
+print("Choice under the 1% rule", choice or "Standard CFO")
+predictions = models[choice].predict(X_test)
+print("Final test error", root_mean_squared_error(y_test, predictions))
+```
+
+The first three lines show the number of prepared starts and the total number of trials. Standard CFO shows zero prepared starts because FLAML chooses its own initial settings. The next six lines show the configurations actually used by the learners in the six-start run. Trial numbers start at zero. Match them to `members_` on the same model to see which starts contributed to the vote.
+
+In this example we start with standard CFO. We switch to three starts if the comparison error falls by more than 1%, then apply the same rule to six starts against the current choice. In our run, the errors were 54.291, 52.333 and 52.326 respectively. Three starts cleared the threshold. Six gave a slightly lower error, but the additional improvement was only about 0.01%, so we kept three starts. We evaluated that choice once on the final test sample.
+
+The 1% threshold illustrates a preference for leaving CFO more freedom when accuracy is similar. In a project with a firm deadline, first exclude options that take too long. Repeat the comparison with several seeds and representative data splits before adopting a small improvement. Keep the final test sample separate throughout that process.
+
 ## Technical reference
 
 The [adapter](flaml_ensemble/automl.py) records predictions while FLAML is training. A saved single model alone lacks the other trial predictions needed to reconstruct a vote. The extension supports dense tables supplied as pandas data frames or NumPy arrays with one target value per row. It trains locally, one trial at a time.
 
 | Option | Meaning |
 | --- | --- |
+| `portfolio` | Set this on `CaruanaAutoML`. Omit it or use `None` for standard CFO. Use `"cost-three"` or `"cost-six"` for prepared starts. |
 | `eval_method="holdout"` | Keep one internal validation sample. Use `split_ratio` to set its fraction. |
 | `eval_method="cv"` | Rotate the validation sample through several folds. `n_splits` sets their number. This gives validation predictions for more records and requires more training. |
-| `max_iter` | Limit the number of search trials. The default is 15. Use at least two so FLAML performs validation. |
+| `max_iter` | Limit the number of search trials, including prepared starts. The default is 15. The minimum is 2 with standard CFO, 3 with three starts and 6 with six starts. |
 | `max_candidates` | Limit the trial predictions kept for selection. The default is 50. More candidates require more memory. |
 | `iterations` | Limit the number of selections, including repeats. The default is the smaller of 15 and `max_iter`. |
 | `time_budget` | Limit the search in seconds. Allow extra time for combination and final training. |
+| `n_starts_` and `n_trials_` | Inspect how many prepared starts and how many total trials finished. |
+| `start_trials_` | Inspect each prepared trial. `requested` holds the portfolio values, `dispatched` holds the settings sent by CFO and `effective` holds the settings recorded after training. A learner may finish with fewer trees than requested. |
 | `members_` | Inspect each selected trial's identifier, algorithm, settings, selection count and weight. |
 | `trajectory_` and `selection_positions_` | Inspect the entire sequence of choices and how many of the first choices were retained. |
 
@@ -322,7 +414,17 @@ Supported classification measures are `log_loss`, `accuracy`, `macro_f1`, `micro
 
 Additional search controls include `estimator_list`, `seed`, `n_jobs`, `sample_weight`, `learner_selector`, `verbose`, `log_file_name`, `starting_points`, `custom_hp`, `hpo_method` and `early_stop`. The extension uses the full training sample, disables class augmentation and label overlap, and retrains the selected configurations. FLAML fits common preprocessing on the input to `fit` before its inner split. Keep all comparison and test records outside that call.
 
+### Limits on prepared starts
+
+The prepared lists use `estimator_list=["rf", "extra_tree", "lgbm"]` in that order, `learner_selector="roundrobin"` and CFO. The defaults already provide these settings. You can also specify `hpo_method="cfo"` explicitly. To pass your own `starting_points`, change the learners or use a different optimizer, leave `portfolio=None`.
+
+FLAML determines the permitted settings from the training data and any limits you supply through `custom_hp`. For example, a small training set can make 32 leaves unavailable. If a prepared value is outside the permitted range, the extension identifies the learner and setting before training begins. Use standard CFO to let FLAML choose values that fit your data.
+
+With `portfolio="cost-six"` and `max_iter=6`, every trial is a prepared start. Increase the limit to let CFO explore further. A time limit or an early stop can end a search before the list is complete. If the search returns a usable model, the extension warns you about the incomplete list and selects from the available valid candidates. Check `n_starts_` before treating that run as a full portfolio comparison.
+
 ### Reproduce the benchmark
+
+The published studies check the exact training code used to collect their results. For those checks, [open the archived revision in a separate directory](docs/reproduction.md#use-the-training-code-that-produced-the-published-results). Use the current checkout for the new portfolio options.
 
 Start with the [independent 60-dataset study](results/independent/REPORT.md#reproduce-or-inspect) for the current results. The [original 20-dataset study](results/REPORT.md) used 15 trials and counted even very small changes. Its [reproduction instructions](docs/reproduction.md#reproduce-the-benchmark) explain how to rebuild the results from saved runs or train again.
 

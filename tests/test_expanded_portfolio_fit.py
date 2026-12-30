@@ -34,7 +34,9 @@ def _data(kind):
         ("binary", "roc_auc", 0),
         ("binary", "roc_auc", 3),
         ("binary", "roc_auc", 6),
+        ("multiclass", "log_loss", 3),
         ("multiclass", "log_loss", 6),
+        ("regression", "rmse", 3),
         ("regression", "rmse", 6),
     ],
 )
@@ -61,6 +63,11 @@ def test_native_cfo_tail_and_original_adapter_parity(kind, metric, prefix_size, 
     if starts:
         options["starting_points"] = deepcopy(starts)
     reference = automl.CaruanaAutoML().fit(X[:200], y[:200], **options)
+    if prefix_size == 3:
+        assert starts == load_portfolio(PORTFOLIO.with_name("cost-v1.json")).starts(kind, 3)
+    options.pop("starting_points", None)
+    portfolio = {0: None, 3: "cost-three", 6: "cost-six"}[prefix_size]
+    packaged = automl.CaruanaAutoML(portfolio=portfolio).fit(X[:200], y[:200], **options)
     original_search = automl._TrialSearch
     native_run = tune.run
     queued_points = []
@@ -95,8 +102,19 @@ def test_native_cfo_tail_and_original_adapter_parity(kind, metric, prefix_size, 
     assert model.members_ == reference.members_
     assert stats["validation_single"] == reference.single_score_
     assert stats["validation_vote"] == reference.vote_score_
+    assert packaged.n_trials_ == 12 and packaged.n_starts_ == prefix_size
+    for event, expected in zip(packaged.start_trials_, stats["starts"]["events"], strict=True):
+        assert event == {key: expected[key] for key in event}
+    assert packaged.members_ == reference.members_
+    assert packaged.trajectory_ == reference.trajectory_
+    assert packaged.single_score_ == reference.single_score_
+    assert packaged.vote_score_ == reference.vote_score_
     predict = "predict" if metric == "rmse" else "predict_proba"
     for strategy in ("vote", "single", "auto"):
+        np.testing.assert_array_equal(
+            getattr(packaged, predict)(X[200:], strategy=strategy),
+            getattr(reference, predict)(X[200:], strategy=strategy),
+        )
         np.testing.assert_array_equal(
             getattr(model, predict)(X[200:], strategy=strategy),
             getattr(reference, predict)(X[200:], strategy=strategy),

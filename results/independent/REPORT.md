@@ -93,7 +93,7 @@ For a first upstream PR, keep the original vote optional, preserve native defaul
 
 ## Reproduce or inspect
 
-Use the [pinned environment](../../README.md#install-from-this-checkout). Run from the repository root. The following commands verify source hashes, locks, splits, trial counts and budget debits, regenerate the comparisons from archived observations and build the local explorer. They require no dataset downloads.
+First [open the archived training revision](../../docs/reproduction.md#use-the-training-code-that-produced-the-published-results) and install the pinned environment there. Run from that directory. The following commands verify source hashes, locks, splits, trial counts and budget debits, regenerate the comparisons from archived observations and build the local explorer. They require no dataset downloads.
 
 ```sh
 python -m benchmarks.independent_report
