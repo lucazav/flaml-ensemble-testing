@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare FLAML procedures · Independent validation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f6;color:#17283a;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:2rem auto 4rem}
+h1,h2{letter-spacing:-.03em;line-height:1.13}
+h1{font-size:clamp(2rem,4vw,3rem);margin:.4rem 0}
+h2{font-size:1.5rem;margin:1.7rem 0 .4rem}
+p{margin:.5rem 0 1rem;max-width:90ch}
+.kicker,th{font-size:.77rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#485e73}
+form,.box{border:1px solid #d5dfdf;border-radius:12px;background:white}
+form{display:flex;flex-wrap:wrap;gap:.8rem 1rem;margin:1.4rem 0;padding:1rem}
+form label{font-size:.85rem;font-weight:600;flex:1 1 11rem}
+label:has(#left),label:has(#right){flex:1 1 17rem}
+label:has([type=checkbox]){flex:1 1 24rem;display:flex;gap:.35rem;align-items:center;font-weight:500}
+input{accent-color:#006e65;height:1.1rem;width:1.1rem}
+select,button{font:inherit;color:inherit;background:white;border-radius:6px;border:1px solid #adc0c6;padding:.55rem;cursor:pointer}
+select{display:block;width:100%;margin-top:.25rem;font-weight:400}
+button:hover,button[aria-pressed=true]{background:#e2f4f1;border-color:#028476}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2981be;outline-offset:2px}
+.box{overflow-x:auto}
+table{width:100%;text-align:right;font-size:.9rem;font-variant-numeric:tabular-nums;border-collapse:collapse;white-space:nowrap}
+th,td{padding:.62rem .8rem;border-bottom:1px solid #e6eced}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:left}
+th{background:#edf1f0}
+tr.active{background:#f1faf8}
+tr:hover td{background:#ecf6f7}
+.w{color:#006555}.l{color:#9e3915}.t{color:#536475}
+.track{display:flex;min-width:120px;height:1rem;overflow:hidden;border-radius:3px;background:#eef1f2}
+.track span:nth-child(1){background:#007668}
+.track span:nth-child(2){background:#cbd5db}
+.track span:nth-child(3){background:#c45a2e}
+.note{font-size:.88rem;color:#425368}
+a{color:#00685b}
+#summary{font-size:1.05rem}
+#summary strong{font-variant-numeric:tabular-nums}
+#detail td:nth-child(2){text-align:left}
+#summaryTable button{padding:.24rem .55rem;min-width:5.8rem}
+#summaryTable td:nth-child(4){width:34%}
+#summaryTable tr:nth-child(5) td{border-top:2px solid #b4c3cd}
+</style>
+<main>
+<div class="kicker">FLAML 3.1.0 &nbsp; / &nbsp; Independent validation &nbsp; / &nbsp; 60 datasets</div>
+<h1>Compare two procedures</h1>
+<p>Choose a candidate and a reference. A win means the candidate improves ROC AUC by more than 0.001 or reduces log loss or RMSE by more than 1%. Each dataset has one vote.</p>
+<form id="filters">
+<label>Candidate<select id="left"></select></label>
+<label>Reference<select id="right"></select></label>
+<label>Problem<select id="metric"><option value="">All tasks</option><option value="roc_auc">Binary · ROC AUC</option><option value="log_loss">Multiclass · Log loss</option><option value="rmse">Regression · RMSE</option></select></label>
+<label>Quality by seed<select id="seed"><option value="2">Three-seed mean</option><option value="3">42</option><option value="4">137</option><option value="5">2026</option></select></label>
+<label><input id="matched" type="checkbox" checked>Require time spread ≤5% per task for timed runs</label>
+<label><input id="distinct" type="checkbox">Hide tasks with ≥50% repeated test inputs</label>
+<label><input id="large" type="checkbox">Use wider margins of 0.005 AUC or 5% loss</label>
+</form>
+<h2>Results across budgets</h2>
+<p class="note">Select a budget to inspect its datasets. The 2× comparison was primary. Time limits scale a separate calibration for each dataset. The final column compares total fit seconds, even at fixed trials. The pooled time target is ≤2%.</p>
+<div class="box">
+<table id="summaryTable" aria-label="Results by budget">
+<thead><tr><th>Budget</th><th>Included</th><th>W / T / L</th><th>Wins · Ties · Losses</th><th>Time spread</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h2 id="title"></h2>
+<p id="summary" aria-live="polite"></p>
+<div class="box">
+<table id="detail" aria-label="Paired results by dataset">
+<thead><tr><th>Dataset</th><th>Metric</th><th>Rows</th><th id="candidate"></th><th id="reference"></th><th>Gain</th><th>Result</th><th>Fit seconds</th><th>Trials</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<p class="note">Gain is the absolute increase in AUC or the relative reduction in loss, in descending order of margin units. Times and median trial counts cover the full 30 fits in candidate / reference order, including when a single seed is selected. Equal times are judged on those 30 fits together. Tasks need 30 successful fits for each procedure. Repeated inputs are test rows whose predictors also appear in the training fold.</p>
+<p class="note">H reuses E on classification and F on regression. I pays one training-only selection per 36 retrainings. Automatic single/vote choices reuse the corresponding search and its entire cost. The unamortized advisor and full-budget diagnostic appear in the <a href="TABLES.md">tables</a>. All interactive comparisons are descriptive. See the <a href="REPORT.md">study report</a> for prespecified tests and limitations.</p>
+</main>
+<script>
+"use strict";
+const panel=__PANEL_DATA__;
+const labels={A:"FLAML single",B:"Native stacking",C:"CFO + Caruana",D:"Original three + Caruana",E:"Cost three + Caruana",F:"Cost six + Caruana",G:"Capped hybrid",H:"Task rule",I:"Advisor over 36 uses"};
+for(const k of "CDEF") labels[k+"_auto"]=k+" with single/vote gate";
+const levels={t1:"1×",t2:"2×",t4:"4×",t8:"8×",n15:"15 trials",n30:"30 trials",n60:"60 trials"};
+const metrics={roc_auc:"AUC",log_loss:"Log loss",rmse:"RMSE"};
+const get=id=>document.getElementById(id);
+let focusLevel="t2";
+for(const id of ["left","right"]){
+  for(const [key,value] of Object.entries(labels))get(id).add(new Option(key+" · "+value,key));
+}
+get("left").value="H";
+get("right").value="C";
+function compare(level){
+  let eligible=0, totalA=0,totalB=0;
+  const rows=[], counts=[0,0,0], i=Number(get("seed").value);
+  for(const [key,d] of Object.entries(panel)){
+    if(get("metric").value && get("metric").value!==d.metric)continue;
+    if(get("distinct").checked && d.test_rows_with_train_match*2>=d.rows)continue;
+    eligible++;
+    const values=d.values[level]||{}, a=values[get("left").value], b=values[get("right").value];
+    if(!a || !b)continue;
+    if(level[0]==="t" && get("matched").checked && Math.max(a[0],b[0])/Math.min(a[0],b[0])-1>0.05)continue;
+    const auc=d.metric==="roc_auc";
+    const delta=auc?a[i]-b[i]:(b[i]!==0?(b[i]-a[i])/b[i]:a[i]===0?0:-Infinity);
+    const margin=(auc ? 0.001 : 0.01)*(get("large").checked ? 5 : 1);
+    const outcome=delta>margin+1e-14?0:delta< -margin-1e-14?2:1;
+    counts[outcome]++;
+    totalA+=a[0];totalB+=b[0];
+    const gain=Number.isFinite(delta)?(delta>0?"+":"")+(auc?delta.toFixed(5):(100*delta).toFixed(2)+"%"):"zero reference";
+    rows.push({key,d,a,b,i,gain,outcome,units:delta/margin});
+  }
+  rows.sort((a,b)=>b.units-a.units || a.key.localeCompare(b.key));
+  return {rows,eligible,counts,spread:rows.length?Math.max(totalA,totalB)/Math.min(totalA,totalB)-1:null};
+}
+function cell(tr,value,style){
+  const td=tr.insertCell();
+  if(style)td.className=style;
+  td.textContent=value;
+  return td;
+}
+function showDetails(level,stats){
+  const {rows,counts}=stats;
+  get("title").textContent=levels[level]+" · "+get("left").value+" vs "+get("right").value;
+  get("candidate").textContent=get("left").value;
+  get("reference").textContent=get("right").value;
+  get("summary").textContent=counts[0]+" wins, "+counts[1]+" ties and "+counts[2]+" losses across "+rows.length+" comparable tasks.";
+  const body=get("detail").tBodies[0];
+  body.replaceChildren();
+  for(const {key,d,a,b,i,gain,outcome} of rows){
+    const tr=body.insertRow(), style=["w","t","l"][outcome];
+    cell(tr,key+" · "+d.name);cell(tr,metrics[d.metric]);cell(tr,d.rows.toLocaleString("en-US"));
+    cell(tr,a[i].toPrecision(6));cell(tr,b[i].toPrecision(6));
+    cell(tr,gain,style);cell(tr,["Win","Tie","Loss"][outcome],style);
+    cell(tr,a[0].toFixed(2)+" / "+b[0].toFixed(2));cell(tr,a[1]+" / "+b[1]);
+  }
+}
+function draw(){
+  const body=get("summaryTable").tBodies[0];
+  body.replaceChildren();
+  for(const [key,label] of Object.entries(levels)){
+    const stats=compare(key), tr=body.insertRow(), button=document.createElement("button");
+    button.textContent=label;
+    button.setAttribute("aria-pressed",String(key===focusLevel));
+    button.onclick=()=>{focusLevel=key;draw();body.querySelector("button[aria-pressed=true]").focus({preventScroll:true});};
+    cell(tr,"").append(button);
+    cell(tr,stats.rows.length+" / "+stats.eligible);
+    cell(tr,stats.counts.join(" / "));
+    const bar=document.createElement("div");
+    bar.className="track";
+    for(const n of stats.counts){const part=document.createElement("span");part.style.flex=String(n);bar.append(part);}
+    cell(tr,"").append(bar);
+    cell(tr,stats.spread===null?"—":(stats.spread*100).toFixed(2)+"%",key[0]==="t" && stats.spread>.02?"l":"");
+    if(key===focusLevel){tr.className="active";showDetails(key,stats);}
+  }
+}
+get("filters").onchange=draw;
+draw();
+</script>
+</html>
