@@ -785,7 +785,7 @@ def render_tasks(summary):
                 for (panel, task_id, name, metric), effects in sorted(tasks.items())
             ),
         )
-    return text
+    return text.rstrip() + "\n"
 
 
 def main(argv=None):

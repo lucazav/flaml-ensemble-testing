@@ -145,4 +145,3 @@ Higher AUC and lower losses are better. Each column identifies the starting pref
 | original | 359963 | segment | Log loss | +22.723% | +22.772% | +22.709% | +0.014% | -0.049% | +22.740% | -0.017% | -0.063% |
 | original | 359965 | kr-vs-kp | AUC | +0.00219225 | +0.00249964 | +0.00214845 | +4.38079e-05 | -0.000307388 | +0.00232404 | -0.00013179 | -0.000351196 |
 | original | 359969 | first-order-theorem-proving | Log loss | +11.226% | +11.396% | +11.072% | +0.154% | -0.170% | +11.234% | -0.008% | -0.324% |
-
