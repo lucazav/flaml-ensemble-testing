@@ -69,3 +69,15 @@ python -m benchmarks.prospective.explore
 ```
 
 The optional `--reselect` check needs the original local search histories. It independently rebuilds each adaptive candidate list from the first holdout predictions and labels, including the pilot vote, row errors, cost adjustment and stopping decision. The written interpretation in the published report concerns only the archived run.
+
+## Verify selector parity on the proposed FLAML branch
+
+The selection replay feeds the fixed 15-trial validation predictions from this study to the reference and accelerated selectors in the proposed FLAML branch. It checks selected member order, weights and validation score. It uses the archives of the original search internally and does not score the outer test rows.
+
+First complete the training replay above to populate the local library cache. Then use the proposed FLAML checkout on the import path for this separate verification. The research runs above require stock FLAML 3.1.0.
+
+```bash
+PYTHONPATH=/path/to/flaml-pr-checkout python -m benchmarks.prospective.replay_pr
+```
+
+The published replay agreed on all 300 libraries. The selection times printed by this command cover only candidate selection and vary with the hardware and machine load.
