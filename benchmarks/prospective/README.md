@@ -27,9 +27,12 @@ The following commands rebuild the numerical and human-readable summaries from t
 
 ```bash
 python -m benchmarks.prospective.stats
+python -m benchmarks.prospective.crosscheck
 python -m benchmarks.prospective.tables
 python -m benchmarks.prospective.explore
 ```
+
+The standalone cross-checker reads the frozen inventory and case rows without importing the benchmark's scheduling, scoring or statistics modules. It checks every method pair's timing and independently computes the primary wins, ties, losses, rank direction, confidence intervals and adjusted p-values.
 
 ## Repeat the entire training experiment
 
@@ -55,6 +58,7 @@ Inspect `results/prospective/lock.json` before scoring. The lock identifies the 
 ```bash
 python -m benchmarks.prospective.score
 python -m benchmarks.prospective.stats
+python -m benchmarks.prospective.crosscheck
 python -m benchmarks.prospective.verify --reselect
 python -m benchmarks.prospective.tables
 python -m benchmarks.prospective.explore

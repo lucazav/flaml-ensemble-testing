@@ -160,3 +160,19 @@ def test_rank_direction_can_differ_from_practical_win_direction():
     points = [{"margin_units": v} for v in [1.25] * 7 + [-0.75] * 43 + [0.0]]
     assert rank_balance(points) == 329 - 946
     assert rank_balance([{"margin_units": 0}]) == 0
+
+
+def test_standalone_auditor_rejects_an_altered_comparison(tmp_path):
+    import csv
+
+    from benchmarks.prospective.crosscheck import verify
+
+    path = tmp_path / "comparisons.csv"
+    header = ["regime", "arm", "comparator", "scope", "signed_rank_balance"]
+    identity = ("time", "adaptive", "stack", "all")
+    with path.open("w", newline="") as out:
+        writer = csv.writer(out)
+        writer.writerows([header, [*identity, 7]])
+    verify({identity: {"signed_rank_balance": 7.0}}, path)
+    with pytest.raises(ValueError, match="signed_rank_balance"):
+        verify({identity: {"signed_rank_balance": -7.0}}, path)
