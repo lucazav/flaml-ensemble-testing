@@ -55,7 +55,7 @@ def sources(inventory):
     for key, m in inventory.items():
         note = m.get("notes", m.get("note", ""))
         text += [f"### {key} · {m['name']}", "", f"{note} [Data file]({m['data_url']})".strip(), ""]
-    return "\n".join(text)
+    return "\n".join(text).rstrip() + "\n"
 
 
 def read_csv(stem):
@@ -120,7 +120,7 @@ def comparisons():
                 ),
                 "",
             ]
-    return "\n".join(text)
+    return "\n".join(text).rstrip() + "\n"
 
 
 if __name__ == "__main__":

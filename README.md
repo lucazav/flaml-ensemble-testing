@@ -1,6 +1,6 @@
 # When does combining models improve FLAML predictions?
 
-[Choosing a setting](#what-should-i-configure) · [A worked example](#a-real-example-of-the-result-that-prompted-this-project) · [How Azure inspired the vote](#why-azure-machine-learning-led-me-to-caruana-selection) · [Results on 60 datasets](#what-happened-on-60-new-datasets) · [Choosing a portfolio](#which-configurations-should-flaml-try-first) · [New classification results](#did-the-multiclass-result-hold-up-on-new-datasets) · [Running the examples](#run-the-examples-locally)
+[Choosing a setting](#what-should-i-configure) · [A worked example](#a-real-example-of-the-result-that-prompted-this-project) · [How Azure inspired the vote](#why-azure-machine-learning-led-me-to-caruana-selection) · [Results on 60 datasets](#what-happened-on-60-new-datasets) · [Choosing a portfolio](#which-configurations-should-flaml-try-first) · [New classification results](#did-the-multiclass-result-hold-up-on-new-datasets) · [Validation on 50 fresh datasets](#did-adaptive-validation-help-on-50-new-datasets) · [Running the examples](#run-the-examples-locally)
 
 ## Why I started this project
 
@@ -479,7 +479,28 @@ With 15 proposals, the adaptive method chose 6.81 candidates on average and save
 
 At matched training time, the adaptive vote won on 50 datasets, tied on 25 and lost on 30 against native FLAML stacking. It won on 35, tied on 50 and lost on 20 against unrestricted repeated validation. Both comparisons met the prespecified statistical criteria, although the stacking result was sensitive to individual datasets. Against the ordinary accelerated vote it recorded 26 wins, 46 ties and 33 losses. We would still try the ordinary accelerated vote first under a tight time limit.
 
-The [complete tables](results/adaptive/TABLES.md) and [interactive explorer](results/adaptive/explore.html) include 23 methods. The adaptive procedures are research code. The comparison with a list of the same size chosen by the first vote's weights did not show a clear predictive advantage for the error-based rule at 15 trials. A new dataset panel would be needed to confirm its value.
+The [complete tables](results/adaptive/TABLES.md) and [interactive explorer](results/adaptive/explore.html) include 23 methods. The adaptive procedures are research code. The comparison with a list of the same size chosen by the first vote's weights did not show a clear predictive advantage for the error-based rule at 15 trials. We then evaluated the complete adaptive procedure on a separate panel.
+
+### Did adaptive validation help on 50 new datasets?
+
+We froze the method and tested it on [50 previously unused datasets](results/prospective/SOURCES.md). This sample includes 24 multiclass problems, 14 binary problems and 12 regression problems. We used two test partitions and three search seeds per dataset. One comparison gave each method exactly 15 search trials. A second comparison let each method complete as many trials as its share of the total training time allowed. We matched the sum of the six training times on each dataset. Individual fits could take different amounts of time.
+
+Consider the choice between trying another model and checking an existing model on another sample. With 15 trials, the adaptive procedure checked 7.54 candidates again on average. This saved 25.8% of the training time needed to check all 15 again. At matched training time, adaptive validation averaged 18.46 search trials, checking everything again allowed 11.97 trials, and accelerated Caruana without extra validation averaged 32.59.
+
+The table reports wins, practical ties and losses for the adaptive vote. Each dataset contributes one result after averaging the six test scores. A win requires an AUC gain above 0.001 or a reduction above 1% in log loss or root mean squared error. The opposite change counts as a loss. Smaller differences are practical ties.
+
+| Adaptive vote compared with | 15 trials, wins / ties / losses | Matched training time, wins / ties / losses |
+| --- | --- | --- |
+| Best individual model | 36 / 12 / 2 | 31 / 14 / 5 |
+| Original Caruana | 14 / 29 / 7 | 12 / 25 / 13 |
+| Accelerated Caruana | 14 / 29 / 7 | 13 / 24 / 13 |
+| Validation repeated for every candidate | 3 / 39 / 8 | 19 / 26 / 5 |
+| Native FLAML stacking | 22 / 10 / 18 | 25 / 11 / 14 |
+| Stacking with standardized logistic regression, classification only | 18 / 7 / 13 | 17 / 8 / 13 |
+
+**I would still try accelerated Caruana first when training time is limited.** The adaptive method improved on the best single model under both budgets. At matched time, it also improved on repeating validation for every trial, although this finding was sensitive to the mix of datasets. Its advantage over native stacking on the earlier 105 problems remained uncertain on these new data. The two forms of stacking and the ordinary accelerated vote remain useful alternatives.
+
+The [independent study report](results/prospective/REPORT.md) explains the uncertainty, the behavior on each problem type and the implications for FLAML. The [full tables](results/prospective/TABLES.md) and [offline explorer](results/prospective/explore.html) let you compare any eligible pair. The adaptive procedure remains available in the benchmark code.
 
 ## Technical reference
 

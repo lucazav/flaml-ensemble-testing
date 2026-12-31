@@ -28,11 +28,14 @@ The following commands rebuild the numerical and human-readable summaries from t
 ```bash
 python -m benchmarks.prospective.stats
 python -m benchmarks.prospective.crosscheck
+python -m benchmarks.prospective.sensitivity
 python -m benchmarks.prospective.tables
 python -m benchmarks.prospective.explore
 ```
 
 The standalone cross-checker reads the frozen inventory and case rows without importing the benchmark's scheduling, scoring or statistics modules. It checks every method pair's timing and independently computes the primary wins, ties, losses, rank direction, confidence intervals and adjusted p-values.
+
+The sensitivity command is an exploratory check added after scoring. It removes one dataset at a time and repeats the ten adjusted tests. This shows how much the result depends on the panel composition.
 
 ## Repeat the entire training experiment
 
@@ -60,6 +63,7 @@ python -m benchmarks.prospective.score
 python -m benchmarks.prospective.stats
 python -m benchmarks.prospective.crosscheck
 python -m benchmarks.prospective.verify --reselect
+python -m benchmarks.prospective.sensitivity
 python -m benchmarks.prospective.tables
 python -m benchmarks.prospective.explore
 ```

@@ -1,0 +1,501 @@
+omitted_key,omitted_name,regime,comparator,remaining,wilcoxon_p,holm_family_size,holm_p
+po01,AVONET bird foraging lifestyle,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+po01,AVONET bird foraging lifestyle,trials,fast,49,0.09897963510049479,10,0.5938778106029687
+po01,AVONET bird foraging lifestyle,trials,repeated,49,0.0320635128716165,10,0.22444459010131548
+po01,AVONET bird foraging lifestyle,trials,stack,49,0.26784171820396807,10,0.8983655816409737
+po01,AVONET bird foraging lifestyle,trials,scaled,37,0.22459139541024342,10,0.8983655816409737
+po01,AVONET bird foraging lifestyle,time,single,49,2.4907004672058974e-06,10,2.2416304204853077e-05
+po01,AVONET bird foraging lifestyle,time,fast,49,0.9685506468532239,10,0.9685506468532239
+po01,AVONET bird foraging lifestyle,time,repeated,49,0.0075762044270888396,10,0.060609635416710717
+po01,AVONET bird foraging lifestyle,time,stack,49,0.1214072197630145,10,0.6070360988150725
+po01,AVONET bird foraging lifestyle,time,scaled,37,0.4026039693708299,10,0.8983655816409737
+po02,Brazil tourism trip frequency,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+po02,Brazil tourism trip frequency,trials,fast,49,0.10752609014286207,10,0.6451565408571724
+po02,Brazil tourism trip frequency,trials,repeated,49,0.02404309350244505,10,0.16830165451711535
+po02,Brazil tourism trip frequency,trials,stack,49,0.2509955956196812,10,0.8983655816409737
+po02,Brazil tourism trip frequency,trials,scaled,37,0.22459139541024342,10,0.8983655816409737
+po02,Brazil tourism trip frequency,time,single,49,2.6497433829320016e-06,10,2.3847690446388015e-05
+po02,Brazil tourism trip frequency,time,fast,49,0.8669180465036916,10,0.8983655816409737
+po02,Brazil tourism trip frequency,time,repeated,49,0.0040772696910522654,10,0.032618157528418124
+po02,Brazil tourism trip frequency,time,stack,49,0.10752609014286207,10,0.6451565408571724
+po02,Brazil tourism trip frequency,time,scaled,37,0.4026039693708299,10,0.8983655816409737
+po03,Fashion-MNIST 100-pixel subset,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+po03,Fashion-MNIST 100-pixel subset,trials,fast,49,0.10318385616753645,10,0.6191031370052187
+po03,Fashion-MNIST 100-pixel subset,trials,repeated,49,0.03924911482773547,10,0.2747438037941483
+po03,Fashion-MNIST 100-pixel subset,trials,stack,49,0.2721696974895842,10,0.9217394642764702
+po03,Fashion-MNIST 100-pixel subset,trials,scaled,37,0.23043486606911756,10,0.9217394642764702
+po03,Fashion-MNIST 100-pixel subset,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+po03,Fashion-MNIST 100-pixel subset,time,fast,49,0.9214814718325073,10,0.9217394642764702
+po03,Fashion-MNIST 100-pixel subset,time,repeated,49,0.007817749868571866,10,0.06254199894857493
+po03,Fashion-MNIST 100-pixel subset,time,stack,49,0.1238487458462707,10,0.6192437292313535
+po03,Fashion-MNIST 100-pixel subset,time,scaled,37,0.4197080938902218,10,0.9217394642764702
+po04,Soccer player position,trials,single,49,3.617408594891458e-10,10,3.617408594891458e-09
+po04,Soccer player position,trials,fast,49,0.09897963510049479,10,0.5938778106029687
+po04,Soccer player position,trials,repeated,49,0.04170385423242351,10,0.29192697962696457
+po04,Soccer player position,trials,stack,49,0.2721696974895842,10,0.7457839127455372
+po04,Soccer player position,trials,scaled,37,0.12485022521286737,10,0.6242511260643369
+po04,Soccer player position,time,single,49,1.603069204492158e-06,10,1.4427622840429422e-05
+po04,Soccer player position,time,fast,49,0.9214814718325073,10,0.9214814718325073
+po04,Soccer player position,time,repeated,49,0.007817749868571866,10,0.06254199894857493
+po04,Soccer player position,time,stack,49,0.12632769285416856,10,0.6242511260643369
+po04,Soccer player position,time,scaled,37,0.24859463758184575,10,0.7457839127455372
+po05,Brazilian skin lesion diagnosis,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+po05,Brazilian skin lesion diagnosis,trials,fast,49,0.08348906325065641,10,0.5009343795039385
+po05,Brazilian skin lesion diagnosis,trials,repeated,49,0.044401261581332854,10,0.31080883106933
+po05,Brazilian skin lesion diagnosis,trials,stack,49,0.24285068376930496,10,0.8983655816409737
+po05,Brazilian skin lesion diagnosis,trials,scaled,37,0.22459139541024342,10,0.8983655816409737
+po05,Brazilian skin lesion diagnosis,time,single,49,2.996636634833294e-06,10,2.6969729713499646e-05
+po05,Brazilian skin lesion diagnosis,time,fast,49,0.9371492513747022,10,0.9371492513747022
+po05,Brazilian skin lesion diagnosis,time,repeated,49,0.007112698788073857,10,0.056901590304590854
+po05,Brazilian skin lesion diagnosis,time,stack,49,0.1120089871408716,10,0.560044935704358
+po05,Brazilian skin lesion diagnosis,time,scaled,37,0.39420714185689576,10,0.8983655816409737
+po06,Regensburg pediatric appendicitis management,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+po06,Regensburg pediatric appendicitis management,trials,fast,49,0.04711360073893189,10,0.32979520517252325
+po06,Regensburg pediatric appendicitis management,trials,repeated,49,0.06052525442842466,10,0.34983282956476813
+po06,Regensburg pediatric appendicitis management,trials,stack,49,0.150372683231776,10,0.4994009008514695
+po06,Regensburg pediatric appendicitis management,trials,scaled,37,0.12485022521286737,10,0.4994009008514695
+po06,Regensburg pediatric appendicitis management,time,single,49,2.6497433829320016e-06,10,2.3847690446388015e-05
+po06,Regensburg pediatric appendicitis management,time,fast,49,0.9058435571951513,10,0.9058435571951513
+po06,Regensburg pediatric appendicitis management,time,repeated,49,0.0040772696910522654,10,0.032618157528418124
+po06,Regensburg pediatric appendicitis management,time,stack,49,0.05830547159412802,10,0.34983282956476813
+po06,Regensburg pediatric appendicitis management,time,scaled,37,0.24243603722425178,10,0.4994009008514695
+po07,SUPPORT hospital admission diagnosis group,trials,single,49,3.617408594891458e-10,10,3.617408594891458e-09
+po07,SUPPORT hospital admission diagnosis group,trials,fast,49,0.09897963510049479,10,0.5815706649832535
+po07,SUPPORT hospital admission diagnosis group,trials,repeated,49,0.03289509214285202,10,0.23026564499996416
+po07,SUPPORT hospital admission diagnosis group,trials,stack,49,0.20846232133333942,10,0.6871208652155474
+po07,SUPPORT hospital admission diagnosis group,trials,scaled,37,0.17178021630388685,10,0.6871208652155474
+po07,SUPPORT hospital admission diagnosis group,time,single,49,2.198966985389461e-06,10,1.979070286850515e-05
+po07,SUPPORT hospital admission diagnosis group,time,fast,49,0.9764103604406955,10,0.9764103604406955
+po07,SUPPORT hospital admission diagnosis group,time,repeated,49,0.006259900017383302,10,0.050079200139066415
+po07,SUPPORT hospital admission diagnosis group,time,stack,49,0.09692844416387558,10,0.5815706649832535
+po07,SUPPORT hospital admission diagnosis group,time,scaled,37,0.33082638670748565,10,0.6871208652155474
+po08,Caracas cervical biopsy result,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+po08,Caracas cervical biopsy result,trials,fast,49,0.04380240908890798,10,0.30661686362235585
+po08,Caracas cervical biopsy result,trials,repeated,49,0.06339162722476807,10,0.3803497633486084
+po08,Caracas cervical biopsy result,trials,stack,49,0.24285068376930496,10,0.8754080212675035
+po08,Caracas cervical biopsy result,trials,scaled,37,0.22459139541024342,10,0.8754080212675035
+po08,Caracas cervical biopsy result,time,single,49,3.8210072403899176e-06,10,3.438906516350926e-05
+po08,Caracas cervical biopsy result,time,fast,49,0.8591677938270941,10,0.8754080212675035
+po08,Caracas cervical biopsy result,time,repeated,49,0.0015608985496591288,10,0.01248718839727303
+po08,Caracas cervical biopsy result,time,stack,49,0.1214072197630145,10,0.6070360988150725
+po08,Caracas cervical biopsy result,time,scaled,37,0.21885200531687587,10,0.8754080212675035
+po09,Jain University campus placement,trials,single,49,3.617408594891458e-10,10,3.617408594891458e-09
+po09,Jain University campus placement,trials,fast,49,0.04711360073893189,10,0.32979520517252325
+po09,Jain University campus placement,trials,repeated,49,0.06339162722476807,10,0.34178321958729896
+po09,Jain University campus placement,trials,stack,49,0.13929456881251312,10,0.5571782752500525
+po09,Jain University campus placement,trials,scaled,37,0.2022527121589519,10,0.6067581364768557
+po09,Jain University campus placement,time,single,49,3.8210072403899176e-06,10,3.438906516350926e-05
+po09,Jain University campus placement,time,fast,49,0.8669180465036916,10,0.8669180465036916
+po09,Jain University campus placement,time,repeated,49,0.002095708105855465,10,0.01676566484684372
+po09,Jain University campus placement,time,stack,49,0.05696386993121649,10,0.34178321958729896
+po09,Jain University campus placement,time,scaled,37,0.24859463758184575,10,0.6067581364768557
+po10,Online dress recommendation,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+po10,Online dress recommendation,trials,fast,49,0.12884437305203988,10,0.4760111985154367
+po10,Online dress recommendation,trials,repeated,49,0.06339162722476807,10,0.3803497633486084
+po10,Online dress recommendation,trials,stack,49,0.11900279962885918,10,0.4760111985154367
+po10,Online dress recommendation,trials,scaled,37,0.08552214417431969,10,0.42761072087159846
+po10,Online dress recommendation,time,single,49,3.8210072403899176e-06,10,3.438906516350926e-05
+po10,Online dress recommendation,time,fast,49,0.76740362427525,10,0.76740362427525
+po10,Online dress recommendation,time,repeated,49,0.008066027261008912,10,0.0645282180880713
+po10,Online dress recommendation,time,stack,49,0.045987660116551865,10,0.32191362081586306
+po10,Online dress recommendation,time,scaled,37,0.18656851025298238,10,0.4760111985154367
+po11,TCGA glioma histological grade,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+po11,TCGA glioma histological grade,trials,fast,49,0.11430400450455025,10,0.6858240270273015
+po11,TCGA glioma histological grade,trials,repeated,49,0.06052525442842466,10,0.4236767809989726
+po11,TCGA glioma histological grade,trials,stack,49,0.26784171820396807,10,0.8983655816409737
+po11,TCGA glioma histological grade,trials,scaled,37,0.22459139541024342,10,0.8983655816409737
+po11,TCGA glioma histological grade,time,single,49,3.8210072403899176e-06,10,3.438906516350926e-05
+po11,TCGA glioma histological grade,time,fast,49,0.9449924875689604,10,0.9449924875689604
+po11,TCGA glioma histological grade,time,repeated,49,0.0032082178176757736,10,0.02566574254140619
+po11,TCGA glioma histological grade,time,stack,49,0.1214072197630145,10,0.6858240270273015
+po11,TCGA glioma histological grade,time,scaled,37,0.4026039693708299,10,0.8983655816409737
+po12,Home equity loan default,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+po12,Home equity loan default,trials,fast,49,0.11430400450455025,10,0.6858240270273015
+po12,Home equity loan default,trials,repeated,49,0.059132851821590254,10,0.4139299627511318
+po12,Home equity loan default,trials,stack,49,0.28543430817305193,10,0.9697441488970071
+po12,Home equity loan default,trials,scaled,37,0.24243603722425178,10,0.9697441488970071
+po12,Home equity loan default,time,single,49,2.964750436262875e-07,10,2.6682753926365876e-06
+po12,Home equity loan default,time,fast,49,0.8669180465036916,10,0.9697441488970071
+po12,Home equity loan default,time,repeated,49,0.007817749868571866,10,0.06254199894857493
+po12,Home equity loan default,time,stack,49,0.13139909585993337,10,0.6858240270273015
+po12,Home equity loan default,time,scaled,37,0.42841404819046147,10,0.9697441488970071
+po13,Pistachio cultivar shape,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+po13,Pistachio cultivar shape,trials,fast,49,0.09897963510049479,10,0.5938778106029687
+po13,Pistachio cultivar shape,trials,repeated,49,0.050112772905400185,10,0.3507894103378013
+po13,Pistachio cultivar shape,trials,stack,49,0.2593256718271526,10,0.7779770154814578
+po13,Pistachio cultivar shape,trials,scaled,37,0.1365538428653963,10,0.5938778106029687
+po13,Pistachio cultivar shape,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+po13,Pistachio cultivar shape,time,fast,49,0.8902414071082241,10,0.8902414071082241
+po13,Pistachio cultivar shape,time,repeated,49,0.004217152898416288,10,0.0337372231873303
+po13,Pistachio cultivar shape,time,stack,49,0.11430400450455025,10,0.5938778106029687
+po13,Pistachio cultivar shape,time,scaled,37,0.2677070687204832,10,0.7779770154814578
+po14,Biomedical carrier status,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+po14,Biomedical carrier status,trials,fast,49,0.045987660116551865,10,0.31418826059760363
+po14,Biomedical carrier status,trials,repeated,49,0.06339162722476807,10,0.3169581361238404
+po14,Biomedical carrier status,trials,stack,49,0.11900279962885918,10,0.35700839888657754
+po14,Biomedical carrier status,trials,scaled,37,0.08552214417431969,10,0.34208857669727877
+po14,Biomedical carrier status,time,single,49,3.8210072403899176e-06,10,3.438906516350926e-05
+po14,Biomedical carrier status,time,fast,49,0.7977041252178729,10,0.7977041252178729
+po14,Biomedical carrier status,time,repeated,49,0.0068904398259697075,10,0.05512351860775766
+po14,Biomedical carrier status,time,stack,49,0.04488403722822909,10,0.31418826059760363
+po14,Biomedical carrier status,time,scaled,37,0.18154055293416604,10,0.3630811058683321
+pr01,Kakadu Conservation Bid Responses,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pr01,Kakadu Conservation Bid Responses,trials,fast,49,0.10533755526559929,10,0.6063879641673253
+pr01,Kakadu Conservation Bid Responses,trials,repeated,49,0.05382646417584139,10,0.37678524923088974
+pr01,Kakadu Conservation Bid Responses,trials,stack,49,0.21210233030761216,10,0.7064455535146408
+pr01,Kakadu Conservation Bid Responses,trials,scaled,37,0.1766113883786602,10,0.7064455535146408
+pr01,Kakadu Conservation Bid Responses,time,single,49,2.996636634833294e-06,10,2.6969729713499646e-05
+pr01,Kakadu Conservation Bid Responses,time,fast,49,0.8902414071082241,10,0.8902414071082241
+pr01,Kakadu Conservation Bid Responses,time,repeated,49,0.005868339929353539,10,0.04694671943482831
+pr01,Kakadu Conservation Bid Responses,time,stack,49,0.10106466069455422,10,0.6063879641673253
+pr01,Kakadu Conservation Bid Responses,time,scaled,37,0.33837649862107355,10,0.7064455535146408
+pr02,Displaced Workers’ Reported Job Loss Reason,trials,single,49,2.885691685605707e-10,10,2.885691685605707e-09
+pr02,Displaced Workers’ Reported Job Loss Reason,trials,fast,49,0.08348906325065641,10,0.5009343795039385
+pr02,Displaced Workers’ Reported Job Loss Reason,trials,repeated,49,0.0454974241534772,10,0.3184819690743404
+pr02,Displaced Workers’ Reported Job Loss Reason,trials,stack,49,0.20846232133333942,10,0.6871208652155474
+pr02,Displaced Workers’ Reported Job Loss Reason,trials,scaled,37,0.17178021630388685,10,0.6871208652155474
+pr02,Displaced Workers’ Reported Job Loss Reason,time,single,49,2.340597397676447e-06,10,2.1065376579088024e-05
+pr02,Displaced Workers’ Reported Job Loss Reason,time,fast,49,0.9764103604406955,10,0.9764103604406955
+pr02,Displaced Workers’ Reported Job Loss Reason,time,repeated,49,0.0040772696910522654,10,0.032618157528418124
+pr02,Displaced Workers’ Reported Job Loss Reason,time,stack,49,0.0949107513019598,10,0.5009343795039385
+pr02,Displaced Workers’ Reported Job Loss Reason,time,scaled,37,0.3233834899147041,10,0.6871208652155474
+pr03,British Survey Rating of Immigration’s Economic Effect,trials,single,49,2.885691685605707e-10,10,2.885691685605707e-09
+pr03,British Survey Rating of Immigration’s Economic Effect,trials,fast,49,0.08348906325065641,10,0.5009343795039385
+pr03,British Survey Rating of Immigration’s Economic Effect,trials,repeated,49,0.040236862182292714,10,0.281658035276049
+pr03,British Survey Rating of Immigration’s Economic Effect,trials,stack,49,0.19780948594035763,10,0.7912379437614305
+pr03,British Survey Rating of Immigration’s Economic Effect,trials,scaled,37,0.2132161533954786,10,0.7912379437614305
+pr03,British Survey Rating of Immigration’s Economic Effect,time,single,49,2.6497433829320016e-06,10,2.3847690446388015e-05
+pr03,British Survey Rating of Immigration’s Economic Effect,time,fast,49,0.9764103604406955,10,0.9764103604406955
+pr03,British Survey Rating of Immigration’s Economic Effect,time,repeated,49,0.004509766689196226,10,0.03607813351356981
+pr03,British Survey Rating of Immigration’s Economic Effect,time,stack,49,0.08531289735078573,10,0.5009343795039385
+pr03,British Survey Rating of Immigration’s Economic Effect,time,scaled,37,0.3537975624203682,10,0.7912379437614305
+pr04,OASIS Cross-Sectional Dementia Rating,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pr04,OASIS Cross-Sectional Dementia Rating,trials,fast,49,0.08348906325065641,10,0.5009343795039385
+pr04,OASIS Cross-Sectional Dementia Rating,trials,repeated,49,0.05642775248798016,10,0.39499426741586113
+pr04,OASIS Cross-Sectional Dementia Rating,trials,stack,49,0.21210233030761216,10,0.6363069909228365
+pr04,OASIS Cross-Sectional Dementia Rating,trials,scaled,37,0.14063300071575213,10,0.5625320028630085
+pr04,OASIS Cross-Sectional Dementia Rating,time,single,49,1.1607336638519428e-06,10,1.0446602974667485e-05
+pr04,OASIS Cross-Sectional Dementia Rating,time,fast,49,0.9371492513747022,10,0.9371492513747022
+pr04,OASIS Cross-Sectional Dementia Rating,time,repeated,49,0.0056807936174259055,10,0.045446348939407244
+pr04,OASIS Cross-Sectional Dementia Rating,time,stack,49,0.09692844416387558,10,0.5009343795039385
+pr04,OASIS Cross-Sectional Dementia Rating,time,scaled,37,0.2877805096359225,10,0.6363069909228365
+pr05,Boston HELP Trial Primary Substance,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pr05,Boston HELP Trial Primary Substance,trials,fast,49,0.09897963510049479,10,0.5694645078117588
+pr05,Boston HELP Trial Primary Substance,trials,repeated,49,0.03461375450490376,10,0.24229628153432634
+pr05,Boston HELP Trial Primary Substance,trials,stack,49,0.19780948594035763,10,0.6871208652155474
+pr05,Boston HELP Trial Primary Substance,trials,scaled,37,0.17178021630388685,10,0.6871208652155474
+pr05,Boston HELP Trial Primary Substance,time,single,49,3.8210072403899176e-06,10,3.438906516350926e-05
+pr05,Boston HELP Trial Primary Substance,time,fast,49,0.8902414071082241,10,0.8902414071082241
+pr05,Boston HELP Trial Primary Substance,time,repeated,49,0.0068904398259697075,10,0.05512351860775766
+pr05,Boston HELP Trial Primary Substance,time,stack,49,0.0949107513019598,10,0.5694645078117588
+pr05,Boston HELP Trial Primary Substance,time,scaled,37,0.3233834899147041,10,0.6871208652155474
+pr06,Coffee Quality Institute Recorded Cultivar,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pr06,Coffee Quality Institute Recorded Cultivar,trials,fast,49,0.09897963510049479,10,0.5938778106029687
+pr06,Coffee Quality Institute Recorded Cultivar,trials,repeated,49,0.028914950973384985,10,0.2024046568136949
+pr06,Coffee Quality Institute Recorded Cultivar,trials,stack,49,0.2509955956196812,10,0.7529867868590436
+pr06,Coffee Quality Institute Recorded Cultivar,trials,scaled,37,0.17178021630388685,10,0.6871208652155474
+pr06,Coffee Quality Institute Recorded Cultivar,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+pr06,Coffee Quality Institute Recorded Cultivar,time,fast,49,0.8824555767097273,10,0.8824555767097273
+pr06,Coffee Quality Institute Recorded Cultivar,time,repeated,49,0.005868339929353539,10,0.04694671943482831
+pr06,Coffee Quality Institute Recorded Cultivar,time,stack,49,0.1120089871408716,10,0.5938778106029687
+pr06,Coffee Quality Institute Recorded Cultivar,time,scaled,37,0.3537975624203682,10,0.7529867868590436
+pr07,September 2017 Pulse Survey Party Affiliation,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pr07,September 2017 Pulse Survey Party Affiliation,trials,fast,49,0.07157415941166434,10,0.42944495646998604
+pr07,September 2017 Pulse Survey Party Affiliation,trials,repeated,49,0.05256383188795439,10,0.36794682321568073
+pr07,September 2017 Pulse Survey Party Affiliation,trials,stack,49,0.21210233030761216,10,0.7064455535146408
+pr07,September 2017 Pulse Survey Party Affiliation,trials,scaled,37,0.1766113883786602,10,0.7064455535146408
+pr07,September 2017 Pulse Survey Party Affiliation,time,single,49,2.996636634833294e-06,10,2.6969729713499646e-05
+pr07,September 2017 Pulse Survey Party Affiliation,time,fast,49,0.9764103604406955,10,0.9764103604406955
+pr07,September 2017 Pulse Survey Party Affiliation,time,repeated,49,0.0035580797394239028,10,0.028464637915391222
+pr07,September 2017 Pulse Survey Party Affiliation,time,stack,49,0.09897963510049479,10,0.49489817550247395
+pr07,September 2017 Pulse Survey Party Affiliation,time,scaled,37,0.33082638670748565,10,0.7064455535146408
+pr08,Liberal Arts College Mathematics Course Taken,trials,single,49,3.617408594891458e-10,10,3.617408594891458e-09
+pr08,Liberal Arts College Mathematics Course Taken,trials,fast,49,0.09897963510049479,10,0.5938778106029687
+pr08,Liberal Arts College Mathematics Course Taken,trials,repeated,49,0.0454974241534772,10,0.3184819690743404
+pr08,Liberal Arts College Mathematics Course Taken,trials,stack,49,0.26784171820396807,10,0.8528646135819145
+pr08,Liberal Arts College Mathematics Course Taken,trials,scaled,37,0.2132161533954786,10,0.8528646135819145
+pr08,Liberal Arts College Mathematics Course Taken,time,single,49,2.6497433829320016e-06,10,2.3847690446388015e-05
+pr08,Liberal Arts College Mathematics Course Taken,time,fast,49,0.9449924875689604,10,0.9449924875689604
+pr08,Liberal Arts College Mathematics Course Taken,time,repeated,49,0.004509766689196226,10,0.03607813351356981
+pr08,Liberal Arts College Mathematics Course Taken,time,stack,49,0.1214072197630145,10,0.6070360988150725
+pr08,Liberal Arts College Mathematics Course Taken,time,scaled,37,0.3616679860278964,10,0.8528646135819145
+pr09,Thoracic Surgery Trial Immediate Cough Severity,trials,single,49,9.920952948050399e-11,10,9.920952948050399e-10
+pr09,Thoracic Surgery Trial Immediate Cough Severity,trials,fast,49,0.05967270608502062,10,0.40436999004748325
+pr09,Thoracic Surgery Trial Immediate Cough Severity,trials,repeated,49,0.05776714143535475,10,0.40436999004748325
+pr09,Thoracic Surgery Trial Immediate Cough Severity,trials,stack,49,0.16513127446233256,10,0.6605250978493302
+pr09,Thoracic Surgery Trial Immediate Cough Severity,trials,scaled,37,0.22459139541024342,10,0.6737741862307303
+pr09,Thoracic Surgery Trial Immediate Cough Severity,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+pr09,Thoracic Surgery Trial Immediate Cough Severity,time,fast,49,0.9449924875689604,10,0.9449924875689604
+pr09,Thoracic Surgery Trial Immediate Cough Severity,time,repeated,49,0.004662718716680558,10,0.03730174973344447
+pr09,Thoracic Surgery Trial Immediate Cough Severity,time,stack,49,0.06998960780461516,10,0.40436999004748325
+pr09,Thoracic Surgery Trial Immediate Cough Severity,time,scaled,37,0.4026039693708299,10,0.8052079387416597
+pr10,Online Personality Inventory Education Level,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pr10,Online Personality Inventory Education Level,trials,fast,49,0.11430400450455025,10,0.5715200225227512
+pr10,Online Personality Inventory Education Level,trials,repeated,49,0.03461375450490376,10,0.24229628153432634
+pr10,Online Personality Inventory Education Level,trials,stack,49,0.18755326798898508,10,0.5715200225227512
+pr10,Online Personality Inventory Education Level,trials,scaled,37,0.14063300071575213,10,0.5715200225227512
+pr10,Online Personality Inventory Education Level,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+pr10,Online Personality Inventory Education Level,time,fast,49,0.8359996951418118,10,0.8359996951418118
+pr10,Online Personality Inventory Education Level,time,repeated,49,0.0056807936174259055,10,0.045446348939407244
+pr10,Online Personality Inventory Education Level,time,stack,49,0.08531289735078573,10,0.5118773841047144
+pr10,Online Personality Inventory Education Level,time,scaled,37,0.3088198599871248,10,0.6176397199742496
+pr11,Cardiovascular MRI Cohort General Health Rating,trials,single,49,1.814797201404872e-10,10,1.8147972014048719e-09
+pr11,Cardiovascular MRI Cohort General Health Rating,trials,fast,49,0.06393159588020936,10,0.385800211017738
+pr11,Cardiovascular MRI Cohort General Health Rating,trials,repeated,49,0.055114315859676855,10,0.385800211017738
+pr11,Cardiovascular MRI Cohort General Health Rating,trials,stack,49,0.17448524444612445,10,0.5625320028630085
+pr11,Cardiovascular MRI Cohort General Health Rating,trials,scaled,37,0.14063300071575213,10,0.5625320028630085
+pr11,Cardiovascular MRI Cohort General Health Rating,time,single,49,2.4907004672058974e-06,10,2.2416304204853077e-05
+pr11,Cardiovascular MRI Cohort General Health Rating,time,fast,49,0.9764103604406955,10,0.9764103604406955
+pr11,Cardiovascular MRI Cohort General Health Rating,time,repeated,49,0.003809813482895663,10,0.030478507863165305
+pr11,Cardiovascular MRI Cohort General Health Rating,time,stack,49,0.07157415941166434,10,0.385800211017738
+pr11,Cardiovascular MRI Cohort General Health Rating,time,scaled,37,0.27429112170648295,10,0.5625320028630085
+pr12,UK Household Survey Highest Qualification,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pr12,UK Household Survey Highest Qualification,trials,fast,49,0.08905527743770847,10,0.5118773841047144
+pr12,UK Household Survey Highest Qualification,trials,repeated,49,0.0454974241534772,10,0.3184819690743404
+pr12,UK Household Survey Highest Qualification,trials,stack,49,0.19780948594035763,10,0.7064455535146408
+pr12,UK Household Survey Highest Qualification,trials,scaled,37,0.1766113883786602,10,0.7064455535146408
+pr12,UK Household Survey Highest Qualification,time,single,49,2.996636634833294e-06,10,2.6969729713499646e-05
+pr12,UK Household Survey Highest Qualification,time,fast,49,0.9449924875689604,10,0.9449924875689604
+pr12,UK Household Survey Highest Qualification,time,repeated,49,0.0040772696910522654,10,0.032618157528418124
+pr12,UK Household Survey Highest Qualification,time,stack,49,0.08531289735078573,10,0.5118773841047144
+pr12,UK Household Survey Highest Qualification,time,scaled,37,0.3233834899147041,10,0.7064455535146408
+pr13,1981 Swiss Labor Force Participation,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pr13,1981 Swiss Labor Force Participation,trials,fast,49,0.12632769285416856,10,0.6316384642708428
+pr13,1981 Swiss Labor Force Participation,trials,repeated,49,0.021592194352336374,10,0.15114536046635463
+pr13,1981 Swiss Labor Force Participation,trials,stack,49,0.150372683231776,10,0.6316384642708428
+pr13,1981 Swiss Labor Force Participation,trials,scaled,37,0.22459139541024342,10,0.6737741862307303
+pr13,1981 Swiss Labor Force Participation,time,single,49,3.8210072403899176e-06,10,3.438906516350926e-05
+pr13,1981 Swiss Labor Force Participation,time,fast,49,0.7977041252178729,10,0.7977041252178729
+pr13,1981 Swiss Labor Force Participation,time,repeated,49,0.0075762044270888396,10,0.060609635416710717
+pr13,1981 Swiss Labor Force Participation,time,stack,49,0.06248542836759796,10,0.37491257020558777
+pr13,1981 Swiss Labor Force Participation,time,scaled,37,0.39420714185689576,10,0.7884142837137915
+pr14,Portuguese Hotels First-Time Guest Cancellation,trials,single,49,1.3233858453531866e-11,10,1.3233858453531866e-10
+pr14,Portuguese Hotels First-Time Guest Cancellation,trials,fast,49,0.045987660116551865,10,0.32191362081586306
+pr14,Portuguese Hotels First-Time Guest Cancellation,trials,repeated,49,0.061944721613965525,10,0.37166832968379315
+pr14,Portuguese Hotels First-Time Guest Cancellation,trials,stack,49,0.2635604032882348,10,0.8983655816409737
+pr14,Portuguese Hotels First-Time Guest Cancellation,trials,scaled,37,0.22459139541024342,10,0.8983655816409737
+pr14,Portuguese Hotels First-Time Guest Cancellation,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+pr14,Portuguese Hotels First-Time Guest Cancellation,time,fast,49,0.9058435571951513,10,0.9058435571951513
+pr14,Portuguese Hotels First-Time Guest Cancellation,time,repeated,49,0.007341237628562425,10,0.0587299010284994
+pr14,Portuguese Hotels First-Time Guest Cancellation,time,stack,49,0.1214072197630145,10,0.6070360988150725
+pr14,Portuguese Hotels First-Time Guest Cancellation,time,scaled,37,0.4026039693708299,10,0.8983655816409737
+pr15,Transitional Justice Museum Follow-Up Participation,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pr15,Transitional Justice Museum Follow-Up Participation,trials,fast,49,0.05967270608502062,10,0.35803623651012373
+pr15,Transitional Justice Museum Follow-Up Participation,trials,repeated,49,0.01883660831468303,10,0.1318562582027812
+pr15,Transitional Justice Museum Follow-Up Participation,trials,stack,49,0.2509955956196812,10,0.8983655816409737
+pr15,Transitional Justice Museum Follow-Up Participation,trials,scaled,37,0.22459139541024342,10,0.8983655816409737
+pr15,Transitional Justice Museum Follow-Up Participation,time,single,49,3.8210072403899176e-06,10,3.438906516350926e-05
+pr15,Transitional Justice Museum Follow-Up Participation,time,fast,49,0.8669180465036916,10,0.8983655816409737
+pr15,Transitional Justice Museum Follow-Up Participation,time,repeated,49,0.008066027261008912,10,0.0645282180880713
+pr15,Transitional Justice Museum Follow-Up Participation,time,stack,49,0.1120089871408716,10,0.560044935704358
+pr15,Transitional Justice Museum Follow-Up Participation,time,scaled,37,0.3859146132308524,10,0.8983655816409737
+pr16,Scottish Health Survey Cardiovascular Diagnosis,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pr16,Scottish Health Survey Cardiovascular Diagnosis,trials,fast,49,0.1097497912347869,10,0.5487489561739345
+pr16,Scottish Health Survey Cardiovascular Diagnosis,trials,repeated,49,0.059132851821590254,10,0.4139299627511318
+pr16,Scottish Health Survey Cardiovascular Diagnosis,trials,stack,49,0.17448524444612445,10,0.5625320028630085
+pr16,Scottish Health Survey Cardiovascular Diagnosis,trials,scaled,37,0.14063300071575213,10,0.5625320028630085
+pr16,Scottish Health Survey Cardiovascular Diagnosis,time,single,49,7.805761335077932e-07,10,7.025185201570139e-06
+pr16,Scottish Health Survey Cardiovascular Diagnosis,time,fast,49,0.8902414071082241,10,0.8902414071082241
+pr16,Scottish Health Survey Cardiovascular Diagnosis,time,repeated,49,0.003437857509691611,10,0.027502860077532887
+pr16,Scottish Health Survey Cardiovascular Diagnosis,time,stack,49,0.07157415941166434,10,0.42944495646998604
+pr16,Scottish Health Survey Cardiovascular Diagnosis,time,scaled,37,0.2677070687204832,10,0.5625320028630085
+pr17,1987 Windsor House Sale Price,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pr17,1987 Windsor House Sale Price,trials,fast,49,0.07157415941166434,10,0.42944495646998604
+pr17,1987 Windsor House Sale Price,trials,repeated,49,0.04227569963903846,10,0.29592989747326925
+pr17,1987 Windsor House Sale Price,trials,stack,49,0.16513127446233256,10,0.6605250978493302
+pr17,1987 Windsor House Sale Price,trials,scaled,38,0.16567037058848655,10,0.6605250978493302
+pr17,1987 Windsor House Sale Price,time,single,49,2.340597397676447e-06,10,2.1065376579088024e-05
+pr17,1987 Windsor House Sale Price,time,fast,49,0.8902414071082241,10,0.8902414071082241
+pr17,1987 Windsor House Sale Price,time,repeated,49,0.007341237628562425,10,0.0587299010284994
+pr17,1987 Windsor House Sale Price,time,stack,49,0.08531289735078573,10,0.42944495646998604
+pr17,1987 Windsor House Sale Price,time,scaled,38,0.3069165013221209,10,0.6605250978493302
+pr18,California District Fifth-Grade Mathematics Score,trials,single,49,4.0444803062200663e-10,10,4.044480306220066e-09
+pr18,California District Fifth-Grade Mathematics Score,trials,fast,49,0.08348906325065641,10,0.5009343795039385
+pr18,California District Fifth-Grade Mathematics Score,trials,repeated,49,0.0296760410898619,10,0.20773228762903329
+pr18,California District Fifth-Grade Mathematics Score,trials,stack,49,0.2635604032882348,10,0.7906812098647045
+pr18,California District Fifth-Grade Mathematics Score,trials,scaled,38,0.16567037058848655,10,0.6626814823539462
+pr18,California District Fifth-Grade Mathematics Score,time,single,49,2.818216941591345e-06,10,2.5363952474322105e-05
+pr18,California District Fifth-Grade Mathematics Score,time,fast,49,0.9606939316675813,10,0.9606939316675813
+pr18,California District Fifth-Grade Mathematics Score,time,repeated,49,0.0035580797394239028,10,0.028464637915391222
+pr18,California District Fifth-Grade Mathematics Score,time,stack,49,0.11900279962885918,10,0.5950139981442959
+pr18,California District Fifth-Grade Mathematics Score,time,scaled,38,0.3069165013221209,10,0.7906812098647045
+pr19,2005 GM Used-Car Suggested Retail Price,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pr19,2005 GM Used-Car Suggested Retail Price,trials,fast,49,0.11430400450455025,10,0.5715200225227512
+pr19,2005 GM Used-Car Suggested Retail Price,trials,repeated,49,0.03461375450490376,10,0.24229628153432634
+pr19,2005 GM Used-Car Suggested Retail Price,trials,stack,49,0.17448524444612445,10,0.6626814823539462
+pr19,2005 GM Used-Car Suggested Retail Price,trials,scaled,38,0.16567037058848655,10,0.6626814823539462
+pr19,2005 GM Used-Car Suggested Retail Price,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+pr19,2005 GM Used-Car Suggested Retail Price,time,fast,49,0.8129704693849718,10,0.8129704693849718
+pr19,2005 GM Used-Car Suggested Retail Price,time,repeated,49,0.0068904398259697075,10,0.05512351860775766
+pr19,2005 GM Used-Car Suggested Retail Price,time,stack,49,0.07820286897287332,10,0.4692172138372399
+pr19,2005 GM Used-Car Suggested Retail Price,time,scaled,38,0.3069165013221209,10,0.6626814823539462
+pr20,2012 American Community Survey Personal Income,trials,single,49,3.232401013519848e-10,10,3.2324010135198478e-09
+pr20,2012 American Community Survey Personal Income,trials,fast,49,0.08905527743770847,10,0.49017805668756154
+pr20,2012 American Community Survey Personal Income,trials,repeated,49,0.05382646417584139,10,0.37678524923088974
+pr20,2012 American Community Survey Personal Income,trials,stack,49,0.17448524444612445,10,0.6626814823539462
+pr20,2012 American Community Survey Personal Income,trials,scaled,38,0.16567037058848655,10,0.6626814823539462
+pr20,2012 American Community Survey Personal Income,time,single,49,2.996636634833294e-06,10,2.6969729713499646e-05
+pr20,2012 American Community Survey Personal Income,time,fast,49,0.9764103604406955,10,0.9764103604406955
+pr20,2012 American Community Survey Personal Income,time,repeated,49,0.0068904398259697075,10,0.05512351860775766
+pr20,2012 American Community Survey Personal Income,time,stack,49,0.08169634278126026,10,0.49017805668756154
+pr20,2012 American Community Survey Personal Income,time,scaled,38,0.3069165013221209,10,0.6626814823539462
+pr21,Dutch Menswear Store Sales per Square Meter,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pr21,Dutch Menswear Store Sales per Square Meter,trials,fast,49,0.11430400450455025,10,0.5715200225227512
+pr21,Dutch Menswear Store Sales per Square Meter,trials,repeated,49,0.05642775248798016,10,0.39499426741586113
+pr21,Dutch Menswear Store Sales per Square Meter,trials,stack,49,0.14475396353790515,10,0.5790158541516206
+pr21,Dutch Menswear Store Sales per Square Meter,trials,scaled,38,0.16567037058848655,10,0.5790158541516206
+pr21,Dutch Menswear Store Sales per Square Meter,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+pr21,Dutch Menswear Store Sales per Square Meter,time,fast,49,0.8902414071082241,10,0.8902414071082241
+pr21,Dutch Menswear Store Sales per Square Meter,time,repeated,49,0.0040772696910522654,10,0.032618157528418124
+pr21,Dutch Menswear Store Sales per Square Meter,time,stack,49,0.05830547159412802,10,0.39499426741586113
+pr21,Dutch Menswear Store Sales per Square Meter,time,scaled,38,0.3069165013221209,10,0.6138330026442418
+pr22,Solid Biomass Higher Heating Value,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pr22,Solid Biomass Higher Heating Value,trials,fast,49,0.11430400450455025,10,0.6720539228452296
+pr22,Solid Biomass Higher Heating Value,trials,repeated,49,0.05382646417584139,10,0.37678524923088974
+pr22,Solid Biomass Higher Heating Value,trials,stack,49,0.2509955956196812,10,0.7529867868590436
+pr22,Solid Biomass Higher Heating Value,trials,scaled,38,0.16567037058848655,10,0.6720539228452296
+pr22,Solid Biomass Higher Heating Value,time,single,49,3.5971181482352677e-06,10,3.237406333411741e-05
+pr22,Solid Biomass Higher Heating Value,time,fast,49,0.8591677938270941,10,0.8591677938270941
+pr22,Solid Biomass Higher Heating Value,time,repeated,49,0.007112698788073857,10,0.056901590304590854
+pr22,Solid Biomass Higher Heating Value,time,stack,49,0.1120089871408716,10,0.6720539228452296
+pr22,Solid Biomass Higher Heating Value,time,scaled,38,0.3069165013221209,10,0.7529867868590436
+pr23,1991 SIPP Family Net Financial Assets,trials,single,49,2.885691685605707e-10,10,2.885691685605707e-09
+pr23,1991 SIPP Family Net Financial Assets,trials,fast,49,0.06998960780461516,10,0.41993764682769097
+pr23,1991 SIPP Family Net Financial Assets,trials,repeated,49,0.04124561106317362,10,0.28871927744221537
+pr23,1991 SIPP Family Net Financial Assets,trials,stack,49,0.17448524444612445,10,0.6626814823539462
+pr23,1991 SIPP Family Net Financial Assets,trials,scaled,38,0.16567037058848655,10,0.6626814823539462
+pr23,1991 SIPP Family Net Financial Assets,time,single,49,2.340597397676447e-06,10,2.1065376579088024e-05
+pr23,1991 SIPP Family Net Financial Assets,time,fast,49,0.9685506468532239,10,0.9685506468532239
+pr23,1991 SIPP Family Net Financial Assets,time,repeated,49,0.0040772696910522654,10,0.032618157528418124
+pr23,1991 SIPP Family Net Financial Assets,time,stack,49,0.07157415941166434,10,0.41993764682769097
+pr23,1991 SIPP Family Net Financial Assets,time,scaled,38,0.3069165013221209,10,0.6626814823539462
+pr24,Chicago Rental Listing Type,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pr24,Chicago Rental Listing Type,trials,fast,49,0.08905527743770847,10,0.5343316646262508
+pr24,Chicago Rental Listing Type,trials,repeated,49,0.059132851821590254,10,0.4139299627511318
+pr24,Chicago Rental Listing Type,trials,stack,49,0.2509955956196812,10,0.8983655816409737
+pr24,Chicago Rental Listing Type,trials,scaled,37,0.22459139541024342,10,0.8983655816409737
+pr24,Chicago Rental Listing Type,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+pr24,Chicago Rental Listing Type,time,fast,49,0.8591677938270941,10,0.8983655816409737
+pr24,Chicago Rental Listing Type,time,repeated,49,0.0023352991113441135,10,0.018682392890752908
+pr24,Chicago Rental Listing Type,time,stack,49,0.11430400450455025,10,0.5715200225227512
+pr24,Chicago Rental Listing Type,time,scaled,37,0.37772692620637827,10,0.8983655816409737
+pr25,Australian Weather Station,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pr25,Australian Weather Station,trials,fast,49,0.11430400450455025,10,0.6858240270273015
+pr25,Australian Weather Station,trials,repeated,49,0.02744306528023885,10,0.19210145696167194
+pr25,Australian Weather Station,trials,stack,49,0.17448524444612445,10,0.6979409777844978
+pr25,Australian Weather Station,trials,scaled,37,0.2132161533954786,10,0.6979409777844978
+pr25,Australian Weather Station,time,single,49,3.385505255693033e-06,10,3.04695473012373e-05
+pr25,Australian Weather Station,time,fast,49,0.7977041252178729,10,0.7977041252178729
+pr25,Australian Weather Station,time,repeated,49,0.007817749868571866,10,0.06254199894857493
+pr25,Australian Weather Station,time,stack,49,0.11430400450455025,10,0.6858240270273015
+pr25,Australian Weather Station,time,scaled,37,0.39420714185689576,10,0.7884142837137915
+pr26,US Congressional Position on Anti-Piracy Bills,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pr26,US Congressional Position on Anti-Piracy Bills,trials,fast,49,0.10533755526559929,10,0.6320253315935958
+pr26,US Congressional Position on Anti-Piracy Bills,trials,repeated,49,0.050112772905400185,10,0.3507894103378013
+pr26,US Congressional Position on Anti-Piracy Bills,trials,stack,49,0.26784171820396807,10,0.8983655816409737
+pr26,US Congressional Position on Anti-Piracy Bills,trials,scaled,37,0.22459139541024342,10,0.8983655816409737
+pr26,US Congressional Position on Anti-Piracy Bills,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+pr26,US Congressional Position on Anti-Piracy Bills,time,fast,49,0.8591677938270941,10,0.8983655816409737
+pr26,US Congressional Position on Anti-Piracy Bills,time,repeated,49,0.0025991540039882466,10,0.020793232031905973
+pr26,US Congressional Position on Anti-Piracy Bills,time,stack,49,0.1214072197630145,10,0.6320253315935958
+pr26,US Congressional Position on Anti-Piracy Bills,time,scaled,37,0.4026039693708299,10,0.8983655816409737
+pr27,UK Lung Nodule Malignancy,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pr27,UK Lung Nodule Malignancy,trials,fast,49,0.11430400450455025,10,0.5715200225227512
+pr27,UK Lung Nodule Malignancy,trials,repeated,49,0.0454974241534772,10,0.3184819690743404
+pr27,UK Lung Nodule Malignancy,trials,stack,49,0.17448524444612445,10,0.5715200225227512
+pr27,UK Lung Nodule Malignancy,trials,scaled,37,0.14063300071575213,10,0.5715200225227512
+pr27,UK Lung Nodule Malignancy,time,single,49,3.8210072403899176e-06,10,3.438906516350926e-05
+pr27,UK Lung Nodule Malignancy,time,fast,49,0.9214814718325073,10,0.9214814718325073
+pr27,UK Lung Nodule Malignancy,time,repeated,49,0.0032082178176757736,10,0.02566574254140619
+pr27,UK Lung Nodule Malignancy,time,stack,49,0.06998960780461516,10,0.41993764682769097
+pr27,UK Lung Nodule Malignancy,time,scaled,37,0.31604794978920836,10,0.6320958995784167
+pu01,1985 Ward’s Automobile Price,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pu01,1985 Ward’s Automobile Price,trials,fast,49,0.11900279962885918,10,0.6063879641673253
+pu01,1985 Ward’s Automobile Price,trials,repeated,49,0.026731678648024063,10,0.18712175053616845
+pu01,1985 Ward’s Automobile Price,trials,stack,49,0.2593256718271526,10,0.7779770154814578
+pu01,1985 Ward’s Automobile Price,trials,scaled,38,0.16567037058848655,10,0.6626814823539462
+pu01,1985 Ward’s Automobile Price,time,single,49,3.4174361118743946e-07,10,3.075692500686955e-06
+pu01,1985 Ward’s Automobile Price,time,fast,49,0.8129704693849718,10,0.8129704693849718
+pu01,1985 Ward’s Automobile Price,time,repeated,49,0.0019484849414901362,10,0.01558787953192109
+pu01,1985 Ward’s Automobile Price,time,stack,49,0.10106466069455422,10,0.6063879641673253
+pu01,1985 Ward’s Automobile Price,time,scaled,38,0.3069165013221209,10,0.7779770154814578
+pu02,Montesinho Forest Fire Burned Area,trials,single,49,2.0410340084708878e-10,10,2.0410340084708878e-09
+pu02,Montesinho Forest Fire Burned Area,trials,fast,49,0.10533755526559929,10,0.5938778106029687
+pu02,Montesinho Forest Fire Burned Area,trials,repeated,49,0.03289509214285202,10,0.23026564499996416
+pu02,Montesinho Forest Fire Burned Area,trials,stack,49,0.20846232133333942,10,0.6626814823539462
+pu02,Montesinho Forest Fire Burned Area,trials,scaled,38,0.16567037058848655,10,0.6626814823539462
+pu02,Montesinho Forest Fire Burned Area,time,single,49,1.8205698886220034e-06,10,1.638512899759803e-05
+pu02,Montesinho Forest Fire Burned Area,time,fast,49,0.9764103604406955,10,0.9764103604406955
+pu02,Montesinho Forest Fire Burned Area,time,repeated,49,0.0068904398259697075,10,0.05512351860775766
+pu02,Montesinho Forest Fire Burned Area,time,stack,49,0.09897963510049479,10,0.5938778106029687
+pu02,Montesinho Forest Fire Burned Area,time,scaled,38,0.3069165013221209,10,0.6626814823539462
+pu03,BUPA Blood Tests and Reported Alcohol Intake,trials,single,49,1.1220180340387742e-10,10,1.1220180340387742e-09
+pu03,BUPA Blood Tests and Reported Alcohol Intake,trials,fast,49,0.06106591186876642,10,0.3663954712125985
+pu03,BUPA Blood Tests and Reported Alcohol Intake,trials,repeated,49,0.0454974241534772,10,0.3184819690743404
+pu03,BUPA Blood Tests and Reported Alcohol Intake,trials,stack,49,0.26784171820396807,10,0.8035251546119042
+pu03,BUPA Blood Tests and Reported Alcohol Intake,trials,scaled,38,0.16567037058848655,10,0.6626814823539462
+pu03,BUPA Blood Tests and Reported Alcohol Intake,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+pu03,BUPA Blood Tests and Reported Alcohol Intake,time,fast,49,0.8902414071082241,10,0.8902414071082241
+pu03,BUPA Blood Tests and Reported Alcohol Intake,time,repeated,49,0.006464182108839367,10,0.051713456870714936
+pu03,BUPA Blood Tests and Reported Alcohol Intake,time,stack,49,0.1214072197630145,10,0.6070360988150725
+pu03,BUPA Blood Tests and Reported Alcohol Intake,time,scaled,38,0.3069165013221209,10,0.8035251546119042
+pu04,Daphnia Acute Aquatic Toxicity,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pu04,Daphnia Acute Aquatic Toxicity,trials,fast,49,0.10533755526559929,10,0.5266877763279965
+pu04,Daphnia Acute Aquatic Toxicity,trials,repeated,49,0.0433274686954327,10,0.3032922808680289
+pu04,Daphnia Acute Aquatic Toxicity,trials,stack,49,0.17448524444612445,10,0.6626814823539462
+pu04,Daphnia Acute Aquatic Toxicity,trials,scaled,38,0.16567037058848655,10,0.6626814823539462
+pu04,Daphnia Acute Aquatic Toxicity,time,single,49,2.996636634833294e-06,10,2.6969729713499646e-05
+pu04,Daphnia Acute Aquatic Toxicity,time,fast,49,0.9371492513747022,10,0.9371492513747022
+pu04,Daphnia Acute Aquatic Toxicity,time,repeated,49,0.0068904398259697075,10,0.05512351860775766
+pu04,Daphnia Acute Aquatic Toxicity,time,stack,49,0.07482972546587519,10,0.4489783527952511
+pu04,Daphnia Acute Aquatic Toxicity,time,scaled,38,0.3069165013221209,10,0.6626814823539462
+pu05,New Taipei Property Transaction Price,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pu05,New Taipei Property Transaction Price,trials,fast,49,0.10752609014286207,10,0.5376304507143104
+pu05,New Taipei Property Transaction Price,trials,repeated,49,0.059132851821590254,10,0.4139299627511318
+pu05,New Taipei Property Transaction Price,trials,stack,49,0.21210233030761216,10,0.6626814823539462
+pu05,New Taipei Property Transaction Price,trials,scaled,38,0.16567037058848655,10,0.6626814823539462
+pu05,New Taipei Property Transaction Price,time,single,49,1.2388477621527727e-06,10,1.1149629859374954e-05
+pu05,New Taipei Property Transaction Price,time,fast,49,0.9764103604406955,10,0.9764103604406955
+pu05,New Taipei Property Transaction Price,time,repeated,49,0.007341237628562425,10,0.0587299010284994
+pu05,New Taipei Property Transaction Price,time,stack,49,0.08531289735078573,10,0.5118773841047144
+pu05,New Taipei Property Transaction Price,time,scaled,38,0.3069165013221209,10,0.6626814823539462
+pu06,German HCV Donor and Patient Stage,trials,single,49,4.517843876783445e-10,10,4.517843876783445e-09
+pu06,German HCV Donor and Patient Stage,trials,fast,49,0.11430400450455025,10,0.6720539228452296
+pu06,German HCV Donor and Patient Stage,trials,repeated,49,0.02218359414173567,10,0.15528515899214967
+pu06,German HCV Donor and Patient Stage,trials,stack,49,0.24285068376930496,10,0.7285520513079149
+pu06,German HCV Donor and Patient Stage,trials,scaled,37,0.1365538428653963,10,0.6720539228452296
+pu06,German HCV Donor and Patient Stage,time,single,49,3.8210072403899176e-06,10,3.438906516350926e-05
+pu06,German HCV Donor and Patient Stage,time,fast,49,0.7977041252178729,10,0.7977041252178729
+pu06,German HCV Donor and Patient Stage,time,repeated,49,0.006464182108839367,10,0.051713456870714936
+pu06,German HCV Donor and Patient Stage,time,stack,49,0.1120089871408716,10,0.6720539228452296
+pu06,German HCV Donor and Patient Stage,time,scaled,37,0.25485911533178296,10,0.7285520513079149
+pu07,Indoor Wi-Fi Room Localization,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pu07,Indoor Wi-Fi Room Localization,trials,fast,49,0.12632769285416856,10,0.728443318578087
+pu07,Indoor Wi-Fi Room Localization,trials,repeated,49,0.03461375450490376,10,0.24229628153432634
+pu07,Indoor Wi-Fi Room Localization,trials,stack,49,0.26784171820396807,10,0.728443318578087
+pu07,Indoor Wi-Fi Room Localization,trials,scaled,37,0.15341849501419347,10,0.728443318578087
+pu07,Indoor Wi-Fi Room Localization,time,single,49,3.1855434379224334e-06,10,2.86698909413019e-05
+pu07,Indoor Wi-Fi Room Localization,time,fast,49,0.8359996951418118,10,0.8359996951418118
+pu07,Indoor Wi-Fi Room Localization,time,repeated,49,0.007817749868571866,10,0.06254199894857493
+pu07,Indoor Wi-Fi Room Localization,time,stack,49,0.1214072197630145,10,0.728443318578087
+pu07,Indoor Wi-Fi Room Localization,time,scaled,37,0.2363829233654542,10,0.728443318578087
+pu08,ACTG 175 Recorded Trial Endpoint,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pu08,ACTG 175 Recorded Trial Endpoint,trials,fast,49,0.11430400450455025,10,0.457216018018201
+pu08,ACTG 175 Recorded Trial Endpoint,trials,repeated,49,0.06052525442842466,10,0.36315152657054794
+pu08,ACTG 175 Recorded Trial Endpoint,trials,stack,49,0.1238487458462707,10,0.457216018018201
+pu08,ACTG 175 Recorded Trial Endpoint,trials,scaled,37,0.08837102910911199,10,0.44185514554555994
+pu08,ACTG 175 Recorded Trial Endpoint,time,single,49,3.8210072403899176e-06,10,3.438906516350926e-05
+pu08,ACTG 175 Recorded Trial Endpoint,time,fast,49,0.7977041252178729,10,0.7977041252178729
+pu08,ACTG 175 Recorded Trial Endpoint,time,repeated,49,0.007112698788073857,10,0.056901590304590854
+pu08,ACTG 175 Recorded Trial Endpoint,time,stack,49,0.04711360073893189,10,0.32979520517252325
+pu08,ACTG 175 Recorded Trial Endpoint,time,scaled,37,0.18656851025298238,10,0.457216018018201
+pu09,Debrecen Messidor Retinal Grading,trials,single,49,5.042224415774399e-10,10,5.042224415774399e-09
+pu09,Debrecen Messidor Retinal Grading,trials,fast,49,0.045987660116551865,10,0.31418826059760363
+pu09,Debrecen Messidor Retinal Grading,trials,repeated,49,0.06339162722476807,10,0.3169581361238404
+pu09,Debrecen Messidor Retinal Grading,trials,stack,49,0.11900279962885918,10,0.35700839888657754
+pu09,Debrecen Messidor Retinal Grading,trials,scaled,37,0.08274610359512735,10,0.3309844143805094
+pu09,Debrecen Messidor Retinal Grading,time,single,49,3.183578662913078e-07,10,2.86522079662177e-06
+pu09,Debrecen Messidor Retinal Grading,time,fast,49,0.8669180465036916,10,0.8669180465036916
+pu09,Debrecen Messidor Retinal Grading,time,repeated,49,0.007817749868571866,10,0.06254199894857493
+pu09,Debrecen Messidor Retinal Grading,time,stack,49,0.04488403722822909,10,0.31418826059760363
+pu09,Debrecen Messidor Retinal Grading,time,scaled,37,0.1766113883786602,10,0.35700839888657754
