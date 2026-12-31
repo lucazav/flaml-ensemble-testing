@@ -94,3 +94,32 @@ def test_timing_miss_excludes_superiority():
     summaries = analysis.compare(pairs)
     miss = [r for r in summaries if r["coverage"] < 1 and r["holm_p"] is not None]
     assert len(miss) == 1 and miss[0]["tasks"] == 11 and not miss[0]["superiority"]
+
+
+def test_seal_binds_allocation_to_clocks(tmp_path, monkeypatch):
+    import json
+
+    from benchmarks.confirm.panel import sha
+
+    records, manifest = clocks()
+    lock = tmp_path / "lock.json"
+    lock.write_text(json.dumps({"manifest": manifest}))
+    storage = tmp_path / sha(lock)
+    storage.mkdir()
+    monkeypatch.setattr(runner, "LOCK", lock)
+    monkeypatch.setattr(runner, "PROBES", tmp_path / "raw.gz")
+    monkeypatch.setattr(runner, "SCHEDULE", tmp_path / "plan.json")
+    monkeypatch.setattr(runner, "STORAGE", storage)
+    for job, row in records.items():
+        runner.path_for(job).write_text(json.dumps(row | {"version": storage.name}))
+    runner.seal()
+    plans, measured = runner.audit()
+    assert len(measured) == 18 and {k for _, k in runner.selected(plans)} == records.keys()
+    obj = runner.read(runner.SCHEDULE)
+    obj["plans"]["d"]["fast"]["trials"][0] = 14
+    runner.SCHEDULE.write_text(json.dumps(obj))
+    with pytest.raises(ValueError, match="replay"):
+        runner.audit()
+    runner.PROBES.write_bytes(b"edited")
+    with pytest.raises(ValueError, match="changed"):
+        runner.audit()

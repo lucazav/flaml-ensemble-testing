@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "kind": "multiclass",
+      "name": "Midwest survey census region",
+      "origin": "fivethirtyeight/midwest-region-survey",
+      "dataset_id": 42532,
+      "target": "Location_(Census_Region)",
+      "url": "https://www.openml.org/d/42532",
+      "data_url": "https://openml.org/data/v1/download/21854494/Midwest_Survey_nominal.arff",
+      "data_sha256": "669ea22e91f3acbe5584894e7c0a5c4609fc6a49e6252d4f56df07c2f4427cb7",
+      "source_rows": 2778,
+      "rows": 2494,
+      "exclude": [
+        "In_your_own_words,_what_would_you_call_the_part_of_?",
+        "ZIP_Code"
+      ],
+      "notes": "Predict the respondent’s reported census region from demographics and perceptions of which states count as Midwestern. Remove the geographic identifier and the free-text description of the respondent’s location. Retain all 2,494 respondents with a reported census region.",
+      "drop_missing_target": true,
+      "origin_reference": "https://github.com/fivethirtyeight/data/tree/master/region-survey"
+    },
+    {
+      "kind": "multiclass",
+      "name": "Tech workplace remote-work frequency",
+      "origin": "osmi/mental-health-in-tech-2016",
+      "dataset_id": 46720,
+      "target": "remote_work",
+      "url": "https://www.openml.org/d/46720",
+      "data_url": "https://openml.org/data/v1/download/22121420/OSMI_Mental_Health_in_Tech_Survey.arff",
+      "data_sha256": "1738abb8993a0cb978292ba332d152878c9fd1e4d5221ad61dedb9ed36527bb9",
+      "source_rows": 1433,
+      "rows": 1433,
+      "exclude": [
+        "reason_physical_interview",
+        "reason_mental_interview",
+        "diagnosed_condition",
+        "suspected_condition",
+        "professional_diagnosis_details",
+        "gender",
+        "work_position",
+        "age",
+        "country_live",
+        "state_live",
+        "country_work",
+        "state_work",
+        "family_mental_history",
+        "past_mental_disorder",
+        "current_mental_disorder",
+        "professional_diagnosis",
+        "sought_treatment",
+        "work_interfere_treated",
+        "work_interfere_untreated",
+        "reveal_mental_clients",
+        "negative_impact_client",
+        "reveal_mental_coworkers",
+        "negative_impact_coworker",
+        "productivity_affected_mental",
+        "worktime_affected_percent"
+      ],
+      "notes": "Predict reported never, sometimes or always working remotely in the 2016 Open Sourcing Mental Illness survey. Use employment setting and policy responses. Exclude work and home locations, free-text responses, job titles, age, gender and personal diagnosis or treatment fields.",
+      "origin_reference": "https://www.kaggle.com/datasets/osmi/mental-health-in-tech-2016",
+      "task_id": 363428,
+      "splits_url": "https://openml.org/api_splits/get/363428/Task_363428_splits.arff",
+      "splits_sha256": "38df5bbf5b337b2675e45be87648f02eafef25725f22f249b328754ef93600f8"
+    },
+    {
+      "kind": "multiclass",
+      "name": "Baseball Hall of Fame election route",
+      "origin": "cochran/baseball-hall-of-fame-career-statistics",
+      "dataset_id": 454,
+      "target": "Hall_of_Fame",
+      "url": "https://www.openml.org/d/454",
+      "data_url": "https://openml.org/data/v1/download/52566/analcatdata_halloffame.arff",
+      "data_sha256": "afc3bb25fa7af3cd89f1538f632ac56d302ff882312a0b3f42579f4915ba5fa9",
+      "source_rows": 1340,
+      "rows": 1340,
+      "exclude": [
+        "Player"
+      ],
+      "notes": "One row per player from Cochran’s historical career table. Classify no induction, election by the Baseball Writers Association of America, or selection by the Old Timers or Veterans Committee. Use career statistics recorded independently of the election route. Remove the player name.",
+      "origin_reference": "https://search.r-project.org/CRAN/refmans/UsingR/html/hall.fame.html",
+      "task_id": 3546,
+      "splits_url": "https://openml.org/api_splits/get/3546/Task_3546_splits.arff",
+      "splits_sha256": "77975bd18a06162140805a79c4f92cdd54cd580d940a4bdc4c4c5f69f53758d2"
+    },
+    {
+      "kind": "multiclass",
+      "name": "E. coli protein localization",
+      "origin": "nakai-kanehisa/ecoli-protein-localization",
+      "dataset_id": 40671,
+      "target": "class",
+      "url": "https://www.openml.org/d/40671",
+      "data_url": "https://openml.org/data/v1/download/4965246/ecoli.arff",
+      "data_sha256": "62786d877a8be3e37074bb7ebe9f016b7ab50be740cf3e1a41941df1cd6b270d",
+      "source_rows": 327,
+      "rows": 327,
+      "exclude": [],
+      "notes": "Use the published five-class PMLB snapshot of experimentally annotated E. coli protein locations. The snapshot contains one feature vector per protein and omits the three rare locations present in the original UCI table. This bacterial collection is distinct from the separate yeast corpus.",
+      "origin_reference": "https://archive.ics.uci.edu/dataset/39/ecoli",
+      "task_id": 146198,
+      "splits_url": "https://openml.org/api_splits/get/146198/Task_146198_splits.arff",
+      "splits_sha256": "0b1a49724423452cb808941bcc96b9814148af664fcc493575ab126959c63fb0"
+    },
+    {
+      "kind": "binary",
+      "name": "Printing-cylinder banding",
+      "origin": "uci/cylinder-bands",
+      "dataset_id": 6332,
+      "target": "band_type",
+      "url": "https://www.openml.org/d/6332",
+      "data_url": "https://openml.org/data/v1/download/1854224/cylinder-bands.arff",
+      "data_sha256": "6e792f09b2d59d0500a2ba9a5975b31b5eef9534b98f5bf87ab8047452e4c45e",
+      "source_rows": 540,
+      "rows": 429,
+      "exclude": [
+        "timestamp",
+        "cylinder_number",
+        "customer",
+        "job_number",
+        "press",
+        "unit_number",
+        "ink_color",
+        "cylinder_division"
+      ],
+      "notes": "Predict banding from printing conditions. Retain the earliest documented run per physical cylinder using the recorded date and source row order for same-date ties. Drop the cylinder, customer, job and equipment identifiers, timestamp and constant columns. Use the standard study split because the published OpenML split indexes the unfiltered runs.",
+      "first_per_unit": [
+        "cylinder_number",
+        "timestamp"
+      ],
+      "origin_reference": "https://archive.ics.uci.edu/dataset/32/cylinder+bands"
+    },
+    {
+      "kind": "binary",
+      "name": "Houston-area eight-hour ozone exceedance",
+      "origin": "uci/ozone-level-detection",
+      "dataset_id": 1487,
+      "target": "Class",
+      "url": "https://www.openml.org/d/1487",
+      "data_url": "https://openml.org/data/v1/download/1592279/ozone-level-8hr.arff",
+      "data_sha256": "2d5cd15a541f72a46ececf2332e611944752cce78a79d1a3311bec8fbb51d10e",
+      "source_rows": 2534,
+      "rows": 2534,
+      "exclude": [],
+      "notes": "Classify measured eight-hour ozone exceedance days in 1998–2004 using the published 72 weather covariates. These consist of wind, temperature, humidity, pressure and precipitation measurements. The published folds mix dates, so this measures classification of held-out days within the collection and does not evaluate future-year forecasting.",
+      "origin_reference": "https://archive.ics.uci.edu/dataset/172/ozone+level+detection",
+      "task_id": 9978,
+      "splits_url": "https://openml.org/api_splits/get/9978/Task_9978_splits.arff",
+      "splits_sha256": "ede9566be8de4adcd46935655c47a7724fb067b6a526c730dbd8d0e85d23752e"
+    }
+  ],
+  "rejected": [
+    {
+      "dataset_id": 47588,
+      "name": "Marketing income",
+      "reason": "Exact predictor matches in 21.6% of test rows under the standard split."
+    },
+    {
+      "dataset_id": 46584,
+      "name": "Assam entrance examination",
+      "reason": "Exact predictor matches in 32.6% of test rows after excluding time, which is not an original UCI predictor."
+    },
+    {
+      "dataset_id": 475,
+      "name": "German General Social Survey",
+      "reason": "The source tabulates grouped counts, rather than one observation per respondent."
+    },
+    {
+      "dataset_id": 45557,
+      "name": "Mammographic mass severity",
+      "reason": "Coarsely coded predictors create excessive train–test overlap."
+    }
+  ]
+}
