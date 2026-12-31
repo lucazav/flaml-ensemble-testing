@@ -178,7 +178,7 @@ The study also tested equal numbers of trials. At 15, 30 and 60 trials the vote 
 
 See the [independent report](results/independent/REPORT.md), [dataset inventory](results/independent/SOURCES.md) and [per-dataset scores](results/independent/tasks.csv). In the [offline comparison tool](results/independent/explore.html), choose A for the single model, B for native stacking and C for Caruana voting with FLAML's usual starting configurations.
 
-A [follow-up study](results/specialists/REPORT.md) gave native stacking and voting the same three or six starting configurations and also compared both with their ordinary starts. It reused the 60 datasets to develop changes to the vote, then tested the choices on nine new datasets with 10,000 to 30,000 rows. Three-fold validation often helped when the number of trials was fixed. When training time was fixed, the original vote could evaluate more configurations and remained competitive. The new tests did not establish that the combined method was superior to stacking. You can [compare each method and dataset offline](results/specialists/explore.html). The experimental changes are confined to the benchmark code.
+A [follow-up study](results/specialists/REPORT.md) gave native stacking and voting the same three or six starting configurations and also compared both with their ordinary starts. It reused the 60 datasets to develop changes to the vote, then tested the choices on nine new datasets with 10,000 to 30,000 rows. Three-fold validation often helped when the number of trials was fixed. When training time was fixed, the original vote could evaluate more configurations and remained competitive. The new tests did not establish that the combined method was superior to stacking. You can [compare each method and dataset offline](results/specialists/explore.html). The variants evaluated in that study remain in the benchmark code.
 
 ## Which configurations should FLAML try first?
 
@@ -394,12 +394,31 @@ In this example we start with standard CFO. We switch to three starts if the com
 
 The 1% threshold illustrates a preference for leaving CFO more freedom when accuracy is similar. In a project with a firm deadline, first exclude options that take too long. Repeat the comparison with several seeds and representative data splits before adopting a small improvement. Keep the final test sample separate throughout that process.
 
+## Can we improve the vote or reduce its cost?
+
+The package now offers [eight optional changes](docs/ensemble-options.md). The simplest one speeds up the step that assigns votes to models. For example, use the following configuration with the same training settings as above.
+
+```python
+from flaml_ensemble import CaruanaAutoML, EnsembleOptions
+
+model = CaruanaAutoML(options=EnsembleOptions(accelerated=True))
+```
+
+The accelerated selector chose exactly the same models, in the same order and with the same weights, across 1,242 previously recorded sets of trial predictions. In those measurements the selection step ran about 8.7 times as fast. Searching for models and training them again still takes time. In a separate six-dataset pilot the total time for the 18 complete fits fell from 9.62 seconds to 8.13 seconds.
+
+Other options change what the vote learns. For example, the search can favor a model that corrects mistakes made by the current vote. We can also repeat the selection on different samples of the validation rows and average the resulting weights. This second approach improved two of the six tasks and tied on the other four under our practical thresholds. It increased total training time by 84% compared with the original vote. A cost policy can prefer a smaller vote when the difference in validation quality is acceptable.
+
+The choice of stacking configuration mattered. The standard stack emitted a convergence warning in nine of twelve classification runs. In a separate check, we standardized the inputs of its final logistic regression and allowed more iterations. The warnings disappeared. Across four classification datasets, the bootstrap vote went from four wins against the standard stack to one win, one tie and two losses against this adjusted stack.
+
+All these options are off by default. The [pilot results](results/improvements/REPORT.md) show which datasets benefited, which lost accuracy and how the votes compared with stacking. These datasets were already known to us. We held the number of trials constant and measured the time taken by each method. A separate comparison with a common time limit on new datasets is needed before recommending a different default.
+
 ## Technical reference
 
 The [adapter](flaml_ensemble/automl.py) records predictions while FLAML is training. A saved single model alone lacks the other trial predictions needed to reconstruct a vote. The extension supports dense tables supplied as pandas data frames or NumPy arrays with one target value per row. It trains locally, one trial at a time.
 
 | Option | Meaning |
 | --- | --- |
+| `options` | Pass [`EnsembleOptions`](docs/ensemble-options.md) to enable specific changes. Omit it for the original search and vote. |
 | `portfolio` | Set this on `CaruanaAutoML`. Omit it or use `None` for standard CFO. Use `"cost-three"` or `"cost-six"` for prepared starts. |
 | `eval_method="holdout"` | Keep one internal validation sample. Use `split_ratio` to set its fraction. |
 | `eval_method="cv"` | Rotate the validation sample through several folds. `n_splits` sets their number. This gives validation predictions for more records and requires more training. |
