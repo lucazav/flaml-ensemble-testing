@@ -500,7 +500,7 @@ The table reports wins, practical ties and losses for the adaptive vote. Each da
 
 **I would still try accelerated Caruana first when training time is limited.** The adaptive method improved on the best single model under both budgets. At matched time, it also improved on repeating validation for every trial, although this finding was sensitive to the mix of datasets. Its advantage over native stacking on the earlier 105 problems remained uncertain on these new data. The two forms of stacking and the ordinary accelerated vote remain useful alternatives.
 
-The [independent study report](results/prospective/REPORT.md) explains the uncertainty, the behavior on each problem type and the implications for FLAML. The [full tables](results/prospective/TABLES.md) and [offline explorer](results/prospective/explore.html) let you compare any eligible pair. The adaptive procedure remains available in the benchmark code.
+The [independent study report](results/prospective/REPORT.md) explains the uncertainty, the behavior on each problem type and the implications for FLAML. The [full tables](results/prospective/TABLES.md) and [offline explorer](results/prospective/explore.html) let you compare any eligible pair. The adaptive procedure remains available in the benchmark code. The FLAML pull request adds the accelerated weighted vote and includes a guide to choosing between voting, stacking and the single search winner. [FLAML PR #1831](https://github.com/microsoft/FLAML/pull/1831)
 
 ## Technical reference
 
