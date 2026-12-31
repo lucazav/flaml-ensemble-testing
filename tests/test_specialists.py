@@ -155,3 +155,62 @@ def test_combination_preserves_the_reference_weighted_vote_order():
     )
     combination = selection.Combination(np.arange(4), np.ones(4), weights[None], order=order)
     np.testing.assert_array_equal(combination.predict(predictions, x), ref.predict_proba(x))
+
+
+def test_decision_uses_fixed_trials_only():
+    rows = []
+    for metric in report.KINDS:
+        for size in report.STARTS:
+            for regime in ("trials", "time"):
+                for arm in "BCDEFG":
+                    better = arm in ("CF" if regime == "trials" else "DEG")
+                    baseline = 0.6
+                    change = 0.02 if metric == "roc_auc" else -0.02
+                    rows.append(
+                        {
+                            "metric": metric,
+                            "size": size,
+                            "regime": regime,
+                            "key": metric,
+                            "arm": arm,
+                            "score": baseline + change if better else baseline,
+                        }
+                    )
+    assert report.choose(pd.DataFrame(rows))["recipe"] == {
+        "binary": "CF",
+        "multiclass": "CF",
+        "regression": "C",
+    }
+
+
+def test_case_sensitivity_keeps_all_seeds_and_paired_folds():
+    from benchmarks.specialists.tables import case_sensitivity
+
+    rows = []
+    for key in ["one", "two"]:
+        for fold, seed in report.CASES:
+            for arm in "AH":
+                missing = arm == "H" and seed == 42 and (key == "two" or fold == 0)
+                rows.append(
+                    {
+                        "metric": "roc_auc",
+                        "key": key,
+                        "arm": arm,
+                        "regime": "time",
+                        "size": 3,
+                        "fold": fold,
+                        "seed": seed,
+                        "score": 0.8 if arm == "H" else 0.6,
+                        "seconds": 2.0 if missing else 1.0,
+                    }
+                )
+    assert case_sensitivity(pd.DataFrame(rows), 3) == (9, 12, 1, "1/0/0")
+
+
+def test_offline_page_escapes_data_and_does_not_fetch_dependencies():
+    from benchmarks.specialists.explore import render
+
+    html = render({"dev": {"example": "</script><script>unexpected()"}})
+    assert "</script><script>unexpected()" not in html
+    assert "__RESULTS__" not in html
+    assert "<script src=" not in html

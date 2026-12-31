@@ -178,6 +178,8 @@ The study also tested equal numbers of trials. At 15, 30 and 60 trials the vote 
 
 See the [independent report](results/independent/REPORT.md), [dataset inventory](results/independent/SOURCES.md) and [per-dataset scores](results/independent/tasks.csv). In the [offline comparison tool](results/independent/explore.html), choose A for the single model, B for native stacking and C for Caruana voting with FLAML's usual starting configurations.
 
+A [follow-up study](results/specialists/REPORT.md) gave native stacking and voting the same three or six starting configurations and also compared both with their ordinary starts. It reused the 60 datasets to develop changes to the vote, then tested the choices on nine new datasets with 10,000 to 30,000 rows. Three-fold validation often helped when the number of trials was fixed. When training time was fixed, the original vote could evaluate more configurations and remained competitive. The new tests did not establish that the combined method was superior to stacking. You can [compare each method and dataset offline](results/specialists/explore.html). The experimental changes are confined to the benchmark code.
+
 ## Which configurations should FLAML try first?
 
 Imagine the claims team can afford to train 15 candidate models before tomorrow's forecast. It could let FLAML choose all 15 configurations. It could also use the first few trials to try settings that worked well at a modest training cost on earlier problems. The choice matters most when there is little time for the search to recover from an unhelpful start.

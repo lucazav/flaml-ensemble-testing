@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLAML ensemble study · Paired results</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--text:#182b3a;--sub:#475e70;--border:#d2dfdf;--win:#086858;--loss:#a53824;--tie:#546679}
+body{margin:0;background:#f4f6f5;color:var(--text);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1210px,95vw);margin:38px auto}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.15;letter-spacing:-.04em;margin:8px 0}
+p{max-width:90ch;color:var(--sub);margin:.65em 0}
+header{margin-bottom:22px}
+header b, label, .small{font-size:12px;letter-spacing:.055em;text-transform:uppercase;font-weight:650;color:var(--sub)}
+header b{color:var(--win)}
+form,.panel{background:white;border:1px solid var(--border);border-radius:12px}
+form{padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+label{display:flex;flex-direction:column;gap:6px}
+select{font:500 15px system-ui;color:var(--text);background:white;padding:10px 6px;border-radius:6px;border:1px solid #aebebe;min-width:0}
+.panel{margin-top:20px;overflow:hidden}
+.summary{padding:20px 20px 12px}
+#counts{font-size:clamp(19px,3vw,26px);font-weight:680;letter-spacing:-.02em}
+#bar{display:flex;height:12px;gap:2px;overflow:hidden;border-radius:4px;margin:12px 0}
+#bar span{min-width:0;transition:flex-grow .15s}
+.win{color:var(--win)}.loss{color:var(--loss)}.tie{color:var(--tie)}
+#bar .win{background:#118875}#bar .tie{background:#adbec9}#bar .loss{background:#c9543b}
+#timing{margin-top:7px}
+.scroll{overflow:auto;max-height:68vh}
+table{width:100%;border-collapse:separate;border-spacing:0;font:14px/1.45 system-ui;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-top:1px solid #e1e9e9;padding:12px 14px;white-space:nowrap}
+th{font-size:13px;font-weight:650;position:sticky;top:0;background:#eff4f4;color:#344b5a}
+td:first-child,th:first-child{text-align:left}
+td:first-child{min-width:200px;max-width:265px;white-space:normal}
+tbody tr:hover{background:#f6faf9}
+td b{display:block;font-weight:650}small{color:var(--sub)}
+a{color:#145c70;text-decoration-thickness:1px;text-underline-offset:2px}
+footer{padding:10px 4px}summary{cursor:pointer;font-weight:600}details{margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b>FLAML 3.1.0 &nbsp; / &nbsp; Ensemble study</b>
+<h1>Which method worked better?</h1>
+<p>Compare two methods on the same test rows. Both start with the same configurations. Each dataset counts once, regardless of its size. Select its name to visit the source.</p>
+</header>
+<form id="filters">
+<label>Dataset collection<select id="panel"><option value="large">9 new, larger datasets</option><option value="dev">60 development datasets</option></select></label>
+<label>Training budget<select id="regime"><option value="time">Matched training time</option><option value="trials">15 trials</option></select></label>
+<label>Initialization<select id="size"><option value="0">Standard CFO</option><option value="3">Three starts</option><option value="6">Six starts</option></select></label>
+<label>Task<select id="metric"><option value="all">All eligible tasks</option><option value="roc_auc">Binary classification</option><option value="log_loss">Multiclass classification</option><option value="rmse">Regression</option></select></label>
+<label>Candidate<select id="left"></select></label>
+<label>Reference<select id="right"></select></label>
+<label>Test score<select id="seed"><option value="0">Mean over all three seeds</option><option value="1">Seed 42</option><option value="2">Seed 137</option><option value="3">Seed 2026</option></select></label>
+<label>Order<select id="sort"><option value="task">Task and dataset</option><option value="gain">Largest benefit first</option><option value="loss">Largest loss first</option><option value="rows">Largest dataset first</option></select></label>
+</form>
+<section class="panel">
+<div class="summary" aria-live="polite">
+<div id="context" class="small"></div><div id="counts"></div>
+<div id="bar" aria-hidden="true"><span class="win"></span><span class="tie"></span><span class="loss"></span></div>
+<p id="timing"></p>
+</div>
+<div class="scroll">
+<table><thead><tr><th>Dataset and target</th><th>Rows</th><th>Metric</th><th id="leftScore">Candidate</th><th id="rightScore">Reference</th><th>Candidate gain</th><th>Result</th><th>Trials¹</th><th>Seconds¹</th></tr></thead><tbody id="results"></tbody></table>
+</div>
+</section>
+<footer>
+<p>¹ Candidate / reference. Trial counts are medians. Seconds are total training costs over both folds and all seeds, even when showing one seed's scores. Each seed uses the same two outer test folds.</p>
+<p>A win requires an AUC increase above 0.001 or a reduction in log loss or root mean squared error (RMSE) above 1%. Losses use the opposite thresholds. Small changes count as ties. The ordering by benefit uses multiples of the corresponding threshold.</p>
+<details><summary>How to interpret this comparison</summary>
+<p>Each trial evaluates a new configuration. A three-fold trial fits three models. The time comparison uses measured training stages and the cost of the corresponding native stack at 15 trials. A measured match over six cases can include individual overruns. Different starting conditions have different time allowances.</p>
+<p>A is native stacking. B is Caruana voting on an internal holdout. C uses three-fold validation. D uses the same mix of regional specialists everywhere. E varies their weights by region. F offers calibrated probabilities for classification. G adjusts the weights continuously. H always uses three-fold validation, adding calibration for multiclass problems and static specialists for regression.</p>
+<p>H was selected using the 60 development datasets. Only the three matched-time H versus A comparisons on all nine new datasets were designated for statistical confirmation. Other views are exploratory. Calibration excludes regression.</p>
+</details>
+</footer>
+</main>
+<script>
+const data=__RESULTS__;
+const byId=id=>document.getElementById(id);
+const value=id=>byId(id).value;
+const pretty={roc_auc:'ROC AUC',log_loss:'Log loss',rmse:'RMSE'};
+const fraction=n=>(100*n).toFixed(2)+'%';
+const signed=(n,roc)=>(n>0?'+':'')+(roc?n.toFixed(5):fraction(n));
+function comparisons(panel,block,metric,left,right,seed){
+  const out=[];
+  for(const [key,d] of Object.entries(data.panels[panel])){
+    const a=d.values[block][left], b=d.values[block][right];
+    if(!a||!b||(metric!=='all' && d.metric!==metric)) continue;
+    const roc=d.metric==='roc_auc', margin=roc?.001:.01;
+    const gain=roc?a[seed]-b[seed]:b[seed]?(b[seed]-a[seed])/b[seed]:(a[seed]?-Infinity:0);
+    const result=gain>margin+1e-14?0:gain< -margin-1e-14?2:1;
+    out.push({key,d,a,b,result,units:gain/margin,change:Number.isFinite(gain)?signed(gain,roc):'Zero reference'});
+  }
+  return out;
+}
+function render(){
+  const left=value('left'),right=value('right'),seed=Number(value('seed'));
+  const time=value('regime')==='time';
+  const items=comparisons(value('panel'),value('regime')+value('size'),value('metric'),left,right,seed);
+  const orders={gain:(a,b)=>b.units-a.units,loss:(a,b)=>a.units-b.units,rows:(a,b)=>b.d.rows-a.d.rows,task:(a,b)=>a.key.localeCompare(b.key)};
+  items.sort(orders[value('sort')]);
+  const counts=[0,0,0],labels=['Win','Tie','Loss'],colors=['win','tie','loss'];
+  let totalA=0,totalB=0,matched=0;
+  const tbody=byId('results');
+  tbody.replaceChildren();
+  byId('leftScore').textContent=left+' score';
+  byId('rightScore').textContent=right+' score';
+  for(const {d,a,b,result,change} of items){
+    counts[result]++;totalA+=a[4];totalB+=b[4];
+    if(Math.max(a[4]/b[4],b[4]/a[4])<=1.05)matched++;
+    const tr=tbody.insertRow(), name=tr.insertCell(), link=document.createElement('a');
+    link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=d.name;
+    const target=document.createElement('small');target.textContent='Predict '+d.target;
+    name.append(link,document.createElement('br'),target);
+    for(const text of [d.rows.toLocaleString('en-US'),pretty[d.metric],a[seed].toFixed(6),b[seed].toFixed(6),change])tr.insertCell().textContent=text;
+    const badge=document.createElement('b');badge.className=colors[result];badge.textContent=labels[result];tr.insertCell().append(badge);
+    tr.insertCell().textContent=a[5]+' / '+b[5];
+    tr.insertCell().textContent=a[4].toFixed(2)+' / '+b[4].toFixed(2);
+  }
+  byId('context').textContent=data.labels[left]+' vs '+data.labels[right]+'  ·  '+items.length+' datasets';
+  byId('counts').textContent=items.length?counts[0]+' wins   /   '+counts[1]+' ties   /   '+counts[2]+' losses':'Calibration applies to classification only.';
+  [...byId('bar').children].forEach((el,i)=>{el.style.flex=counts[i]+' 0 0';el.hidden=counts[i]===0;});
+  let note='';
+  if(items.length){
+    note='The candidate used '+(totalA/totalB).toFixed(3)+'× the training time of the reference. ';
+    if(time)note+=matched+' of '+items.length+' datasets were within 5%. The pooled gap was '+fraction(Math.max(totalA/totalB,totalB/totalA)-1)+'.';
+    else note+='Both received 15 trials. Training costs can differ.';
+    if(left==='F'||right==='F')note+=' Regression is excluded.';
+    if(left===right)note='Choose two different methods to compare performance.';
+  }
+  byId('timing').textContent=note;
+}
+for(const id of ['left','right']){
+  for(const [code,label] of Object.entries(data.labels))byId(id).add(new Option(label,code));
+}
+byId('left').value='H';byId('right').value='A';
+byId('filters').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>

@@ -13,9 +13,11 @@ export NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONHASHSEED=0
 python -m pytest -q tests/test_specialists.py
 python -m benchmarks.specialists.report dev
 python -m benchmarks.specialists.report large
+python -m benchmarks.specialists.tables
+python -m benchmarks.specialists.explore
 ```
 
-These two report commands use the compressed observations and the earlier 15-trial control archive. They check the locked file hashes, data and split identities, paired starts, budgets, cost totals, recipe, trial counts and completeness. The development command recomputes which recipe qualifies. Neither command fits models or needs a network connection.
+These two report commands use the compressed observations and the earlier 15-trial control archive. They check the locked file hashes, data and split identities, paired starts, budgets, cost totals, recipe, trial counts and completeness. The development command recomputes which recipe qualifies. The final two commands rebuild the [detailed tables](../../results/specialists/TABLES.md) and [offline explorer](../../results/specialists/explore.html). These inspection steps work without model fitting or network access.
 
 ## Train from scratch
 
@@ -34,6 +36,8 @@ python -m benchmarks.specialists.collect large
 python -m benchmarks.specialists.replay large base
 python -m benchmarks.specialists.replay large combined
 python -m benchmarks.specialists.report large
+python -m benchmarks.specialists.tables
+python -m benchmarks.specialists.explore
 ```
 
 The first command using Python downloads the [nine sources](sources.json), checks byte hashes, constructs the partitions and checks for prior use. The development collector verifies its inputs against the earlier [60 tasks](../../results/independent/SOURCES.md). Public hosts can change or withdraw data. A checksum mismatch is a reason to stop and recover the original source. No raw third-party data or trained models are distributed here.

@@ -36,7 +36,7 @@ def case_sensitivity(obs, size):
     by = ["key", "seed", "fold", "metric"]
     a = time[time.arm == "A"].set_index(by)
     h = time[time.arm == "H"].set_index(by)
-    both = h[["seconds", "score"]].join(a[["seconds", "score"]], lsuffix="_h", rsuffix="_a")
+    both = h[["seconds", "score"]].add_suffix("_h").join(a[["seconds", "score"]].add_suffix("_a"))
     ok = both[(both.seconds_h / both.seconds_a).between(1 / 1.05, 1.05)]
     seeds = ok.groupby(["key", "metric", "seed"]).mean()
     tasks = seeds.groupby(["key", "metric"]).mean()[seeds.groupby(["key", "metric"]).size() == 3]
