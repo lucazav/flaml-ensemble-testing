@@ -85,6 +85,14 @@ With an internal validation split and the default `retrain_full=True`, FLAML pas
 
 If the choice of final estimator matters, specify it explicitly. After fitting, inspect `automl.model.final_estimator_` on a fitted stack to see what actually ran. The [12 structural checks](verify_stacking.py), [implementation notes](comparison.md#why-the-final-estimator-can-change) and [FLAML issue #1786](https://github.com/microsoft/FLAML/issues/1786) document this behavior.
 
+### What changes in stacking with standardized logistic regression?
+
+In our classification benchmarks, the native stack and the standardized stack both use logistic regression to turn the base learners' predictions into class probabilities. The native stack leaves the choice of final estimator to FLAML. The internal holdout and full-refit settings in these runs led to scikit-learn's default logistic regression, with a limit of 100 solver iterations. See the preceding explanation of why FLAML can choose a different final estimator with other fit settings.
+
+You can configure the standardized stack directly in FLAML 3.1.0. The standardized stack supplies `make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))` as `ensemble["final_estimator"]`. The scaler centers and rescales every numerical column that reaches the final estimator. For example, a probability between 0 and 1 can sit next to a spending amount in thousands of dollars when `passthrough=True`. Standardizing those columns gives the solver inputs with comparable variation. If FLAML fits the stack using predictions alone, only those columns get scaled. The scaler learns its statistics during fitting and uses the same values at prediction time. The base learners are trained as usual.
+
+The limit of 2,000 gives the solver more room to fit the final logistic regression. These solver iterations are separate from the 15 AutoML trials used to search for base model configurations. Since we changed both the scaling and the iteration limit, the benchmark measures their combined effect. The independent classification report shows why convergence and held-out predictive quality should be checked separately. [Stacking results on the new datasets](results/confirm/REPORT.md#what-happened-to-the-two-stacks)
+
 ## A real example of the result that prompted this project
 
 The [native stacking example](examples/compare_stacking.py) uses two datasets included with scikit-learn. One asks whether a case belongs to one of two classes. The other predicts a numerical measure of diabetes progression. They are small educational examples that anyone can rerun locally.
