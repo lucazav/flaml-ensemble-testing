@@ -15,6 +15,7 @@ from . import collect
 from .collect import ARMS, CASES, OUT, arms, manifest
 from .schedule import Clock, gap, match
 from .stats import write_reports
+from .subgroups import subgroups
 
 
 def write_csv(path, rows):
@@ -255,6 +256,8 @@ def summarize(out):
     ]
     write_csv(out / "runs.csv", [{k: r[k] for k in fields} for r in rows])
     write_reports(rows, out)
+    extra = json.loads(Path("results/specialists/large.json").read_text())["manifest"]
+    write_csv(out / "subgroups.csv", list(subgroups(out, extra)))
     print(checked["evidence"])
 
 

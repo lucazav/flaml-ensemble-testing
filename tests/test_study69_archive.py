@@ -89,3 +89,33 @@ def test_reconstruction_rejects_broken_timing_evidence(damage):
         plans[-1]["seconds"][0] += 0.001
     with pytest.raises(ValueError):
         reconstruct(probes, plans, info)
+
+
+def test_subgroups_use_fixed_warning_status_and_respect_budget_filter(tmp_path):
+    from benchmarks.study69.archive import write_csv
+    from benchmarks.study69.subgroups import subgroups
+
+    base = {
+        "regime": "trials",
+        "complete": "True",
+        "key": "m01",
+        "metric": "log_loss",
+        "arm": "scaled",
+        "comparator": "stack",
+        "practical_sign": 1,
+        "arm_seconds_sum": 1.0,
+        "comparator_seconds_sum": 1.0,
+        "comparator_warnings_sum": 1,
+        "matched_time": "",
+    }
+    timed = base | {
+        "regime": "time",
+        "arm": "bootstrap",
+        "matched_time": "True",
+        "comparator_warnings_sum": 0,
+    }
+    write_csv(tmp_path / "datasets.csv", [base, timed, timed | {"key": "m02", "matched_time": "False"}])
+    rows = list(subgroups(tmp_path, {"m01"}))
+    assert {r["group"] for r in rows} == {"additional_nine", "native_warning"}
+    assert all(r["wins"] == r["datasets"] == 1 for r in rows)
+    assert all(r["pooled_time_within_2pct"] is True for r in rows if r["regime"] == "time")

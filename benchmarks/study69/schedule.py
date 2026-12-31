@@ -7,11 +7,18 @@ duration-based choice, including the decision to request a new fit.
 
 import gc
 import json
+import sys
 from dataclasses import dataclass
 from itertools import product
 from math import fsum
 
 from . import collect
+
+# With python -m the worker pool inherits the panel and checkpoint root
+# from the entry module. Reimporting collect would give a fresh empty panel.
+_entry = sys.modules.get("__main__")
+if getattr(getattr(_entry, "__spec__", None), "name", None) == collect.__name__:
+    collect = _entry
 
 MIN_TRIALS = 3
 MAX_TRIALS = 96
