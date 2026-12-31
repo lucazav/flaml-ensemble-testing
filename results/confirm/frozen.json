@@ -1,0 +1,4979 @@
+{
+  "code": {
+    "hash_seed": "0",
+    "hashes": {
+      "benchmark-constraints.txt": "1facf43d47bce1c7c1f2dfbe971b55a8dbfcac830af94d6a45d41fb3ae382c59",
+      "benchmarks/advisor.py": "16a9cc73cb7764e07a29ef0f72dcfed53f39c2e598609fffc7e53d7a9e426b2f",
+      "benchmarks/confirm/PROTOCOL.md": "5af2608f1d3ec0951ef55d0ce2f9fe82f807f0a7966e3b91beea278a9541b5ca",
+      "benchmarks/confirm/analysis.py": "f87e02278bbc1af37da8187b11d2c4ad82b76d07b81ad9fa4fbd2fc32b79cadb",
+      "benchmarks/confirm/openml.json": "50483e683b36a5654c6bbaef1eb76d50b3e6874087263ecf3b22f8824afaa33e",
+      "benchmarks/confirm/openml.py": "38206baa518d5fa3a135366f8c455dc6e9f9ceffd38e6a853d90f27089952805",
+      "benchmarks/confirm/panel.py": "e3629cb1328c9f81c0cb3670178b64b2c4484eeb1dd1eb4d2ddccc94f9f6c7c0",
+      "benchmarks/confirm/rdata.json": "328f2c95a1ea7f41f18c7706343d2672ad9f1c7464d78c62178f85be03c717a9",
+      "benchmarks/confirm/rdata.py": "25c0e81fdb53189629d5c0d4da729b262e4458ace8f52e5b164f2f419dec906a",
+      "benchmarks/confirm/runner.py": "cd543651879ea0cdc368e8af6aef8e49bf42e4baadfe8ecec09221c62dc1713f",
+      "benchmarks/confirm/uci.json": "c77280a6412138c4c89c1d669bc12ad98a3aafa606b5782860505f6f98a1eff6",
+      "benchmarks/confirm/uci.py": "52e6d90ef43fa113a8a9539b8c3d530cb270007a684b7c873a2c190baf775de4",
+      "benchmarks/improvements/pilot.py": "38f3592fd99fd77a7d9413ea9c5e3da3f5ed9c0fa1996d055088c2a809b90d1d",
+      "benchmarks/independent_data.py": "2cfa982d82600685f3852f71db9bc4b8582efff429c91047e9b3f11edbb3026b",
+      "benchmarks/independent_sources.py": "cfdb8b3cc6d5eca90d37f87b80a452a61e25f2d107341162a73e9c4fad18ba99",
+      "benchmarks/portfolio/sources.json": "27d676eb31c1c080893fcaf0bf8eaf623bf25c0504835b0627f762bb3ff5e8de",
+      "benchmarks/portfolio_run.py": "5dd4dc180396039c96ab53590d263427f7d7f70d8bf5bd2d37c1c77f3df8c61d",
+      "benchmarks/run.py": "c91862d1b50d071a26b892193d5717ea296895d692ae5c9b1a0691fa1a55cd3e",
+      "benchmarks/specialists/collect.py": "ab1040507170498b615ec271c0386d62f1fce8358ce1d6cc580d47d553d506d7",
+      "benchmarks/study69/PROTOCOL.md": "dad7a7a553a8168edc935f25db25d4aba67af920e1bbaf6624b9d385d87cfb5f",
+      "benchmarks/study69/audit.py": "f37200a9a7aa2f38792a9cc3d4e90f61c98ae65282b9a66bb37f9c7d6f1aa171",
+      "benchmarks/study69/collect.py": "cf2c3a1575cb8141626d56d83cb6ac4297b9440a791b387839492d78445cae9a",
+      "benchmarks/study69/fit.py": "b7ab3bffa72fd7de9bca019c81194760d18298fe2dfb4205bf668cb1065bba99",
+      "benchmarks/study69/schedule.py": "e2d921437d423ccbecc2cdf85e43ccdb7e37b724aa902c9d015524c867b34b9b",
+      "benchmarks/study69/stats.py": "ec97737950e90578ab8f50927dc6b38844fdc90121d82bcb8e257dd5e0a5ad4c",
+      "flaml_ensemble/__init__.py": "6d55fb84bf3fa7739178805a64f8ed323d57ec3bdffe27dbdf04c50414e6178c",
+      "flaml_ensemble/_bootstrap.py": "af88686047f2e8e0abd9d3030da1674286c82c44a7d9cf7e28a3ce8117f8bb8a",
+      "flaml_ensemble/_capture.py": "56bda05259dfde0f35d26ea34228aed6027a15ec1e6ec01aa542ab9daa4b6f43",
+      "flaml_ensemble/_conditional.py": "f2e5fb740285eaa71a777156f5ac1f9effe925d3ca54e9a94648baffd9c69340",
+      "flaml_ensemble/_corrective.py": "5b2a21c624a88b4c1d1f1d273f6af00f44718b34803802fe5675be0827e23391",
+      "flaml_ensemble/_cost.py": "e3f154f99ab70c9c13a20c5d629a88a3aea8a120cb613b349432417cae132fe2",
+      "flaml_ensemble/_directed.py": "1b3ea274ad0c4351226861f6db2e4c0cb7909852256c1d7b9708b4ebfa013312",
+      "flaml_ensemble/_early.py": "dd8d86579c2e183013e850896222ee1c0668da8d93354b5789c4cae71c0afa3d",
+      "flaml_ensemble/_fast.py": "fd51c693255361900f60c2b03907b55474758be8a39ef51bda3820d87ecb773a",
+      "flaml_ensemble/_guided.py": "3cb2eeebb94290fa4b74dc5de4e20f4c73d672ab64d906c0eeb5c523573af3ef",
+      "flaml_ensemble/_pipeline.py": "d15f2acf0a944b387d96b41c61a99c2ee137d67014dd00c5ca9dc46202c81412",
+      "flaml_ensemble/_starts.py": "6bf414dcde2bde1afa7f6e12def46eaa0bb5785257490312e6abe4217910232b",
+      "flaml_ensemble/automl.py": "cd440ca3b5b7c31743b8b7287a95a2bc1da8a55116a12f5af6706c60a8ad1c67",
+      "flaml_ensemble/diagnostics.py": "69fae8af873bc81a941fc49021ac71f72f66e42eb52859bce836574353e67d99",
+      "flaml_ensemble/options.py": "c3daf8a8862ebea016bd4cf9b27300dc61cbdd62b4d9003cccceaace3126d20d",
+      "flaml_ensemble/selection.py": "983ebfddeb078559124b9fa4e612fd722d041a050e83a2ae6e02e7d8124344f2",
+      "flaml_ensemble/voting.py": "306a9b45e4434f0290e4328af03d7fedbd357746f3306412f5be0c42245a1885",
+      "flaml_portfolio/__init__.py": "58cc61ce822c3782ea44b90ddecc30b42bccdedfbc5209630d4ef2800ccb989a",
+      "flaml_portfolio/_search.py": "8887cf3f62fb4851a0af3603869060761bcd13f57ebf7f0ff57e1e8d79c965ba",
+      "flaml_portfolio/automl.py": "76d7661a8c0f4d3342b0b9bd9c474876b3cd0f8328c2775650fbc556c46e856f",
+      "flaml_portfolio/portfolio.py": "3c376a75cef6e2ce46da76fdfe23783611633c051d6889b07afd3249e8fae067",
+      "flaml_portfolio/selection.py": "3dc26ed4e27321060368acbd0b049a7f93b95d32bf10504bd59d037c6554fb09",
+      "pyproject.toml": "7dee055f713e85c7872951f7cd93ccd867480bf2d1e312c97ba95f61390e2653",
+      "results/independent/frozen.json": "d4b8d7c60453e115cda9d65dd0f1ad98110995c3f0c02b18d80eef966e50d30f",
+      "results/independent/screen.json": "2130dd0a9b308a0ddd9f60f365aa09eadbebc6517297c097ef4a87640ddd79cf",
+      "results/specialists/large.json": "252b4904f0d1ebceda9fd636c84e41443e026821aa406ba2e91509313edae3f9"
+    },
+    "packages": {
+      "flaml": "3.1.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.6.0",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    },
+    "python": "3.12.14",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "excluded": {
+    "u03": [
+      "Soybean Field Disease",
+      "Duplicate overlap",
+      78,
+      450
+    ],
+    "u07": [
+      "Older Adults Doctor Visits",
+      "Duplicate overlap",
+      116,
+      714
+    ]
+  },
+  "manifest": {
+    "d01": {
+      "categorical": 0,
+      "classes": 9,
+      "classes_kept": [
+        "Square Knives",
+        "Cores",
+        "Scrapers",
+        "Lanceolate Microliths",
+        "Flake Axes",
+        "Denticulated/Notched Pieces",
+        "Burins",
+        "Blade/Flake Knives",
+        "Microburins"
+      ],
+      "data_sha256": "3172b9469fc49c37c0658b6d8de3a2dbb61be921add4c3a3969108b3f3798204",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/archdata/BarmoseI.pp.csv",
+      "duplicate_rows": 6,
+      "exclude": [
+        "Class"
+      ],
+      "features": 2,
+      "filename": "archdata--BarmoseI.pp.csv",
+      "folds": [
+        {
+          "sha256": "21feb3d9a0166e2fb906c07c41e2acd7fd295b7edf08ab6ac246c81856a840a3",
+          "test": 46,
+          "train": 414
+        },
+        {
+          "sha256": "157792cfe68932d7d8566305e33af7878afeca4369e38a53d5921647460162d9",
+          "test": 46,
+          "train": 414
+        },
+        {
+          "sha256": "690d194e126a2e0abeba316652916387c696e025094b63e850d6dc78aec4f3a6",
+          "test": 46,
+          "train": 414
+        },
+        {
+          "sha256": "eb3fb5e973556966181da20200762756bd9aae71aa533c27b14b68d39838c08c",
+          "test": 46,
+          "train": 414
+        },
+        {
+          "sha256": "4c77b75531ed57cfdeafe62ad565ab6758cc0538c0ad4f0afecfe3b1f1a2f25b",
+          "test": 46,
+          "train": 414
+        },
+        {
+          "sha256": "2cd75ca95b3a567447904982fa9610c6f99b50478d644d8647d7c0c23383efeb",
+          "test": 46,
+          "train": 414
+        },
+        {
+          "sha256": "94a4c2dfd905002c63aeb3625313a95ca78007da16e065d65d2716e660fd1282",
+          "test": 46,
+          "train": 414
+        },
+        {
+          "sha256": "d22bebcecfd1c9fbd45c915d3077ca2eacb2c27e3209a3e35a937e5514b9e9ed",
+          "test": 46,
+          "train": 414
+        },
+        {
+          "sha256": "ba4769a43328c62bf1e0d9661c8a0482210d5e84dd53a9ac648e37c6b398ee08",
+          "test": 46,
+          "train": 414
+        },
+        {
+          "sha256": "2393bd40731e324e30831bba1faecd5fca00851f67138b56b60deb86b33bf234",
+          "test": 46,
+          "train": 414
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "3e8119b16307a96924ee88d1438e8589b8b0f67dd087d8edbdbe9a3037c89d98",
+      "key": "d01",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 16,
+      "name": "Barmose Excavated Artifact Type",
+      "notes": "Classify physical artifacts from the Barmose I excavation using their location coordinates. Remove the numeric copy of the label. Retain the nine recorded artifact types represented by at least 12 objects. The task describes this site.",
+      "origin": "blankholm/barmose-i-piece-plotted-artifacts",
+      "predictors_sha256": "8cfe75e56f0003f2ab05aedf20e911c5533b0d13ed683308795a9d58ff17473d",
+      "rows": 460,
+      "rows_with_missing": 0,
+      "source_features": [
+        "North",
+        "East"
+      ],
+      "split_source": "shuffled-701",
+      "target": "Label",
+      "test_rows_with_train_match": 6,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/archdata/BarmoseI.pp.html"
+    },
+    "d02": {
+      "categorical": 0,
+      "classes": 4,
+      "classes_kept": [
+        "Goblet",
+        "Tumbler",
+        "Flask",
+        "Work dropping"
+      ],
+      "data_sha256": "a6bec59e2845a2ee65d66821d6cc34feeebb73e1c951d1c5aae1c3eaafaeeec7",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/folio/verre.csv",
+      "duplicate_rows": 0,
+      "exclude": [
+        "Site",
+        "Sample",
+        "Age",
+        "Periode",
+        "Tint",
+        "Reference"
+      ],
+      "features": 10,
+      "filename": "folio--verre.csv",
+      "folds": [
+        {
+          "sha256": "dfd48545df205a04244689bcfd9419b71e3e8dee24f36f8bf84a95b72833d2d6",
+          "test": 34,
+          "train": 298
+        },
+        {
+          "sha256": "b09d68ae1cf9462c8df9e1600cbc9882ae2201326e126fb255003ebcac6fd2d3",
+          "test": 34,
+          "train": 298
+        },
+        {
+          "sha256": "a3b0ab63ee99c8a4aba147173750c0d916cbf2576321b41601105d9fd7bb07de",
+          "test": 33,
+          "train": 299
+        },
+        {
+          "sha256": "8d3c656ec99e9bcddda5be5869640a017718205b5eac17d94baf48b495cf2d73",
+          "test": 33,
+          "train": 299
+        },
+        {
+          "sha256": "e28a4ce92022a4c398b68627224ddd2066e6fa5170331238354b6a0444f4c37c",
+          "test": 33,
+          "train": 299
+        },
+        {
+          "sha256": "e4934c390b7d470f65cc29010e1156d29436e7cd74590ed24b347930518951bd",
+          "test": 33,
+          "train": 299
+        },
+        {
+          "sha256": "6d2b5e36d4b01dfd2f86d65686705db93ae59230355cf487e3a371460d3a9818",
+          "test": 33,
+          "train": 299
+        },
+        {
+          "sha256": "872c4655f01042784a19f0a178abe2c0552ce880f6b21721136085efe3bff7bb",
+          "test": 33,
+          "train": 299
+        },
+        {
+          "sha256": "3af83826479e9d6fb495d11505d82b72a9b2e797a19febc96f9dd8da627584b6",
+          "test": 33,
+          "train": 299
+        },
+        {
+          "sha256": "d417c634f8fb8c5654f4883246828ca4214576263d836c661389e2275461532d",
+          "test": 33,
+          "train": 299
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "4bebf0bbfa75b5a1d00f9638e086906aeaaa30f38490e6fd4d1f26fe613534ac",
+      "key": "d02",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 27,
+      "name": "French Medieval Glass Artifact Type",
+      "notes": "Classify the archaeological artifact form from measured chemical composition. Use the first measurement per site and sample code. Exclude identifiers, age, period, and visual descriptions. Retain the four recorded artifact types with at least 12 distinct samples.",
+      "one_per": [
+        "Site",
+        "Sample"
+      ],
+      "origin": "barrera-velde/french-medieval-glass-1989",
+      "predictors_sha256": "404bf60ebe3ba5adcb9794a963fc0af11ab77524912dd3cac3b7cfda4af94147",
+      "rows": 332,
+      "rows_with_missing": 117,
+      "source_features": [
+        "Na2O",
+        "CaO",
+        "K2O",
+        "MgO",
+        "P2O5",
+        "SiO2",
+        "Al2O3",
+        "FeO",
+        "MnO",
+        "Cl"
+      ],
+      "split_source": "shuffled-701",
+      "target": "Type",
+      "test_rows_with_train_match": 0,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/folio/verre.html"
+    },
+    "d03": {
+      "categorical": 12,
+      "classes": 5,
+      "data_sha256": "a8318affeaa1d72dd1166ae60668079d7677a9cc5c523db7cf7d088bc0169120",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/fivethirtyeight/steak_survey.csv",
+      "duplicate_rows": 40,
+      "exclude": [
+        "respondent_id",
+        "steak"
+      ],
+      "features": 12,
+      "filename": "fivethirtyeight--steak_survey.csv",
+      "folds": [
+        {
+          "sha256": "82aadeeaeaf67f771eaa980575096bf45a73a8093c191a5e21b7e61c3697ad69",
+          "test": 44,
+          "train": 388
+        },
+        {
+          "sha256": "6732c1d937583a10e785d9854fde58c1ef5afcff731ef20193a182f3e54bac24",
+          "test": 44,
+          "train": 388
+        },
+        {
+          "sha256": "4701f1d4dc1d477c6f1d1b42abf3dc03343aaf046d39aba347ecce84dc531aaf",
+          "test": 43,
+          "train": 389
+        },
+        {
+          "sha256": "b2ad9674eb425077f81527c11bd232b380ab6559e20e02d4dfe7f205af0e72e7",
+          "test": 43,
+          "train": 389
+        },
+        {
+          "sha256": "f1c8f64a4318b583f1d225b0e94c3829473a7308a7e34ec7c5ff3f6ccb3c7fdb",
+          "test": 43,
+          "train": 389
+        },
+        {
+          "sha256": "c9ba505c73addc5dded283d50f0e79f71f22c883e84aedb3af3fc79797632fb2",
+          "test": 43,
+          "train": 389
+        },
+        {
+          "sha256": "b8c562a5c9fd3ff1646ea78191f579ff500f6a11471488e9281b4f45a2d9bf24",
+          "test": 43,
+          "train": 389
+        },
+        {
+          "sha256": "5c852ea0c998826e5666d2d4ff374d8018e18a4dc8743013512d127d9b33057a",
+          "test": 43,
+          "train": 389
+        },
+        {
+          "sha256": "93fa3854834a58d1a1abb4fd080766a010c7062debe39104e59a767eea7782ec",
+          "test": 43,
+          "train": 389
+        },
+        {
+          "sha256": "d3b9a6b68197a7dabff2b05c248871be096e65fcbe34bc8bd122dc918f32c351",
+          "test": 43,
+          "train": 389
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "a3be5d260b3cae1931459c5673a8b811263eb83db2eb1b1dc6ea2f44d1b94939",
+      "key": "d03",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 23,
+      "name": "Steak Doneness Preference",
+      "notes": "Predict a respondent\u2019s recorded preference for steak doneness in the 2014 FiveThirtyEight survey. Keep respondents who supplied one of the five preferences and exclude their ID and the preceding question about whether they eat steak.",
+      "origin": "fivethirtyeight/2014-steak-risk-survey",
+      "predictors_sha256": "482acd06141252284942221120e2b6c4a7ea9419cde3201c1d3f3d0abc21b7d9",
+      "rows": 432,
+      "rows_with_missing": 100,
+      "source_features": [
+        "lottery_a",
+        "smoke",
+        "alcohol",
+        "gamble",
+        "skydiving",
+        "speed",
+        "cheated",
+        "female",
+        "age",
+        "hhold_income",
+        "educ",
+        "region"
+      ],
+      "split_source": "shuffled-701",
+      "target": "steak_prep",
+      "test_rows_with_train_match": 34,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/fivethirtyeight/steak_survey.html"
+    },
+    "d04": {
+      "categorical": 3,
+      "classes": 12,
+      "classes_kept": [
+        "Star Wars\u2122",
+        "Friends",
+        "City",
+        "NINJAGO\u00ae",
+        "DUPLO\u00ae",
+        "Marvel",
+        "Disney\u2122",
+        "BrickHeadz",
+        "Technic\u2122",
+        "Creator 3-in-1",
+        "THE LEGO\u00ae MOVIE 2\u2122",
+        "Minecraft\u2122"
+      ],
+      "data_sha256": "fd6a2a2b296e962f56ad15db573a9e38ce10ad23876f027682f676680153d3b5",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/lego_population.csv",
+      "duplicate_rows": 0,
+      "exclude": [
+        "item_number",
+        "set_name",
+        "size"
+      ],
+      "features": 10,
+      "filename": "openintro--lego_population.csv",
+      "folds": [
+        {
+          "sha256": "5289b671bce452d39b66443ed7c11d58b0c0de75d65be501a6809e5438e0df39",
+          "test": 71,
+          "train": 632
+        },
+        {
+          "sha256": "d53bd6d4307a237f196820f0a0d449b0b58d5889934168f933a0fa83ec8585a2",
+          "test": 71,
+          "train": 632
+        },
+        {
+          "sha256": "19939ffb8e8a72f158f43d83accf3e6f9dd47cf9928986b597394254f0d5756a",
+          "test": 71,
+          "train": 632
+        },
+        {
+          "sha256": "91f76317666d16c452a870bdeae6e08f42463293ed9ac9b7107d6aa9e42f54af",
+          "test": 70,
+          "train": 633
+        },
+        {
+          "sha256": "ec7950d83a8e43a6ea7591fe0c7d141717bb41a87c1a22b51861be93428a9d5f",
+          "test": 70,
+          "train": 633
+        },
+        {
+          "sha256": "32547dd854ea565294e90c1aa7ece4b3bcd7cf2cde46a819cb3e02c7e26b63a2",
+          "test": 70,
+          "train": 633
+        },
+        {
+          "sha256": "0d7118069e790618a2754ab42088516b953661bc25b03d53971e8f7f9f06aef3",
+          "test": 70,
+          "train": 633
+        },
+        {
+          "sha256": "67a4bb2a21b37baddd845955d3257f9587cc8066d3590dbd416ebf290dc85302",
+          "test": 70,
+          "train": 633
+        },
+        {
+          "sha256": "dbb04073d40d98850de16232f7440eee42c4bcccef3627d1621c9b8876cb323a",
+          "test": 70,
+          "train": 633
+        },
+        {
+          "sha256": "ab5bb8b05a98eb78b87afffb4bdbb68de55cf75af40522f1f54dd52893ee6a68",
+          "test": 70,
+          "train": 633
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "10d41d003d82b26b2b482d7ae7216f0106bd3779523860d38c15b8620d5ef94c",
+      "key": "d04",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 26,
+      "name": "LEGO Set Theme",
+      "notes": "Predict the published theme from product specifications, prices, and packaging. Use the first listing for each set name and retain the 12 most represented recorded themes after grouping. Exclude product identifiers and the brick-size category that directly identifies the Duplo scale.",
+      "one_per": [
+        "set_name"
+      ],
+      "origin": "peterson-ziegler/lego-sets-2018-2020",
+      "predictors_sha256": "a1a180e9de195e74d12ff804fc4f0d1d75c4c9fe6a2402de758058893ea2c402",
+      "rows": 703,
+      "rows_with_missing": 498,
+      "source_features": [
+        "pieces",
+        "price",
+        "amazon_price",
+        "year",
+        "ages",
+        "pages",
+        "minifigures",
+        "packaging",
+        "weight",
+        "unique_pieces"
+      ],
+      "split_source": "shuffled-701",
+      "target": "theme",
+      "test_rows_with_train_match": 0,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/lego_population.html"
+    },
+    "d05": {
+      "categorical": 1,
+      "classes": 4,
+      "data_sha256": "797ea9b6abfec34297ef07f361a2e0bfdd90c3c2def180adf8547ea30e75b613",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/survival/pbc.csv",
+      "duplicate_rows": 0,
+      "exclude": [
+        "id",
+        "time",
+        "status",
+        "trt"
+      ],
+      "features": 15,
+      "filename": "survival--pbc.csv",
+      "folds": [
+        {
+          "sha256": "0d2e203bc559d7201c9b74663ccc833134b8684eef62f84cf5fad34857e34cea",
+          "test": 42,
+          "train": 370
+        },
+        {
+          "sha256": "b4e0a5d403d672b310179db40ef5fd2191f22293a1d6bdd6ebec0f550ce20776",
+          "test": 42,
+          "train": 370
+        },
+        {
+          "sha256": "57342302ea1490101d2b5e195ecf0762dba03c016f76a9420779c2ddb0e55601",
+          "test": 41,
+          "train": 371
+        },
+        {
+          "sha256": "a6e2e3931fbbe75863f3278581536ecf8f6d0c2cbdcf40f1cffbd711bcd2e041",
+          "test": 41,
+          "train": 371
+        },
+        {
+          "sha256": "81cf51ce9c27bef420c98eee0124f4f2f1b6cb458777b304caa613c061f05b39",
+          "test": 41,
+          "train": 371
+        },
+        {
+          "sha256": "5473215c416e2d3d5728330284a5e12236da5714ab806e6869e027dc6fc145f6",
+          "test": 41,
+          "train": 371
+        },
+        {
+          "sha256": "c3959b4b298eea03526d216cc237860fb16522dd5e3d5e87c731df8920fb6213",
+          "test": 41,
+          "train": 371
+        },
+        {
+          "sha256": "21a140d553917f9e7cfebf5ebd9f710bc348a6e78440584ddab25eb52b662da3",
+          "test": 41,
+          "train": 371
+        },
+        {
+          "sha256": "718204bd2f259e636a91a57e4cb5d85323e06ef2a69fe6837dd755f7203c8fa8",
+          "test": 41,
+          "train": 371
+        },
+        {
+          "sha256": "b345c7ad3e506d33f0c1db649846d6225c8f0f9fcb88f994446957bc62c7d98c",
+          "test": 41,
+          "train": 371
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "ea75c350d52fa46de2253fe6cc0a092f4af49d592819e49e548f6ba696e631e3",
+      "key": "d05",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 21,
+      "name": "Mayo Biliary Cholangitis Histology Stage",
+      "notes": "Predict recorded liver histology stages 1\u20134 using demographic and clinical measurements. Keep one record per patient with known histology. Exclude patient ID, assigned treatment, and event status and duration measured during follow-up.",
+      "origin": "mayo-clinic/pbc-trial-histology",
+      "predictors_sha256": "1ff879af17244a7e5736d783a31bc7270abe2ce16eabb4c0165af2671cd8dbf3",
+      "rows": 412,
+      "rows_with_missing": 136,
+      "source_features": [
+        "age",
+        "sex",
+        "ascites",
+        "hepato",
+        "spiders",
+        "edema",
+        "bili",
+        "chol",
+        "albumin",
+        "copper",
+        "alk.phos",
+        "ast",
+        "trig",
+        "platelet",
+        "protime"
+      ],
+      "split_source": "shuffled-701",
+      "target": "stage",
+      "test_rows_with_train_match": 0,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/survival/pbc.html"
+    },
+    "d06": {
+      "categorical": 1,
+      "classes": 5,
+      "data_sha256": "7922728e4661124d04848c4823cd5e7ec61884af0dae6126faeba1f23ad2b506",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Ecdat/Heating.csv",
+      "duplicate_rows": 0,
+      "exclude": [
+        "idcase",
+        "pb.gc",
+        "pb.gr",
+        "pb.ec",
+        "pb.er",
+        "pb.hp"
+      ],
+      "features": 14,
+      "filename": "Ecdat--Heating.csv",
+      "folds": [
+        {
+          "sha256": "cc4cedcef444f5969554468e96edf0653304d1841f0610bf53d252ca8f09178d",
+          "test": 90,
+          "train": 810
+        },
+        {
+          "sha256": "50ae2834fd0824413d7307f26af36139c126267991b36de5d5df5c9cf44c051c",
+          "test": 90,
+          "train": 810
+        },
+        {
+          "sha256": "dd8eb23ce5f9a7237570a402b97c51207498778bd1302d4987b9b301a9952d9a",
+          "test": 90,
+          "train": 810
+        },
+        {
+          "sha256": "8c1608bd9d9774b13cca9346eb51b92b12a60396f9baf59d7fce30375e67517e",
+          "test": 90,
+          "train": 810
+        },
+        {
+          "sha256": "bd673638be08464054b6f0d0eff505158dfefab9e9f77d4d6c547958c6988be7",
+          "test": 90,
+          "train": 810
+        },
+        {
+          "sha256": "7bb4f17afb6d256336070a49d5f1a5e1bf31084e2349d29beb58fe724ed38dca",
+          "test": 90,
+          "train": 810
+        },
+        {
+          "sha256": "23b02a30ce8c32aa85cf8c89fca69e0380cf52c1620f2fad1bb8942b551ff1e1",
+          "test": 90,
+          "train": 810
+        },
+        {
+          "sha256": "81c27d8bfd60da51ba76e92b57e0907a8f44a31e49892d589e94d44a9cb5c829",
+          "test": 90,
+          "train": 810
+        },
+        {
+          "sha256": "bf2a43d24a47e11bfa917dd816bd4571efc6d46563aa2339dc8b311356ac788b",
+          "test": 90,
+          "train": 810
+        },
+        {
+          "sha256": "f9389d2b430bb4ee982a513fa1b1dbe86bfca36fe856a74849bf84daacb996ca",
+          "test": 90,
+          "train": 810
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "783ca30de0bac67688b895e0b35d033460a930abbcc55b0321f2ad864453876a",
+      "key": "d06",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 50,
+      "name": "California Household Heating System Choice",
+      "notes": "Predict the installed heating system from household characteristics and the installation and operating costs of each available system. Remove the case identifier and redundant derived cost ratios.",
+      "origin": "train/california-home-heating-system-choice",
+      "predictors_sha256": "560b53c9af267b15fab0ae5fce150f00340559c3b814625ad626a84ddc90bb46",
+      "rows": 900,
+      "rows_with_missing": 0,
+      "source_features": [
+        "ic.gc",
+        "ic.gr",
+        "ic.ec",
+        "ic.er",
+        "ic.hp",
+        "oc.gc",
+        "oc.gr",
+        "oc.ec",
+        "oc.er",
+        "oc.hp",
+        "income",
+        "agehed",
+        "rooms",
+        "region"
+      ],
+      "split_source": "shuffled-701",
+      "target": "depvar",
+      "test_rows_with_train_match": 0,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/Heating.html"
+    },
+    "d07": {
+      "categorical": 1,
+      "classes": 3,
+      "data_sha256": "50fa4b894ee0083a784617b006364df8433190d14bd18ce2b0e515e71c2fe96d",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/carData/BEPS.csv",
+      "duplicate_rows": 4,
+      "exclude": [],
+      "features": 9,
+      "filename": "carData--BEPS.csv",
+      "folds": [
+        {
+          "sha256": "ebd1822a603308e449dfe96b6912b6cb459043170d624db00808f933f0e19577",
+          "test": 153,
+          "train": 1372
+        },
+        {
+          "sha256": "d7c0277079ed45a5de729c0537e4f2aab9da68237da9de247d0e6139d3822427",
+          "test": 153,
+          "train": 1372
+        },
+        {
+          "sha256": "a6e8c226badd54ed149920c940439d0ec4fc02f49af259f26125a6d6cc0d0597",
+          "test": 153,
+          "train": 1372
+        },
+        {
+          "sha256": "b0a44bebcdd7dc1f87412bb17e68396044d9c5b2d18a2f13ef11dca857c87a69",
+          "test": 153,
+          "train": 1372
+        },
+        {
+          "sha256": "072d2ab69c286e2387ae6c2b1cd5ca4ebd9f391066ae1f2493b0c6ae4ac88927",
+          "test": 153,
+          "train": 1372
+        },
+        {
+          "sha256": "0b9a41f56904f0174ec8018ea58954648df3f84d0ca01f43ffbcb30ec3a2fd88",
+          "test": 152,
+          "train": 1373
+        },
+        {
+          "sha256": "eb9fb5f323c12640fe2c60badabda75cac86eea6fe681f055b655fb665bc68c7",
+          "test": 152,
+          "train": 1373
+        },
+        {
+          "sha256": "3846cbd1f080bdd023009a389e67c4bcde3e06159aa0838175b37e9cb08a2c3e",
+          "test": 152,
+          "train": 1373
+        },
+        {
+          "sha256": "afc060a1dcd0626e08f93872074e15d8c52c541582f7d2ae9dacdff71897d39d",
+          "test": 152,
+          "train": 1373
+        },
+        {
+          "sha256": "ee6c69384e0fea093ec909e25fbece4a6a5ea94d8538675ae8f2ba2c0c4217ba",
+          "test": 152,
+          "train": 1373
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "335420e6d9c09e5fc6277351753694591118cda2c9bed6f454579e0be278ed46",
+      "key": "d07",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 343,
+      "name": "British Election 2001 Reported Vote",
+      "notes": "Predict the party a respondent reported voting for in the 2001 British general election. The public tabulation already covers Labour, Conservative and Liberal Democrat voters. Interview responses describe retrospective associations.",
+      "origin": "british-election-study/2001-beps-vote",
+      "predictors_sha256": "4d227cfd1bdd5e84c4271b52838a2ef56d875e6c19f4c51011513680d3ada34b",
+      "rows": 1525,
+      "rows_with_missing": 0,
+      "source_features": [
+        "age",
+        "economic.cond.national",
+        "economic.cond.household",
+        "Blair",
+        "Hague",
+        "Kennedy",
+        "Europe",
+        "political.knowledge",
+        "gender"
+      ],
+      "split_source": "shuffled-701",
+      "target": "vote",
+      "test_rows_with_train_match": 0,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/carData/BEPS.html"
+    },
+    "d08": {
+      "categorical": 11,
+      "classes": 5,
+      "classes_kept": [
+        "Current",
+        "Fully Paid",
+        "In Grace Period",
+        "Late (31-120 days)",
+        "Late (16-30 days)"
+      ],
+      "data_sha256": "50561436dd63f94233e341a418f00326421b65363cb3eb527b11e2e623a5dd41",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/loans_full_schema.csv",
+      "duplicate_rows": 0,
+      "exclude": [
+        "emp_title",
+        "balance",
+        "paid_total",
+        "paid_principal",
+        "paid_interest",
+        "paid_late_fees"
+      ],
+      "features": 48,
+      "filename": "openintro--loans_full_schema.csv",
+      "folds": [
+        {
+          "sha256": "2169a9394b3aff4796e2afef8a258ada7a61789ba5aae7f8efaece3a09895f06",
+          "test": 1000,
+          "train": 8993
+        },
+        {
+          "sha256": "36d48c1fad121fd6885786bc00473806e36cf02c5d576e3570e23a033d844029",
+          "test": 1000,
+          "train": 8993
+        },
+        {
+          "sha256": "5a98ffba71b5f00a79899bd5492b2a96a003aa7da23c19dce3c3b51e3d6f9c85",
+          "test": 1000,
+          "train": 8993
+        },
+        {
+          "sha256": "ef9215bf770ff5dba7b0c763b75ee7f9c2478c1f9c8d3de0e3624fafd1ad7fb1",
+          "test": 999,
+          "train": 8994
+        },
+        {
+          "sha256": "169f03131063c302e17bcdfa3edf9c856e1cd7a32a8f91a2c09687da6645bd25",
+          "test": 999,
+          "train": 8994
+        },
+        {
+          "sha256": "4c00a03c4fd3597dfb059c69d6584626499b019535b51c190cf2020783804bf2",
+          "test": 999,
+          "train": 8994
+        },
+        {
+          "sha256": "77ad5e74db4164ed3d485d17bfbaaad4294c0ce8a2eae1eaca19523d199f0a51",
+          "test": 999,
+          "train": 8994
+        },
+        {
+          "sha256": "d460c528aab8cc4afe84ad1a1f476619c8a3e0ecfc377382dc1c5d614074543c",
+          "test": 999,
+          "train": 8994
+        },
+        {
+          "sha256": "d23aef1c3fa8a3c24834b678c6eb5c75d204c22e79a3be84360791cea8a66d59",
+          "test": 999,
+          "train": 8994
+        },
+        {
+          "sha256": "6f752891bec6a121a9627b56aff9482e7dfe75818d13eaaeadb28b5f0ef19792",
+          "test": 999,
+          "train": 8994
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "a97022d883a1719654bb97035d0d37b6d516179fa7bc5ec20e587e6d97d1c73c",
+      "key": "d08",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 38,
+      "name": "Lending Club Loan Status",
+      "notes": "Predict recorded loan status from information available at application or origination. Exclude employer title and all payment or balance fields measured during follow-up. Retain the five original status categories with at least 12 loans.",
+      "origin": "lendingclub/openintro-loans-full-schema",
+      "predictors_sha256": "f04fdd46404d9a8e7aee08e7cb4dc63c6c8716dc37cf5920fe9b2e8fca5ac324",
+      "rows": 9993,
+      "rows_with_missing": 9792,
+      "source_features": [
+        "emp_length",
+        "state",
+        "homeownership",
+        "annual_income",
+        "verified_income",
+        "debt_to_income",
+        "annual_income_joint",
+        "verification_income_joint",
+        "debt_to_income_joint",
+        "delinq_2y",
+        "months_since_last_delinq",
+        "earliest_credit_line",
+        "inquiries_last_12m",
+        "total_credit_lines",
+        "open_credit_lines",
+        "total_credit_limit",
+        "total_credit_utilized",
+        "num_collections_last_12m",
+        "num_historical_failed_to_pay",
+        "months_since_90d_late",
+        "current_accounts_delinq",
+        "total_collection_amount_ever",
+        "current_installment_accounts",
+        "accounts_opened_24m",
+        "months_since_last_credit_inquiry",
+        "num_satisfactory_accounts",
+        "num_accounts_120d_past_due",
+        "num_accounts_30d_past_due",
+        "num_active_debit_accounts",
+        "total_debit_limit",
+        "num_total_cc_accounts",
+        "num_open_cc_accounts",
+        "num_cc_carrying_balance",
+        "num_mort_accounts",
+        "account_never_delinq_percent",
+        "tax_liens",
+        "public_record_bankrupt",
+        "loan_purpose",
+        "application_type",
+        "loan_amount",
+        "term",
+        "interest_rate",
+        "installment",
+        "grade",
+        "sub_grade",
+        "issue_month",
+        "initial_listing_status",
+        "disbursement_method"
+      ],
+      "split_source": "shuffled-701",
+      "target": "loan_status",
+      "test_rows_with_train_match": 0,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/loans_full_schema.html"
+    },
+    "d09": {
+      "categorical": 5,
+      "classes": 3,
+      "data_sha256": "bf446649ac2bf85a02b34a1f6b4a5b6930c0c1130629068a7defb90cd1547689",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/CardioDataSets/acs_patients_df.csv",
+      "duplicate_rows": 12,
+      "exclude": [
+        "entry",
+        "cardiogenicShock",
+        "EF"
+      ],
+      "features": 13,
+      "filename": "CardioDataSets--acs_patients_df.csv",
+      "folds": [
+        {
+          "sha256": "7ff38a6976d88c60e3830bb8037a1dee23f484297f9d92831b43bca4ca04dc4d",
+          "test": 86,
+          "train": 771
+        },
+        {
+          "sha256": "0fdf8ff6ee315492186da16f82ab5bf532650d816025b44d2f3c5260d6a206c8",
+          "test": 86,
+          "train": 771
+        },
+        {
+          "sha256": "774e1a9af8503fe92e9535a802dfdd0a1df4b50f26d267ccc7788dfa5b3a92f7",
+          "test": 86,
+          "train": 771
+        },
+        {
+          "sha256": "f3cc421163627b93768fe660bedaec20130aa026fa2bbdf305f76f75e5b7c7ec",
+          "test": 86,
+          "train": 771
+        },
+        {
+          "sha256": "c1bb91924017f29dd2e42c452ebb1ed6bcdd8cf058001448d31864ae0bc0ae18",
+          "test": 86,
+          "train": 771
+        },
+        {
+          "sha256": "6b194b03205fc148973ad3845fcb5c85471068eff3be916576ca3414f285367f",
+          "test": 86,
+          "train": 771
+        },
+        {
+          "sha256": "eca1be90a608e7aa747fbdb71e0eb3d20aae3438b1b8d06a8d3699d3a4e8e866",
+          "test": 86,
+          "train": 771
+        },
+        {
+          "sha256": "981880f6827dbb31d71edb436c48e6bec8ba5c68dbd20ac917de2f4924e3a37a",
+          "test": 85,
+          "train": 772
+        },
+        {
+          "sha256": "5720fb710ab589fbea7361e70191f63ab37617f3812d996d240cf847022406dd",
+          "test": 85,
+          "train": 772
+        },
+        {
+          "sha256": "73af56edca90001a6ebaf22462d3a7166d0f25f3619719bef3bdd6f7fe6a5e07",
+          "test": 85,
+          "train": 772
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "df1338b577d31f24178ce622641b90b9b537c45c5b1cc8824b2bf6d65a044f29",
+      "key": "d09",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 153,
+      "name": "Acute Coronary Syndrome Diagnosis",
+      "notes": "Classify three recorded acute coronary syndrome diagnoses using demographic variables, clinical risk factors, and lipid measurements. Exclude the procedural access route, shock and ejection fraction. The source is the moonBook acute coronary syndrome patient series.",
+      "origin": "moonbook/acute-coronary-syndrome-patient-series",
+      "predictors_sha256": "825975df19046c3819ffb06c6afd298f5260a85f61b2b629b9ab3f0ea4cf4791",
+      "rows": 857,
+      "rows_with_missing": 106,
+      "source_features": [
+        "age",
+        "sex",
+        "height",
+        "weight",
+        "BMI",
+        "obesity",
+        "TC",
+        "LDLC",
+        "HDLC",
+        "TG",
+        "DM",
+        "HBP",
+        "smoking"
+      ],
+      "split_source": "shuffled-701",
+      "target": "Dx",
+      "test_rows_with_train_match": 10,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/CardioDataSets/acs_patients_df.html"
+    },
+    "d10": {
+      "categorical": 2,
+      "classes": 12,
+      "classes_kept": [
+        "en",
+        "fr",
+        "it",
+        "es",
+        "ja",
+        "ru",
+        "de",
+        "pt",
+        "zh",
+        "hu",
+        "ar",
+        "cs"
+      ],
+      "data_sha256": "17052bab2b27b2fb8d51518d59a5b3f9a6da4b685addb4cd503f56f473ca32b4",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/gt/films.csv",
+      "duplicate_rows": 10,
+      "exclude": [
+        "title",
+        "original_title",
+        "director",
+        "imdb_url"
+      ],
+      "features": 3,
+      "filename": "gt--films.csv",
+      "folds": [
+        {
+          "sha256": "9be64400351891226682796b97c90d134ef9f45f753283027ba1da0f540af00d",
+          "test": 107,
+          "train": 959
+        },
+        {
+          "sha256": "c43c3f542dfa0c32b11f9e3c0f95424136e34d101811f5bdf5b8ec9a9a69a53e",
+          "test": 107,
+          "train": 959
+        },
+        {
+          "sha256": "0b7e5aaae13430cec3aa5f442942878f31d316e0d453e452695776ffa6f56b4d",
+          "test": 107,
+          "train": 959
+        },
+        {
+          "sha256": "f49f290703fbf3d835fd10059e848032841634b2c60d50a7d38e761c12fa21a5",
+          "test": 107,
+          "train": 959
+        },
+        {
+          "sha256": "a32df4ad89a21effe24efe3537174d61934a56495c538a06e6cf470d75f43a48",
+          "test": 107,
+          "train": 959
+        },
+        {
+          "sha256": "93f348b6c55854b26dd3ccb2b85e3083ccd9d15e1191873e4c858de8e527e886",
+          "test": 107,
+          "train": 959
+        },
+        {
+          "sha256": "a51b18d3791f24c83588cb0e8623529ebe57b75151631e8f05e167769eb0c07a",
+          "test": 106,
+          "train": 960
+        },
+        {
+          "sha256": "d109e00a3fd6e7596696237083a9e59f30a140a8763476610484da7afbde3d04",
+          "test": 106,
+          "train": 960
+        },
+        {
+          "sha256": "8f65d77316298f842d331cc5eb0d9d4f7b3a77fa377dda8026420aaee67915da",
+          "test": 106,
+          "train": 960
+        },
+        {
+          "sha256": "7e23618f7cc1751c10d2d3021d10a90aab7961127f09178f0a47bf6c350a63d7",
+          "test": 106,
+          "train": 960
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "a66bf4b62b436f5915171aae0c0c30be929a0ae8b8f9d817285006e06bad60c1",
+      "key": "d10",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 22,
+      "name": "Cannes Competition Film Language",
+      "notes": "Predict the documented film language from production countries, festival year and the reported runtime. Retain monolingual films in the 12 most represented recorded languages. Exclude film and person identifiers, and titles that reveal the language.",
+      "origin": "gt/cannes-official-competition-films",
+      "predictors_sha256": "89586e6eac18747d0814333d034062fe5c5a87beff43b53d9fc8717071971f97",
+      "rows": 1066,
+      "rows_with_missing": 0,
+      "source_features": [
+        "year",
+        "countries_of_origin",
+        "run_time"
+      ],
+      "split_source": "shuffled-701",
+      "target": "languages",
+      "test_rows_with_train_match": 10,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/gt/films.html"
+    },
+    "d11": {
+      "categorical": 1,
+      "classes": 3,
+      "data_sha256": "d85d33954969af64e4b75b860a0b57b8e5d507812f94a40bc3e4ffcde7171c9f",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/heplots/NeuroCog.csv",
+      "duplicate_rows": 0,
+      "exclude": [],
+      "features": 9,
+      "filename": "heplots--NeuroCog.csv",
+      "folds": [
+        {
+          "sha256": "c08283df67bb5119bf15696960e0e8f8acc8b897346da2246c1308396a55ca96",
+          "test": 25,
+          "train": 217
+        },
+        {
+          "sha256": "8ff34555108aeac775b97739a69a2b4ff1a8979c75f59daada4bbb78e1b00ef6",
+          "test": 25,
+          "train": 217
+        },
+        {
+          "sha256": "d23864e510c6d802617de62912a7503b06570e70ebf54edf4cb1bed35266d710",
+          "test": 24,
+          "train": 218
+        },
+        {
+          "sha256": "14c1d4f8be5b56910b39679fbc374784cac40954069bd7afbeca75b60f9dc226",
+          "test": 24,
+          "train": 218
+        },
+        {
+          "sha256": "07cb364320c92884d36dc99c614ef66ebd6ad42039fbddfe716a1ad6ddf64cd1",
+          "test": 24,
+          "train": 218
+        },
+        {
+          "sha256": "11edcb1f69b99ac745dcd6eff389c39f8aa39ea588d251466097445534f4761a",
+          "test": 24,
+          "train": 218
+        },
+        {
+          "sha256": "4383ffc24233fcf69bd3a84b2cfdd8463f2824b30403d1de7df667fd3b5e340f",
+          "test": 24,
+          "train": 218
+        },
+        {
+          "sha256": "81857e96ceeeee9e800d788cac52fbc3289822b6ecdd4ddb76473b8eb7339ded",
+          "test": 24,
+          "train": 218
+        },
+        {
+          "sha256": "6706db2c089f5c8ca1d17674eeb2d6d8140a90e6e3807b3e1bddae17a730ef57",
+          "test": 24,
+          "train": 218
+        },
+        {
+          "sha256": "56415a763cacc196b09238b6cbcb70cf7ada6f5d219a3125794dee4975ae1038",
+          "test": 24,
+          "train": 218
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "fd24a9f390847f64da7958f3902193afc1237d6d24b8f49a376539a76ad6ef15",
+      "key": "d11",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 39,
+      "name": "Hamilton Neurocognitive Diagnostic Group",
+      "notes": "Classify the recorded psychiatric diagnostic group from measurements of cognitive function. Clinical diagnoses were established by structured interviews. Each row represents one participant.",
+      "origin": "hartman-hamilton/matrics-neurocognitive-battery",
+      "predictors_sha256": "4b602b593de8ac3d97e32c675d4d5a92d9b0dd42d8392f278e8fd8543f0fedef",
+      "rows": 242,
+      "rows_with_missing": 0,
+      "source_features": [
+        "Speed",
+        "Attention",
+        "Memory",
+        "Verbal",
+        "Visual",
+        "ProbSolv",
+        "SocialCog",
+        "Age",
+        "Sex"
+      ],
+      "split_source": "shuffled-701",
+      "target": "Dx",
+      "test_rows_with_train_match": 0,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/heplots/NeuroCog.html"
+    },
+    "d12": {
+      "categorical": 4,
+      "classes": 6,
+      "classes_kept": [
+        "Theft",
+        "Unauthorized Access/Disclosure",
+        "Other",
+        "Loss",
+        "Hacking/IT Incident",
+        "Improper Disposal"
+      ],
+      "data_sha256": "72e3f72a7558ae59a24a2eb8b524e8b4a4f5ff2e42333ee8472a5cba2f6adbe1",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/crimedatasets/CyberSecurityBreaches_df.csv",
+      "duplicate_rows": 10,
+      "exclude": [
+        "Name.of.Covered.Entity",
+        "Web.Description",
+        "Breach.Submission.Date"
+      ],
+      "features": 5,
+      "filename": "crimedatasets--CyberSecurityBreaches_df.csv",
+      "folds": [
+        {
+          "sha256": "fe9c9faf873995b4a064d24233ed4b1de73c6e89227a8f25c919f4b11cd26e57",
+          "test": 97,
+          "train": 869
+        },
+        {
+          "sha256": "93a087a171b3853ddf62d2393dff5e8046eb5fca7b8339091ec810e7e9d32439",
+          "test": 97,
+          "train": 869
+        },
+        {
+          "sha256": "3ee05e6a909e0f778d14aec006dc2bf04523472ec3ed5ea55f9d206643f63047",
+          "test": 97,
+          "train": 869
+        },
+        {
+          "sha256": "48fcbf9f8d51504db25bb75e78a56c30eacc0f177440b63bd1b61360ff616fdb",
+          "test": 97,
+          "train": 869
+        },
+        {
+          "sha256": "32f10436a563e5bf2dc6b776bb8603c0fe628f249f38ff7a744320803275a613",
+          "test": 97,
+          "train": 869
+        },
+        {
+          "sha256": "7d7855316d12eb3fd0618667ca1862a33f65f3561dc92276d71c6772bc3c0b5c",
+          "test": 97,
+          "train": 869
+        },
+        {
+          "sha256": "1e10e8700bfa69e6750a69b991086aa4c83f2e810967fbd0f4f4b620e9a71aca",
+          "test": 96,
+          "train": 870
+        },
+        {
+          "sha256": "1a52336985842486e1b1214154d8f885a7de0f945c2c0c389f5a96b178931918",
+          "test": 96,
+          "train": 870
+        },
+        {
+          "sha256": "bd2628086ee40cbc88a9ae331748d212af23b6c07ee908b6e4c18ec22bd332b4",
+          "test": 96,
+          "train": 870
+        },
+        {
+          "sha256": "3747e6e0500a0a245f3043d62f96d2c91d21b08169eca37c8d9637e9d32dcc1f",
+          "test": 96,
+          "train": 870
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "31826376a6b6e2465a397912168d79bd1a670fca32abb6e6363b14f87eb10431",
+      "key": "d12",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 41,
+      "name": "HHS Reported Health Data Breach Type",
+      "notes": "Predict the incident type in historical US Department of Health and Human Services reports. Use the first report per covered entity and retain the six well-represented single incident categories. Remove entity names, submission dates and narrative descriptions.",
+      "one_per": [
+        "Name.of.Covered.Entity"
+      ],
+      "origin": "hhs-ocr/health-data-breach-reports-2015",
+      "predictors_sha256": "f39e62e77d62d779600dd2c423220bb339fa97426b7084604d0895a4c6ceacee",
+      "rows": 966,
+      "rows_with_missing": 0,
+      "source_features": [
+        "State",
+        "Covered.Entity.Type",
+        "Individuals.Affected",
+        "Location.of.Breached.Information",
+        "Business.Associate.Present"
+      ],
+      "split_source": "shuffled-701",
+      "target": "Type.of.Breach",
+      "test_rows_with_train_match": 10,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/crimedatasets/CyberSecurityBreaches_df.html"
+    },
+    "d13": {
+      "categorical": 0,
+      "classes": 4,
+      "classes_kept": [
+        "b",
+        "e",
+        "f",
+        "g"
+      ],
+      "data_sha256": "31506093a23de1a5fd1b6366e50cd3bd6bb4c79fd565fe06a227d9a604b618b6",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Stat2Data/Goldenrod.csv",
+      "duplicate_rows": 10,
+      "exclude": [
+        "Gdiam04",
+        "Stdiam04",
+        "Wall04",
+        "Fate04",
+        "Fly04"
+      ],
+      "features": 3,
+      "filename": "Stat2Data--Goldenrod.csv",
+      "folds": [
+        {
+          "sha256": "36352c34d6f1ebd343a41556bbae5784a09bf417af60ca89ffc1903de11a7aaf",
+          "test": 73,
+          "train": 650
+        },
+        {
+          "sha256": "337a9084f9457e4fc20f0a0a23e2d65a10dff0f7b23abcef210ee31d4c91329b",
+          "test": 73,
+          "train": 650
+        },
+        {
+          "sha256": "6e61129dbf5db67cc46b509c470593935014042f58ea0a969e8a28be65c881f2",
+          "test": 73,
+          "train": 650
+        },
+        {
+          "sha256": "fc365aa9f5670cffc902f138172fbee06d054fbb6eba02116f308a9dd5e16be2",
+          "test": 72,
+          "train": 651
+        },
+        {
+          "sha256": "5b075b5575879095000050e78887219af93f0fd0f418a3d10965c5cfd2345d89",
+          "test": 72,
+          "train": 651
+        },
+        {
+          "sha256": "f6430b51d5be23e811a2c55d3510b6137d587f2bd199d3da350ce5e6d4fd0313",
+          "test": 72,
+          "train": 651
+        },
+        {
+          "sha256": "692eb5f5abedf57be2de5ac68e33e8708e7eeca78f8e81717710f969f5abef0e",
+          "test": 72,
+          "train": 651
+        },
+        {
+          "sha256": "fb410ce390efa082431f95c523a68c2f2033c52bcaa4e2d3c13012f0255f80a4",
+          "test": 72,
+          "train": 651
+        },
+        {
+          "sha256": "a2ecb95b948040f7eb1d4ba6046d0b7323435a6b06bf86def970120335014634",
+          "test": 72,
+          "train": 651
+        },
+        {
+          "sha256": "01d48c71972f242f75a007f6a365b19d3653ad1051ff1f2776c20cdfe43f84ae",
+          "test": 72,
+          "train": 651
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "a926c8e9f5f77cd1f530dfe0a5a89790e886ec8f6ae05dffa2f7f63dd7c17066",
+      "key": "d13",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 58,
+      "name": "Kenyon Goldenrod Gall Fate",
+      "notes": "Classify the observed fate of goldenrod galls in the 2003 collection from gall and stem measurements. Exclude all fields from the 2004 collection. Keep beetle present, early death, live fly larva and live wasp, the four adequately represented known fates.",
+      "origin": "kenyon-biology/brown-family-environmental-center-goldenrod-2003",
+      "predictors_sha256": "f20551bd41f7103d1cd84122948a76378d4b69ca851cf21859d9f5feb375306a",
+      "rows": 723,
+      "rows_with_missing": 161,
+      "source_features": [
+        "Gdiam03",
+        "Stdiam03",
+        "Wall03"
+      ],
+      "split_source": "shuffled-701",
+      "target": "Fate03",
+      "test_rows_with_train_match": 10,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/Goldenrod.html"
+    },
+    "d14": {
+      "categorical": 8,
+      "classes": 12,
+      "classes_kept": [
+        "deodar",
+        "true_indigo",
+        "chinese_redbud",
+        "oleander",
+        "anhui_barberry",
+        "camphortree",
+        "chinese_toon",
+        "canadian_poplar",
+        "japanese_cheesewood",
+        "chinese_horse_chestnut",
+        "nanmu",
+        "ginkgo_maidenhair_tree"
+      ],
+      "data_sha256": "7f365342574be5aa60e734e10d98b8a7bb249da5e9b0e65f134542c50ad7b715",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/leaf_id_flavia.csv",
+      "duplicate_rows": 0,
+      "exclude": [],
+      "features": 58,
+      "filename": "modeldata--leaf_id_flavia.csv",
+      "folds": [
+        {
+          "sha256": "48d29a4202a23e7914b51443cfdd339467fa1c5adb1c9c644101092668a20b70",
+          "test": 80,
+          "train": 717
+        },
+        {
+          "sha256": "3dba2227907bc0755e6f160d6d1b8826843f0f8ade09665a5d24db588d5954a8",
+          "test": 80,
+          "train": 717
+        },
+        {
+          "sha256": "29e6bad181680a30c81830303854b588f54cc56cfc8abd4d713770ae535e7739",
+          "test": 80,
+          "train": 717
+        },
+        {
+          "sha256": "5bc7a3ee9460acac2f2e844c2e99dedd74da3524d07091694f9ecfe432fd33e3",
+          "test": 80,
+          "train": 717
+        },
+        {
+          "sha256": "bdef116bb4bc43ad2ac7a8ee33d65aa099f6695f3351381719cb972f86cf8850",
+          "test": 80,
+          "train": 717
+        },
+        {
+          "sha256": "193750b0dc2bf266b445bc66140ae1568d98dec7a66444c3c5713e8817282b66",
+          "test": 80,
+          "train": 717
+        },
+        {
+          "sha256": "69f08627417ef005fd45dce5c249e04d14aecac41c95a90e508b8d3491d7fbda",
+          "test": 80,
+          "train": 717
+        },
+        {
+          "sha256": "a1c7d137a8ee5a558820e7a7220a7d1379ecd90df2c58b0e6ba96d1267dba33d",
+          "test": 79,
+          "train": 718
+        },
+        {
+          "sha256": "c849473035b8f072b4d8388c19599e6945ad0aede60fcabc9cafb3ac64a6573e",
+          "test": 79,
+          "train": 718
+        },
+        {
+          "sha256": "617fe16d3122f803cad4f93059d75cf484de825fca18edeb7aeabccbef1c24df",
+          "test": 79,
+          "train": 718
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "fa96d64e09d2e970439942f5049628fe515ad066248b06bd7d6a9c25418aa30b",
+      "key": "d14",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 62,
+      "name": "Flavia Leaf Species",
+      "notes": "Classify leaf specimens collected in Nanjing using tabular shape, color and texture features computed from each leaf image. Retain the 12 most represented species. Each row describes a different leaf specimen. The public table has no donor-plant identifiers.",
+      "origin": "wu-nanjing/flavia-leaf-image-collection",
+      "predictors_sha256": "e83d65b2e78e36fb08738755e35de63d5f3124db53357f74adb5a61f609a5ee7",
+      "rows": 797,
+      "rows_with_missing": 0,
+      "source_features": [
+        "apex",
+        "base",
+        "shape",
+        "denate_edge",
+        "lobed_edge",
+        "smooth_edge",
+        "toothed_edge",
+        "undulate_edge",
+        "outlying_polar",
+        "skewed_polar",
+        "clumpy_polar",
+        "sparse_polar",
+        "striated_polar",
+        "convex_polar",
+        "skinny_polar",
+        "stringy_polar",
+        "monotonic_polar",
+        "outlying_contour",
+        "skewed_contour",
+        "clumpy_contour",
+        "sparse_contour",
+        "striated_contour",
+        "convex_contour",
+        "skinny_contour",
+        "stringy_contour",
+        "monotonic_contour",
+        "num_max_points",
+        "num_min_points",
+        "diameter",
+        "area",
+        "perimeter",
+        "physiological_length",
+        "physiological_width",
+        "aspect_ratio",
+        "rectangularity",
+        "circularity",
+        "compactness",
+        "narrow_factor",
+        "perimeter_ratio_diameter",
+        "perimeter_ratio_length",
+        "perimeter_ratio_lw",
+        "num_convex_points",
+        "perimeter_convexity",
+        "area_convexity",
+        "area_ratio_convexity",
+        "equivalent_diameter",
+        "eccentricity",
+        "contrast",
+        "correlation_texture",
+        "inverse_difference_moments",
+        "entropy",
+        "mean_red_val",
+        "mean_green_val",
+        "mean_blue_val",
+        "std_red_val",
+        "std_green_val",
+        "std_blue_val",
+        "correlation"
+      ],
+      "split_source": "shuffled-701",
+      "target": "species",
+      "test_rows_with_train_match": 0,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/modeldata/leaf_id_flavia.html"
+    },
+    "d15": {
+      "categorical": 0,
+      "classes": 8,
+      "classes_kept": [
+        "C",
+        "2B",
+        "CF",
+        "RF",
+        "3B",
+        "LF",
+        "SS",
+        "1B"
+      ],
+      "data_sha256": "a8e9748d4322707b7e084b6a938111fd68b62d6fe8b28e4031a9d0ad055b29c0",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/mlb_players_18.csv",
+      "duplicate_rows": 0,
+      "exclude": [
+        "name",
+        "team"
+      ],
+      "features": 16,
+      "filename": "openintro--mlb_players_18.csv",
+      "folds": [
+        {
+          "sha256": "39ec5cf8478502af1c030e1995855704b7391bba6debc87bd237ab92b9804d12",
+          "test": 61,
+          "train": 548
+        },
+        {
+          "sha256": "37e9dc5f8c770c532bf7e836110f8cc1cfc00cec537c5667bb8231a2026833a9",
+          "test": 61,
+          "train": 548
+        },
+        {
+          "sha256": "dd908335e17a487e6c0251b65e3104088bd3d0245a200d2ab037bac71d3ea5c8",
+          "test": 61,
+          "train": 548
+        },
+        {
+          "sha256": "f98a352220485f78fb26e62eb7dc3818c58e5404c82685b19e6b1e1c0b81e4b0",
+          "test": 61,
+          "train": 548
+        },
+        {
+          "sha256": "59d5435d8c429129adc26f91cbb4a79ec8bee4a769e3fc8a2dcf41547149fba0",
+          "test": 61,
+          "train": 548
+        },
+        {
+          "sha256": "f53b76150113269a1c32962a7c2c7e11eaa4d44115c2cf019919fd7ba49b7ec3",
+          "test": 61,
+          "train": 548
+        },
+        {
+          "sha256": "5bc620939b31ce3458c73faa2ede141f3363dcbe942172d5c4d7c2606cf9fcc1",
+          "test": 61,
+          "train": 548
+        },
+        {
+          "sha256": "c0a14429145cd6979987311e202aeff2f036ba19fe8c245f4d4714497f163197",
+          "test": 61,
+          "train": 548
+        },
+        {
+          "sha256": "38417e145cd16f5419c45c3875b356fcd0a3bc7f6794e1c654e8e9fffc013dd4",
+          "test": 61,
+          "train": 548
+        },
+        {
+          "sha256": "a2815c736eadfa7ee9d4633f2f6b42493f73ee9d3b62a7faa56c187446255108",
+          "test": 60,
+          "train": 549
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "4d4e54498ee9b622f107b3812f9d3e71bc43d39fda6103a88499e10c4d2e4e2b",
+      "key": "d15",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 58,
+      "name": "MLB 2018 Fielding Position",
+      "notes": "Classify one of eight recorded fielding positions for non-pitching players using their regular-season batting statistics. Use the first record per player name and exclude player and team identifiers. Pitchers and designated hitters are outside the fielding-role task.",
+      "one_per": [
+        "name"
+      ],
+      "origin": "mlb/2018-batter-season-statistics",
+      "predictors_sha256": "e2ea67f83ef66f7fe5211abb7942b5605b9193d23ec4b9c5ecb58b3b6112bddb",
+      "rows": 609,
+      "rows_with_missing": 0,
+      "source_features": [
+        "games",
+        "AB",
+        "R",
+        "H",
+        "doubles",
+        "triples",
+        "HR",
+        "RBI",
+        "walks",
+        "strike_outs",
+        "stolen_bases",
+        "caught_stealing_base",
+        "AVG",
+        "OBP",
+        "SLG",
+        "OPS"
+      ],
+      "split_source": "shuffled-701",
+      "target": "position",
+      "test_rows_with_train_match": 0,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/mlb_players_18.html"
+    },
+    "d16": {
+      "categorical": 8,
+      "classes": 3,
+      "data_sha256": "cbaf6eb0ae09f36ef6ff64efe6e31c1e2e18e2c0b95d5813a9ebb63ded19fd3f",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/NMES1988.csv",
+      "duplicate_rows": 0,
+      "exclude": [],
+      "features": 18,
+      "filename": "AER--NMES1988.csv",
+      "folds": [
+        {
+          "sha256": "bd772ea0a4ee74329bf0a7c7cab31a1931d63220dbef62ea682c93f2cbb9fa0f",
+          "test": 441,
+          "train": 3965
+        },
+        {
+          "sha256": "4c0abdeeef9a149e8d733b3b94c7fa7f0edfc29f7d5ee25189f73fb4320039ff",
+          "test": 441,
+          "train": 3965
+        },
+        {
+          "sha256": "1b9cc09bd9a069e22baf50c7dfe8077ba96ad458519ea5611295fc9354764472",
+          "test": 441,
+          "train": 3965
+        },
+        {
+          "sha256": "73a434bf1624794cfb408807b366ad9592953f229263bcb86a704df3c0a096f2",
+          "test": 441,
+          "train": 3965
+        },
+        {
+          "sha256": "563e562c5dac81d2a485463e23fe94a84146f4a6098337ba5c1ca113b59a9e76",
+          "test": 441,
+          "train": 3965
+        },
+        {
+          "sha256": "79c9aed8246ea3cec815c95ff147449bc65cdbb9d7e2d8a294a526265bfeda4a",
+          "test": 441,
+          "train": 3965
+        },
+        {
+          "sha256": "9c589ee9cf58d1906dddcd7da2bb6012c216259a3512f52baed5463a6d21b20c",
+          "test": 440,
+          "train": 3966
+        },
+        {
+          "sha256": "511d443abfbf6de17e7e588066b979b19b1ddf577798bc0c7f64ad65a1806894",
+          "test": 440,
+          "train": 3966
+        },
+        {
+          "sha256": "1302853f1bd05c07e7e748131b71c4370ec15739f930e26b24ff79233236596c",
+          "test": 440,
+          "train": 3966
+        },
+        {
+          "sha256": "3c6b3f3152b43dfd8ed90fcdfbfab6dae4bdb05c4bc5e17d9911c7f499a1abe3",
+          "test": 440,
+          "train": 3966
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "ed32bdf75cac7168e4e0f25c07067e83da2d722b267919e8627b394f410ba003",
+      "key": "d16",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 343,
+      "name": "Medicare Survey Self-Rated Health",
+      "notes": "Predict the three original self-rated health categories among older Medicare beneficiaries in the 1987\u20131988 National Medical Expenditure Survey. Predictors describe medical utilization, health conditions and demographics recorded in the cross-sectional extract.",
+      "origin": "deb-trivedi/national-medical-expenditure-survey-1987-1988",
+      "predictors_sha256": "df6c9cc433cd49ee56c524f2e5344c4ee5a01a29d97242309b6332adf15f0c05",
+      "rows": 4406,
+      "rows_with_missing": 0,
+      "source_features": [
+        "visits",
+        "nvisits",
+        "ovisits",
+        "novisits",
+        "emergency",
+        "hospital",
+        "chronic",
+        "adl",
+        "region",
+        "age",
+        "afam",
+        "gender",
+        "married",
+        "school",
+        "income",
+        "employed",
+        "insurance",
+        "medicaid"
+      ],
+      "split_source": "shuffled-701",
+      "target": "health",
+      "test_rows_with_train_match": 0,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/NMES1988.html"
+    },
+    "d17": {
+      "categorical": 12,
+      "classes": 6,
+      "data_sha256": "312d2b0126f8904641d26df72ebd8a9f61ec05f91fca129440ae7cded9d33f54",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Ecdat/Car.csv",
+      "duplicate_rows": 453,
+      "exclude": [],
+      "features": 69,
+      "filename": "Ecdat--Car.csv",
+      "folds": [
+        {
+          "sha256": "9659900dc2d1d4a67e792cce5c8eb89629cad0f7c2e01c198558a03473abe643",
+          "test": 466,
+          "train": 4188
+        },
+        {
+          "sha256": "d2c87a69886466d8217c5ed1a4f077c0bd284fde420e451427360ec1ba111f30",
+          "test": 466,
+          "train": 4188
+        },
+        {
+          "sha256": "c3534d2e26097bc3ba3908b77aa9ea91432280dbb494d857b38b7e310bc66839",
+          "test": 466,
+          "train": 4188
+        },
+        {
+          "sha256": "80267408e6f31867ad08321467bf42cde58b11a23cb8a1e9c340bd8560eef506",
+          "test": 466,
+          "train": 4188
+        },
+        {
+          "sha256": "81eb90953a1f02c48877f58632b0d7a79a18ee5f374215c0db649c79bad2169f",
+          "test": 465,
+          "train": 4189
+        },
+        {
+          "sha256": "77f35d789c735fd1ae8839918a82b1138d88b63b0022b5890b7fdc1d68f36b3f",
+          "test": 465,
+          "train": 4189
+        },
+        {
+          "sha256": "22249a9cfcde26be7f9f8e959ae8fc0cb6dffb640999403b9888e3b765fadd70",
+          "test": 465,
+          "train": 4189
+        },
+        {
+          "sha256": "08ed814a42c0a850e840f9d93aeb5110761a020a90d8c3acf0220f19436cee67",
+          "test": 465,
+          "train": 4189
+        },
+        {
+          "sha256": "5b5038bcadfd55edfe94fe958158966ef2a87c391e36a92b604172f342243938",
+          "test": 465,
+          "train": 4189
+        },
+        {
+          "sha256": "5fec5226869b63cd59d7bc850e2a3e3510bbb15c2284998e51d522db130b041a",
+          "test": 465,
+          "train": 4189
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "55bbf6b7e88a9aac0c4ebfa65532a1f0ca28f2e0d9e33b5ec8bef9d0cbdf3986",
+      "key": "d17",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 269,
+      "name": "US Stated Vehicle Choice",
+      "notes": "Predict which of six documented vehicle propositions an individual chose in a US survey. The outcomes are stated choices made by actual respondents. The predictors describe all offered alternatives and basic respondent circumstances.",
+      "origin": "mcfadden-train/vehicle-choice-survey",
+      "predictors_sha256": "0ea808579c6906ff8657bd3cd9b52b2698e0ee422515698086d5ec1844911dc8",
+      "rows": 4654,
+      "rows_with_missing": 0,
+      "source_features": [
+        "college",
+        "hsg2",
+        "coml5",
+        "type1",
+        "type2",
+        "type3",
+        "type4",
+        "type5",
+        "type6",
+        "fuel1",
+        "fuel2",
+        "fuel3",
+        "fuel4",
+        "fuel5",
+        "fuel6",
+        "price1",
+        "price2",
+        "price3",
+        "price4",
+        "price5",
+        "price6",
+        "range1",
+        "range2",
+        "range3",
+        "range4",
+        "range5",
+        "range6",
+        "acc1",
+        "acc2",
+        "acc3",
+        "acc4",
+        "acc5",
+        "acc6",
+        "speed1",
+        "speed2",
+        "speed3",
+        "speed4",
+        "speed5",
+        "speed6",
+        "pollution1",
+        "pollution2",
+        "pollution3",
+        "pollution4",
+        "pollution5",
+        "pollution6",
+        "size1",
+        "size2",
+        "size3",
+        "size4",
+        "size5",
+        "size6",
+        "space1",
+        "space2",
+        "space3",
+        "space4",
+        "space5",
+        "space6",
+        "cost1",
+        "cost2",
+        "cost3",
+        "cost4",
+        "cost5",
+        "cost6",
+        "station1",
+        "station2",
+        "station3",
+        "station4",
+        "station5",
+        "station6"
+      ],
+      "split_source": "shuffled-701",
+      "target": "choice",
+      "test_rows_with_train_match": 407,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/Car.html"
+    },
+    "d18": {
+      "categorical": 3,
+      "classes": 4,
+      "data_sha256": "73e67c42040103426d0b02ead6fe775111857c1b00d75d19f964b77c94937a3c",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/reshape2/tips.csv",
+      "duplicate_rows": 2,
+      "exclude": [],
+      "features": 6,
+      "filename": "reshape2--tips.csv",
+      "folds": [
+        {
+          "sha256": "e46bdc75c3f884ed2d08b05abc26128e6adc2667289979038b8014f58f196613",
+          "test": 25,
+          "train": 219
+        },
+        {
+          "sha256": "8e26cc8ac094c676e32d0f7b32dae31e5bab3d886129f86c403a84c006cd85c4",
+          "test": 25,
+          "train": 219
+        },
+        {
+          "sha256": "95a370de9324ecb7fd1140881dc8277096b432f60456159b2742422e40569d35",
+          "test": 25,
+          "train": 219
+        },
+        {
+          "sha256": "d162d1cfc5ea943feeaa4557c5b19fa0781eef032f9c63952e3576583726e572",
+          "test": 25,
+          "train": 219
+        },
+        {
+          "sha256": "df99b5e39f83dff990f646222f136ccb4a0ec0080865c8a922eabc71d3296b01",
+          "test": 24,
+          "train": 220
+        },
+        {
+          "sha256": "24b7a26ff651c648ab32ae07204f550ba0b4c058a28c1f4cc59796ed7bc2bcd0",
+          "test": 24,
+          "train": 220
+        },
+        {
+          "sha256": "9cb41b62dcfefd126b346ea0bf42de2dc738f8319155ee400f374b573aed6cb2",
+          "test": 24,
+          "train": 220
+        },
+        {
+          "sha256": "d31b2e36e40eca5fc6c468ae288135d1ffb28ddee799bbfc29e9e2f8e3e6993d",
+          "test": 24,
+          "train": 220
+        },
+        {
+          "sha256": "a8ee90d7196f5a5f214303b6ff47341a699314f508bbbc77390b87b6f707bd36",
+          "test": 24,
+          "train": 220
+        },
+        {
+          "sha256": "773147067677a949a40182b162235c548e8cabdad24221766415578971e918e4",
+          "test": 24,
+          "train": 220
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "cff079b2286a151a8ce07b3629e29b23d353f33e2bc59f27c0edeaefc8c80747",
+      "key": "d18",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 19,
+      "name": "Restaurant Bill Service Day",
+      "notes": "Classify the service day from recorded check amounts, meal period and party characteristics. The observations are 244 bills recorded by one waiter at one US restaurant. The source does not identify returning patrons.",
+      "origin": "bryant-smith/restaurant-tipping-case-study",
+      "predictors_sha256": "90e873d4e58f1660d4a3034700ed19cff21ad54381bf29f5d83001d29eb0f710",
+      "rows": 244,
+      "rows_with_missing": 0,
+      "source_features": [
+        "total_bill",
+        "tip",
+        "sex",
+        "smoker",
+        "time",
+        "size"
+      ],
+      "split_source": "shuffled-701",
+      "target": "day",
+      "test_rows_with_train_match": 2,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/reshape2/tips.html"
+    },
+    "d19": {
+      "categorical": 7,
+      "classes": 2,
+      "data_sha256": "d142067a4bad8835339f562f57dd2b402e9a5ba7f3b77238d72f0f4efa6fee54",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/HMDA.csv",
+      "duplicate_rows": 6,
+      "exclude": [],
+      "features": 13,
+      "filename": "AER--HMDA.csv",
+      "folds": [
+        {
+          "sha256": "13e4107db5217c1f1707db20d8ac789bac63265d524593c0703a30d481452bea",
+          "test": 238,
+          "train": 2142
+        },
+        {
+          "sha256": "8d2aa1ec93e148d28e86e467585e9da881917e09d58aaea9a5f3d0cd5189e490",
+          "test": 238,
+          "train": 2142
+        },
+        {
+          "sha256": "08001b886dc9e03e04de4db935a44e3458d8ce22d49f7cb6211a7228dddfba90",
+          "test": 238,
+          "train": 2142
+        },
+        {
+          "sha256": "1e3faa6ec2231935dda93bf58554e518861fb53bcb317a1ada3d25a90f64fd70",
+          "test": 238,
+          "train": 2142
+        },
+        {
+          "sha256": "c2dd28917dbe443192d498aab7d1e3263c0aec49175c5f4667c8c732cf6d1bfa",
+          "test": 238,
+          "train": 2142
+        },
+        {
+          "sha256": "f5518b0379f6340bd96c0f5435a725c257f55f74f742fb8e7d34dd627326963a",
+          "test": 238,
+          "train": 2142
+        },
+        {
+          "sha256": "93a98cabc581c68a0b4985f67132722ff9e3d5d3f79eb22621c8a72d346fa075",
+          "test": 238,
+          "train": 2142
+        },
+        {
+          "sha256": "989e080c9880b2c8da8c2f2588700a4ff37d0ccbd429b4056e5c05a394c2aaeb",
+          "test": 238,
+          "train": 2142
+        },
+        {
+          "sha256": "7dac8ad8bec4180ccbe7210af01ddd6ec0d6c28a276f3611f7bed77ec94cdffd",
+          "test": 238,
+          "train": 2142
+        },
+        {
+          "sha256": "9bc714290d0872aba68bdd8aeb41b28303b00e5ac410b4e2fabba8b4ecdafc68",
+          "test": 238,
+          "train": 2142
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "c95fb8eeededeff424cf38aa7358fc0b1d0422c04cc50a7063c9e72371cdeed2",
+      "key": "d19",
+      "kind": "binary",
+      "metric": "roc_auc",
+      "min_class_count": 285,
+      "name": "Boston Mortgage Application Denial",
+      "notes": "Predict the recorded decision on a mortgage application in the historical Boston Federal Reserve sample, using documented applicant and application characteristics.",
+      "origin": "boston-fed/1990-hmda-mortgage-applications",
+      "predictors_sha256": "30e4d51f0dfee27c272ac38b8a25c8ef0259b1ab4751c1b24214779dca0fd512",
+      "rows": 2380,
+      "rows_with_missing": 0,
+      "source_features": [
+        "pirat",
+        "hirat",
+        "lvrat",
+        "chist",
+        "mhist",
+        "phist",
+        "unemp",
+        "selfemp",
+        "insurance",
+        "condomin",
+        "afam",
+        "single",
+        "hschool"
+      ],
+      "split_source": "shuffled-701",
+      "target": "deny",
+      "test_rows_with_train_match": 6,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/HMDA.html"
+    },
+    "d20": {
+      "categorical": 1,
+      "classes": 2,
+      "data_sha256": "decba46a3dd49284fe7ced9af9af4d7f16421f926c98ccdc18150931b27ca698",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/carData/Wells.csv",
+      "duplicate_rows": 0,
+      "exclude": [],
+      "features": 4,
+      "filename": "carData--Wells.csv",
+      "folds": [
+        {
+          "sha256": "1992b2184298a15217abef29ce8594fc7742e29bfaa5e7043372146817bf918c",
+          "test": 302,
+          "train": 2718
+        },
+        {
+          "sha256": "6219a2578878c1e5524bcb1f55cec2d4bb188c75e24889ea4a0b92efedc98de2",
+          "test": 302,
+          "train": 2718
+        },
+        {
+          "sha256": "ba23a981dbca02619a77e2967d2e5056dac6b3bd89e0116c817f0a3fc6b094fa",
+          "test": 302,
+          "train": 2718
+        },
+        {
+          "sha256": "806fd624b4c8061cf6efb4e4bfe42f5cba484be902af7f4152eef109bce8cdb5",
+          "test": 302,
+          "train": 2718
+        },
+        {
+          "sha256": "5d2ed47864f7cd3068259ffcd2c158ee5af8a29f21494e6ad504741c787372f5",
+          "test": 302,
+          "train": 2718
+        },
+        {
+          "sha256": "494d06d8e16dccd61bd23b6b9eb9845d8c93e06f610c5f9f54414340eb5773ea",
+          "test": 302,
+          "train": 2718
+        },
+        {
+          "sha256": "ca48043c03d730c213ae7cdbcb812aaacbf6e7b9451fbeacd25006ada013a23a",
+          "test": 302,
+          "train": 2718
+        },
+        {
+          "sha256": "74ebecafd3a19ef7999d3624f8fcf860c55c1946c59c6fdcb9fd50797a08b8a2",
+          "test": 302,
+          "train": 2718
+        },
+        {
+          "sha256": "2af8710a16f9acb004f847f2e24e7b569ae813214ed7f2c7b087b06157ddb84c",
+          "test": 302,
+          "train": 2718
+        },
+        {
+          "sha256": "8399f1fb61aec43e8dda20836fa1ee1467dcde5bcf5ea5707227e39dc741a07a",
+          "test": 302,
+          "train": 2718
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "f0e276d724b7e1eab6a20727ea6b5d2a107bff57ee614e8fbb9061c76391d1d0",
+      "key": "d20",
+      "kind": "binary",
+      "metric": "roc_auc",
+      "min_class_count": 1283,
+      "name": "Bangladesh Arsenic Well Switching",
+      "notes": "Predict whether a household switched drinking-water wells following an arsenic screening project, using the old well measurements and household survey responses.",
+      "origin": "gelman-hill/bangladesh-arsenic-wells",
+      "predictors_sha256": "cce154cfc3bd173fcd05fdd41f10cffa527759978ed34afa64049ef60eca5671",
+      "rows": 3020,
+      "rows_with_missing": 0,
+      "source_features": [
+        "arsenic",
+        "distance",
+        "education",
+        "association"
+      ],
+      "split_source": "shuffled-701",
+      "target": "switch",
+      "test_rows_with_train_match": 0,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/carData/Wells.html"
+    },
+    "d21": {
+      "categorical": 2,
+      "classes": 2,
+      "data_sha256": "4e2da1ce02921037e2add0b2474b4252e693cc6fd93020b763500bf660ed80d0",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/email.csv",
+      "duplicate_rows": 203,
+      "exclude": [
+        "sent_email",
+        "time"
+      ],
+      "features": 18,
+      "filename": "openintro--email.csv",
+      "folds": [
+        {
+          "sha256": "b6e375fb08c55f698809ac55caab0cf80b5932a53831f6a690d930def1ec0e46",
+          "test": 393,
+          "train": 3528
+        },
+        {
+          "sha256": "e427c1dc1a25acdf37c4146484c1b99a6519f623c0b3d793281e492c34db3476",
+          "test": 392,
+          "train": 3529
+        },
+        {
+          "sha256": "b026894d041575095aa6ec88395f2474af8cc217088ac667128a50842e44e229",
+          "test": 392,
+          "train": 3529
+        },
+        {
+          "sha256": "7171e2b1a983b7fcaeaa4c29f5e02b4f1db2e4ea2faf391c1b2ffebc6c5f10c4",
+          "test": 392,
+          "train": 3529
+        },
+        {
+          "sha256": "4db85e9169543076b17c7fcb93c372ff4748c3287f3cbb8622509a5345848e33",
+          "test": 392,
+          "train": 3529
+        },
+        {
+          "sha256": "e047113f8c0bc929e36553426a150312f311655916ae9f5e62af77ac72a5471d",
+          "test": 392,
+          "train": 3529
+        },
+        {
+          "sha256": "ff6d095c1a85a19d395e44b46da1437aba5f7d62dc93d6bb433f4a366b944d52",
+          "test": 392,
+          "train": 3529
+        },
+        {
+          "sha256": "ef750e7719284efa32dbae027f2e09530870d9afb6eef1f96aa80dfc0fbe6ce2",
+          "test": 392,
+          "train": 3529
+        },
+        {
+          "sha256": "8e4e87759b80d3ba81bf513b6216b52ea3d27e124d53907782e232e4009c6d0e",
+          "test": 392,
+          "train": 3529
+        },
+        {
+          "sha256": "f9f78723ac5bf3bf7313479176156a248fbe9d642706ec4bfe7723aca829c5fb",
+          "test": 392,
+          "train": 3529
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "1737b3f50d96f45ad67892f6dc7b66acda266011e2977a572454cd10d28cc545",
+      "key": "d21",
+      "kind": "binary",
+      "metric": "roc_auc",
+      "min_class_count": 367,
+      "name": "OpenIntro Inbox Spam",
+      "notes": "Classify incoming mail using message characteristics from a single inbox in early 2012. Exclude exact timestamps and the sent-email history indicator. This inbox is independent of the historical Spambase corpus.",
+      "origin": "openintro/single-email-inbox-2012",
+      "predictors_sha256": "f183c00bf7eee6c9f605b343339869089ec0d98fad4c2f87d74e40ea956bd902",
+      "rows": 3921,
+      "rows_with_missing": 0,
+      "source_features": [
+        "to_multiple",
+        "from",
+        "cc",
+        "image",
+        "attach",
+        "dollar",
+        "winner",
+        "inherit",
+        "viagra",
+        "password",
+        "num_char",
+        "line_breaks",
+        "format",
+        "re_subj",
+        "exclaim_subj",
+        "urgent_subj",
+        "exclaim_mess",
+        "number"
+      ],
+      "split_source": "shuffled-701",
+      "target": "spam",
+      "test_rows_with_train_match": 190,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/email.html"
+    },
+    "d22": {
+      "categorical": 28,
+      "classes": 2,
+      "data_sha256": "f9df4fc224dbd40e69508ca0003f2ec96545a84d444f2bef4c94b31534423fad",
+      "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/medicaldata/indo_rct.csv",
+      "duplicate_rows": 22,
+      "exclude": [
+        "id",
+        "bleed",
+        "risk"
+      ],
+      "features": 29,
+      "filename": "medicaldata--indo_rct.csv",
+      "folds": [
+        {
+          "sha256": "8eb8eeb1ceaf08b5fabab87b9e3d1185c5db44b6256fc7e4f5eec6647f803efe",
+          "test": 61,
+          "train": 541
+        },
+        {
+          "sha256": "af8b9c20e097694316e0cd7fe0dc2c9933c776a489706c210bd2337b00812d5b",
+          "test": 61,
+          "train": 541
+        },
+        {
+          "sha256": "84321768ddc7bcca69f56ca707b2a7d7d83b5f833baae431c1d9155b3104783e",
+          "test": 60,
+          "train": 542
+        },
+        {
+          "sha256": "250ebb210bb625b9f9f4cda48513f7288da3ed7249f27a5d2ae7013bd44fbca2",
+          "test": 60,
+          "train": 542
+        },
+        {
+          "sha256": "b6f34ab8b7237d681b34143aca1cb7899ad6db7c918adf10b8298dad39297096",
+          "test": 60,
+          "train": 542
+        },
+        {
+          "sha256": "380b188ddf793147befbe58f76d2789b6302abad91169d9b759360b794047f34",
+          "test": 60,
+          "train": 542
+        },
+        {
+          "sha256": "dfde671cbe4ebedab74ea5eac8217d1ebf319c29211d07da31cfe70f8cdafb02",
+          "test": 60,
+          "train": 542
+        },
+        {
+          "sha256": "58caaf2e5b9a1b18842635be8caaa870ca1b5f43a3f3c5f672e8a9e938f9cbe5",
+          "test": 60,
+          "train": 542
+        },
+        {
+          "sha256": "00be6d416441e761b0e245ec640a0c447368f49b8aec87b10b06a3d456182cf2",
+          "test": 60,
+          "train": 542
+        },
+        {
+          "sha256": "883f1f83e9d84646f478e4a313722fc1aa2157c79203ff45f7efc578dd5a4805",
+          "test": 60,
+          "train": 542
+        }
+      ],
+      "group": "rdata",
+      "input_sha256": "3bac15b43593d8cdba45b41406e3845152ac403edc27f3da011fce4aab8727be",
+      "key": "d22",
+      "kind": "binary",
+      "metric": "roc_auc",
+      "min_class_count": 79,
+      "name": "Post-ERCP Pancreatitis Trial Outcome",
+      "notes": "Predict the recorded occurrence of pancreatitis after ERCP from participant and procedure characteristics and assigned treatment. Each randomized participant appears once. Exclude the subject ID, subsequent bleeding and the composite risk score.",
+      "origin": "elmunzer-higgins/indomethacin-ercp-randomized-trial",
+      "predictors_sha256": "4299e27fb5c75bacca5d5ee79cd62f31f9ac40b4db0848b11e99c486e4fb23af",
+      "rows": 602,
+      "rows_with_missing": 0,
+      "source_features": [
+        "site",
+        "age",
+        "gender",
+        "sod",
+        "pep",
+        "recpanc",
+        "psphinc",
+        "precut",
+        "difcan",
+        "pneudil",
+        "amp",
+        "paninj",
+        "acinar",
+        "brush",
+        "asa81",
+        "asa325",
+        "asa",
+        "prophystent",
+        "therastent",
+        "pdstent",
+        "sodsom",
+        "bsphinc",
+        "bstent",
+        "chole",
+        "pbmal",
+        "train",
+        "status",
+        "type",
+        "rx"
+      ],
+      "split_source": "shuffled-701",
+      "target": "outcome",
+      "test_rows_with_train_match": 20,
+      "url": "https://vincentarelbundock.github.io/Rdatasets/doc/medicaldata/indo_rct.html"
+    },
+    "o01": {
+      "categorical": 25,
+      "classes": 9,
+      "data_sha256": "669ea22e91f3acbe5584894e7c0a5c4609fc6a49e6252d4f56df07c2f4427cb7",
+      "data_url": "https://openml.org/data/v1/download/21854494/Midwest_Survey_nominal.arff",
+      "dataset_id": 42532,
+      "drop_missing_target": true,
+      "duplicate_rows": 60,
+      "exclude": [
+        "In_your_own_words,_what_would_you_call_the_part_of_?",
+        "ZIP_Code"
+      ],
+      "features": 25,
+      "folds": [
+        {
+          "sha256": "6b8d5619e072d9451498a37612e277e78a02437598341e017cff836170481682",
+          "test": 250,
+          "train": 2244
+        },
+        {
+          "sha256": "683feadb7a48f1de01bd10aee431f6a971a2ed2f1e90f2a0c95d2e2769c24981",
+          "test": 250,
+          "train": 2244
+        },
+        {
+          "sha256": "283c0e25d0802107c20b0deb4a929221292298dbeb8c70103bc82fd4ea3983c6",
+          "test": 250,
+          "train": 2244
+        },
+        {
+          "sha256": "550ff30072226cc7aeb5ab44614bcdf584c5582edbaa52dc8a012ebd331e55a4",
+          "test": 250,
+          "train": 2244
+        },
+        {
+          "sha256": "182e673ad5bef7acfe0eb6d73f43076b21f72e5e5251522a3dc1a39e0a6e9372",
+          "test": 249,
+          "train": 2245
+        },
+        {
+          "sha256": "6d735fc574d205d5fc4bbf31bd74bfd42cdc03a0bfa03a077ddd41a45f588d63",
+          "test": 249,
+          "train": 2245
+        },
+        {
+          "sha256": "6160b09467b35a6a473c5780826a6dd01dd9a14954097f2e6711cac2385d8018",
+          "test": 249,
+          "train": 2245
+        },
+        {
+          "sha256": "b4ae97f3a2b30f9eb85526a2d0a3dfeba9308f2d7fb822ad72892811e766ccdb",
+          "test": 249,
+          "train": 2245
+        },
+        {
+          "sha256": "a2d5b71da0bf753385d495d2afeb73e3aa30ea7564e8a5f010e0b3e213dadd74",
+          "test": 249,
+          "train": 2245
+        },
+        {
+          "sha256": "44358e02a5ef074e87e110929a28626b8be551ccedf783a7573feb665d6bbc3c",
+          "test": 249,
+          "train": 2245
+        }
+      ],
+      "group": "openml",
+      "input_sha256": "9d748c34f9b4123f36a09e259d0dfdb172bc6bf1a2b3a3734a9c5e9407736888",
+      "key": "o01",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 94,
+      "name": "Midwest survey census region",
+      "notes": "Predict the respondent\u2019s reported census region from demographics and perceptions of which states count as Midwestern. Remove the geographic identifier and the free-text description of the respondent\u2019s location. Retain all 2,494 respondents with a reported census region.",
+      "origin": "fivethirtyeight/midwest-region-survey",
+      "origin_reference": "https://github.com/fivethirtyeight/data/tree/master/region-survey",
+      "predictors_sha256": "d21144a4c4ea1db0cd2dbf63e69e968e97ea14cf9615d71f76f24dcf060e3a07",
+      "rows": 2494,
+      "rows_with_missing": 73,
+      "source_features": [
+        "Personally_identification_as_a_Midwesterner?",
+        "Illinois_in_MW?",
+        "Indiana_in_MW?",
+        "Iowa_in_MW?",
+        "Kansas_in_MW?",
+        "Michigan_in_MW?",
+        "Minnesota_in_MW?",
+        "Missouri_in_MW?",
+        "Nebraska_in_MW?",
+        "North_Dakota_in_MW?",
+        "Ohio_in_MW?",
+        "South_Dakota_in_MW?",
+        "Wisconsin_in_MW?",
+        "Arkansas_in_MW?",
+        "Colorado_in_MW?",
+        "Kentucky_in_MW?",
+        "Oklahoma_in_MW?",
+        "Pennsylvania_in_MW?",
+        "West_Virginia_in_MW?",
+        "Montana_in_MW?",
+        "Wyoming_in_MW?",
+        "Gender",
+        "Age",
+        "Household_Income",
+        "Education"
+      ],
+      "source_rows": 2778,
+      "split_source": "shuffled-701",
+      "target": "Location_(Census_Region)",
+      "test_rows_with_train_match": 54,
+      "url": "https://www.openml.org/d/42532"
+    },
+    "o02": {
+      "categorical": 32,
+      "classes": 3,
+      "data_sha256": "1738abb8993a0cb978292ba332d152878c9fd1e4d5221ad61dedb9ed36527bb9",
+      "data_url": "https://openml.org/data/v1/download/22121420/OSMI_Mental_Health_in_Tech_Survey.arff",
+      "dataset_id": 46720,
+      "duplicate_rows": 0,
+      "exclude": [
+        "reason_physical_interview",
+        "reason_mental_interview",
+        "diagnosed_condition",
+        "suspected_condition",
+        "professional_diagnosis_details",
+        "gender",
+        "work_position",
+        "age",
+        "country_live",
+        "state_live",
+        "country_work",
+        "state_work",
+        "family_mental_history",
+        "past_mental_disorder",
+        "current_mental_disorder",
+        "professional_diagnosis",
+        "sought_treatment",
+        "work_interfere_treated",
+        "work_interfere_untreated",
+        "reveal_mental_clients",
+        "negative_impact_client",
+        "reveal_mental_coworkers",
+        "negative_impact_coworker",
+        "productivity_affected_mental",
+        "worktime_affected_percent"
+      ],
+      "features": 37,
+      "folds": [
+        {
+          "sha256": "f337f4b3e20598692c5e994cec06896a0b2185ca4f462c8fe63bb908fa8269b6",
+          "test": 144,
+          "train": 1289
+        },
+        {
+          "sha256": "28acdcea7d85ca6ac74cb1237d08878feaabf65f3cbf02e66a51195a6518a1f5",
+          "test": 144,
+          "train": 1289
+        },
+        {
+          "sha256": "75998cf8bc2d65895f419666621ef2c863d42ff0a6122993421f755fb5998881",
+          "test": 144,
+          "train": 1289
+        },
+        {
+          "sha256": "8ace1564b7ce752fb71bd4e9abbd2907257eb5609718080af4949ed56a20a039",
+          "test": 143,
+          "train": 1290
+        },
+        {
+          "sha256": "aa4c143e05b2880391aaf85a3e1d4678fae59e6b65330c6b41dd0af1582500a8",
+          "test": 143,
+          "train": 1290
+        },
+        {
+          "sha256": "a82b9574a1465f092cda737b21f34ba6ba31db42ed932af36584274812544ae2",
+          "test": 143,
+          "train": 1290
+        },
+        {
+          "sha256": "9457012ef8bcac71342121f96c4d009cfdb8f30a1098843597c34eaeddfd7fe9",
+          "test": 143,
+          "train": 1290
+        },
+        {
+          "sha256": "2f6d59cc6837dea22c84b532d218999a225e4466aa6783a2f9034e9b6fd9751e",
+          "test": 143,
+          "train": 1290
+        },
+        {
+          "sha256": "970162f1f87498c4f498b29f5bc89827b5f3ee087ffa69aa3ca4a24a9187439a",
+          "test": 143,
+          "train": 1290
+        },
+        {
+          "sha256": "244b4a081d999695cddc244cdaea249511a8708acc5decc5a9f9e5c5ff5b17e7",
+          "test": 143,
+          "train": 1290
+        }
+      ],
+      "group": "openml",
+      "input_sha256": "8b61616fe8edad219feabaf436de2976b3a2d36a8189c2caa7ca54cc844a941d",
+      "key": "o02",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 333,
+      "name": "Tech workplace remote-work frequency",
+      "notes": "Predict reported never, sometimes or always working remotely in the 2016 Open Sourcing Mental Illness survey. Use employment setting and policy responses. Exclude work and home locations, free-text responses, job titles, age, gender and personal diagnosis or treatment fields.",
+      "origin": "osmi/mental-health-in-tech-2016",
+      "origin_reference": "https://www.kaggle.com/datasets/osmi/mental-health-in-tech-2016",
+      "predictors_sha256": "e8fd53162efc5c68a34a5ce2c522b0493285d6941b37b22cbecb12eccec0e081",
+      "rows": 1433,
+      "rows_with_missing": 1433,
+      "source_features": [
+        "self_employed",
+        "num_employees",
+        "employer_tech",
+        "role_tech_related",
+        "mental_health_benefits",
+        "know_mental_health_options",
+        "employer_discussed_mental_health",
+        "employer_mental_health_resources",
+        "anonymity_protected",
+        "medical_leave_mental_health",
+        "discuss_mental_negative",
+        "discuss_physical_negative",
+        "comfort_coworkers_mental",
+        "comfort_supervisor_mental",
+        "employer_serious_mental_vs_physical",
+        "observed_negative_consequences",
+        "medical_coverage_mental",
+        "know_local_mental_resources",
+        "previous_employers",
+        "prev_employer_mental_benefits",
+        "prev_employer_aware_options",
+        "prev_employer_discussed_mental",
+        "prev_employer_mental_resources",
+        "prev_anonymity_protected",
+        "prev_discuss_mental_negative",
+        "prev_discuss_physical_negative",
+        "prev_comfort_coworkers",
+        "prev_comfort_supervisor",
+        "prev_employer_serious_mental",
+        "prev_observed_negative",
+        "bring_up_physical_interview",
+        "bring_up_mental_interview",
+        "mental_identity_career_negative",
+        "coworker_negative_view_mental",
+        "share_mental_friends_family",
+        "unsupportive_response_workplace",
+        "less_likely_reveal_mental"
+      ],
+      "source_rows": 1433,
+      "split_source": "official",
+      "splits_sha256": "38df5bbf5b337b2675e45be87648f02eafef25725f22f249b328754ef93600f8",
+      "splits_url": "https://openml.org/api_splits/get/363428/Task_363428_splits.arff",
+      "target": "remote_work",
+      "task_id": 363428,
+      "test_rows_with_train_match": 0,
+      "url": "https://www.openml.org/d/46720"
+    },
+    "o03": {
+      "categorical": 1,
+      "classes": 3,
+      "data_sha256": "afc3bb25fa7af3cd89f1538f632ac56d302ff882312a0b3f42579f4915ba5fa9",
+      "data_url": "https://openml.org/data/v1/download/52566/analcatdata_halloffame.arff",
+      "dataset_id": 454,
+      "duplicate_rows": 0,
+      "exclude": [
+        "Player"
+      ],
+      "features": 16,
+      "folds": [
+        {
+          "sha256": "4ab55a553f51ee556617827ffcaefffb766c76b90664109e58f14154f6e7ce75",
+          "test": 134,
+          "train": 1206
+        },
+        {
+          "sha256": "d98c557099395e2e04353ed55c35bb7b20764e5291b271145e4d1fa84d4d2ad4",
+          "test": 134,
+          "train": 1206
+        },
+        {
+          "sha256": "ed1ad635383cbff494d69dd81b27294edf154a0b5043f864f3e263329706f7d1",
+          "test": 134,
+          "train": 1206
+        },
+        {
+          "sha256": "e6df6fd931de9db9ec5af2efc978aacdfb383efa27253bba13fb4a5af7935011",
+          "test": 134,
+          "train": 1206
+        },
+        {
+          "sha256": "8d4501e17432d4c90454959409006d9183b67a16d810d67872a5445a81618601",
+          "test": 134,
+          "train": 1206
+        },
+        {
+          "sha256": "0427c6dfdc0f2ffeb47a270235011018d0c81e01a135a05b775ca124e1051ac0",
+          "test": 134,
+          "train": 1206
+        },
+        {
+          "sha256": "d3d86e466dceb1cebc653e6daf70a93d9a714373a1678f42ba57ea566bac875d",
+          "test": 134,
+          "train": 1206
+        },
+        {
+          "sha256": "e9f48266b19ecab3b290a6112e1edca0e2bef16042780f3d735b8ba938a08747",
+          "test": 134,
+          "train": 1206
+        },
+        {
+          "sha256": "6a509fb5b4a31457160b19ba6de983f39f7245b9575eb25d1d79645a1cd2a353",
+          "test": 134,
+          "train": 1206
+        },
+        {
+          "sha256": "8f46714cb795d1a3874d64f80e95bc8bf03c372b16a4be30176999023106b7bd",
+          "test": 134,
+          "train": 1206
+        }
+      ],
+      "group": "openml",
+      "input_sha256": "9df1e30d20c0a6b77ce52d4516b167aed7fa03d41ef6b274a78a2b559662e193",
+      "key": "o03",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 57,
+      "name": "Baseball Hall of Fame election route",
+      "notes": "One row per player from Cochran\u2019s historical career table. Classify no induction, election by the Baseball Writers Association of America, or selection by the Old Timers or Veterans Committee. Use career statistics recorded independently of the election route. Remove the player name.",
+      "origin": "cochran/baseball-hall-of-fame-career-statistics",
+      "origin_reference": "https://search.r-project.org/CRAN/refmans/UsingR/html/hall.fame.html",
+      "predictors_sha256": "d32c597baa2cf663882cbba43765299f3908a7545cb570db5c32eac5b655f459",
+      "rows": 1340,
+      "rows_with_missing": 20,
+      "source_features": [
+        "Number_seasons",
+        "Games_played",
+        "At_bats",
+        "Runs",
+        "Hits",
+        "Doubles",
+        "Triples",
+        "Home_runs",
+        "RBIs",
+        "Walks",
+        "Strikeouts",
+        "Batting_average",
+        "On_base_pct",
+        "Slugging_pct",
+        "Fielding_ave",
+        "Position"
+      ],
+      "source_rows": 1340,
+      "split_source": "official",
+      "splits_sha256": "77975bd18a06162140805a79c4f92cdd54cd580d940a4bdc4c4c5f69f53758d2",
+      "splits_url": "https://openml.org/api_splits/get/3546/Task_3546_splits.arff",
+      "target": "Hall_of_Fame",
+      "task_id": 3546,
+      "test_rows_with_train_match": 0,
+      "url": "https://www.openml.org/d/454"
+    },
+    "o04": {
+      "categorical": 0,
+      "classes": 5,
+      "data_sha256": "62786d877a8be3e37074bb7ebe9f016b7ab50be740cf3e1a41941df1cd6b270d",
+      "data_url": "https://openml.org/data/v1/download/4965246/ecoli.arff",
+      "dataset_id": 40671,
+      "duplicate_rows": 0,
+      "exclude": [],
+      "features": 7,
+      "folds": [
+        {
+          "sha256": "2b0fbb2a7af47cd4ed15f11ec4a97f9920c31a5d9980103d1cd8a6f8d5efc4d4",
+          "test": 33,
+          "train": 294
+        },
+        {
+          "sha256": "1e47cfe89cce20e8e1a5cd9c3778df1396ffdcab19fb4494759f2bdac73e7468",
+          "test": 33,
+          "train": 294
+        },
+        {
+          "sha256": "90741abb89d4c707181990929f04166f44271194f61539b2855b6798b9e8f769",
+          "test": 33,
+          "train": 294
+        },
+        {
+          "sha256": "d55ee5fe1e67f7e2bf48638b7c7c5bfbc34bfdc4752ea3a3b90ca8a5f40ebb5b",
+          "test": 33,
+          "train": 294
+        },
+        {
+          "sha256": "1118b10f15ca6fc8ac813b969a8ac93aa68d021131b7ec9adc9ee2741e14ea61",
+          "test": 33,
+          "train": 294
+        },
+        {
+          "sha256": "6b6d9d9c252d01b8416c608bc1ef4429578df11fe19b2e3a41edeb31488d49e1",
+          "test": 33,
+          "train": 294
+        },
+        {
+          "sha256": "d00dda7de40f1f599be985871644377640908a3a1f7eddbdf2564bcc6bc58ea5",
+          "test": 33,
+          "train": 294
+        },
+        {
+          "sha256": "923513cbc74812fa4ff3ceff5c309d1be8f249594f29c59aa4792e4f9a99c196",
+          "test": 32,
+          "train": 295
+        },
+        {
+          "sha256": "625d149fb7a038d197db7ab441c9eccc6ea0403a5ffec303288fb1aeaead64d2",
+          "test": 32,
+          "train": 295
+        },
+        {
+          "sha256": "a810bcc051059c748b5af5afc60ddf0d93aa7980bfa5bad8700ed87ed523d635",
+          "test": 32,
+          "train": 295
+        }
+      ],
+      "group": "openml",
+      "input_sha256": "c0351559060ff5f25c6e934ad4d4b23933c747dd717a389275820680a919b735",
+      "key": "o04",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 20,
+      "name": "E. coli protein localization",
+      "notes": "Use the published five-class PMLB snapshot of experimentally annotated E. coli protein locations. The snapshot contains one feature vector per protein and omits the three rare locations present in the original UCI table. This bacterial collection is distinct from the separate yeast corpus.",
+      "origin": "nakai-kanehisa/ecoli-protein-localization",
+      "origin_reference": "https://archive.ics.uci.edu/dataset/39/ecoli",
+      "predictors_sha256": "989efc864d80f60bed7312f7ca344c8d759a1f452b5d4d21900d22c045de41ec",
+      "rows": 327,
+      "rows_with_missing": 0,
+      "source_features": [
+        "mcg",
+        "gvh",
+        "lip",
+        "chg",
+        "aac",
+        "alm1",
+        "alm2"
+      ],
+      "source_rows": 327,
+      "split_source": "official",
+      "splits_sha256": "0b1a49724423452cb808941bcc96b9814148af664fcc493575ab126959c63fb0",
+      "splits_url": "https://openml.org/api_splits/get/146198/Task_146198_splits.arff",
+      "target": "class",
+      "task_id": 146198,
+      "test_rows_with_train_match": 0,
+      "url": "https://www.openml.org/d/40671"
+    },
+    "o05": {
+      "categorical": 15,
+      "classes": 2,
+      "data_sha256": "6e792f09b2d59d0500a2ba9a5975b31b5eef9534b98f5bf87ab8047452e4c45e",
+      "data_url": "https://openml.org/data/v1/download/1854224/cylinder-bands.arff",
+      "dataset_id": 6332,
+      "duplicate_rows": 0,
+      "exclude": [
+        "timestamp",
+        "cylinder_number",
+        "customer",
+        "job_number",
+        "press",
+        "unit_number",
+        "ink_color",
+        "cylinder_division"
+      ],
+      "features": 31,
+      "first_per_unit": [
+        "cylinder_number",
+        "timestamp"
+      ],
+      "folds": [
+        {
+          "sha256": "a40b362ae59501c1c1cedcb26f60a717ea9debe5c9bc2241892f8883f36e5bbf",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "f27a1a0d1183bd3a0ed3f485b04cef6a80b177d3440874f3559b61276ac69206",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "e915299bb7e183e293aa9376dc290a054ed9575428c25047d7ff23f227d51f16",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "8cdfc62f03df19d5d0f199d273777d7ab5f539ef98f8a3391d7210935b9b3b2c",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "ee512d88d774f1dd57984df3e71271c3dd8c127237a0a59a9233057a4260f36d",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "15ca79d2ea9d85e1495ef11048c52ed52d881a3b4c0915e9cc2e3b00f78a7c92",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "a3499a7747f03cd069a55a2e30261b18792bb00c7a23dd56408dadbc83c365c5",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "c691044910bd3df7b8e792d4ea440a3d18bb293afa5b6f210e8c8d4975165f6f",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "1f2f77f5a1af9db60d361e9f1ffbe7a98fdf91db884fa5700e916e4c402c0f4e",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "dcb0fe69cf23cafedb39d81556ee7e921294a6fa7b2796e10971141b3c2c5df8",
+          "test": 42,
+          "train": 387
+        }
+      ],
+      "group": "openml",
+      "input_sha256": "de12fb294991be320409fc94de87eea625b5a72919197ad5e8475697c29d2a9f",
+      "key": "o05",
+      "kind": "binary",
+      "metric": "roc_auc",
+      "min_class_count": 173,
+      "name": "Printing-cylinder banding",
+      "notes": "Predict banding from printing conditions. Retain the earliest documented run per physical cylinder using the recorded date and source row order for same-date ties. Drop the cylinder, customer, job and equipment identifiers, timestamp and constant columns. Use the standard study split because the published OpenML split indexes the unfiltered runs.",
+      "origin": "uci/cylinder-bands",
+      "origin_reference": "https://archive.ics.uci.edu/dataset/32/cylinder+bands",
+      "predictors_sha256": "03f921e912c4b482e203ec72984f31e5d8e037d301584e21ed10610ac4e1878c",
+      "rows": 429,
+      "rows_with_missing": 205,
+      "source_features": [
+        "grain_screened",
+        "proof_on_ctd_ink",
+        "blade_mfg",
+        "paper_type",
+        "ink_type",
+        "direct_steam",
+        "solvent_type",
+        "type_on_cylinder",
+        "press_type",
+        "cylinder_size",
+        "paper_mill_location",
+        "plating_tank",
+        "proof_cut",
+        "viscosity",
+        "caliper",
+        "ink_temperature",
+        "humifity",
+        "roughness",
+        "blade_pressure",
+        "varnish_pct",
+        "press_speed",
+        "ink_pct",
+        "solvent_pct",
+        "ESA_Voltage",
+        "ESA_Amperage",
+        "wax",
+        "hardener",
+        "roller_durometer",
+        "current_density",
+        "anode_space_ratio",
+        "chrome_content"
+      ],
+      "source_rows": 540,
+      "split_source": "shuffled-701",
+      "target": "band_type",
+      "test_rows_with_train_match": 0,
+      "url": "https://www.openml.org/d/6332"
+    },
+    "o06": {
+      "categorical": 0,
+      "classes": 2,
+      "data_sha256": "2d5cd15a541f72a46ececf2332e611944752cce78a79d1a3311bec8fbb51d10e",
+      "data_url": "https://openml.org/data/v1/download/1592279/ozone-level-8hr.arff",
+      "dataset_id": 1487,
+      "duplicate_rows": 9,
+      "exclude": [],
+      "features": 72,
+      "folds": [
+        {
+          "sha256": "d9408d2935a01e13637030e214b93b8030430e337b2a41d9b965f531c75c1c51",
+          "test": 254,
+          "train": 2280
+        },
+        {
+          "sha256": "ab7c34d5aea950ce049d922e4aaa1ca1cfd4340fdc476315b3eec68d00ab0c24",
+          "test": 254,
+          "train": 2280
+        },
+        {
+          "sha256": "63d145f84fb2620aa0b79986b61ab70f8175ab1554efdfd726729f7bf7d7438c",
+          "test": 254,
+          "train": 2280
+        },
+        {
+          "sha256": "f941252a7901247d1d00fe31e1305f0108484d80e3077c8f6d9953213d394898",
+          "test": 254,
+          "train": 2280
+        },
+        {
+          "sha256": "aea21689b4891afa04249b2c4a119397ceabd0be466f4ca570ff06ed6ca6351c",
+          "test": 253,
+          "train": 2281
+        },
+        {
+          "sha256": "af73f755c2560ad9630d4ec20992dc7b2525a0dc2123e0a29dee4c51aa7cd44a",
+          "test": 253,
+          "train": 2281
+        },
+        {
+          "sha256": "afcc404d8ba6c3da47db5c84dfa3382e02d6763c8402fe4345be3e500d42ebed",
+          "test": 253,
+          "train": 2281
+        },
+        {
+          "sha256": "e657a05e78b30faa44afa2c188334eb7ff791d0ee292ede776baba10404a03c5",
+          "test": 253,
+          "train": 2281
+        },
+        {
+          "sha256": "39cccc62d1a08678fcabb3377384947bf47e39203eda15c53964c463f8580aef",
+          "test": 253,
+          "train": 2281
+        },
+        {
+          "sha256": "8dbac007b169f2c35f7b1ee0d4205e141f28cab4b849ee7d1f690c031dc9dca6",
+          "test": 253,
+          "train": 2281
+        }
+      ],
+      "group": "openml",
+      "input_sha256": "7ec429f9861ffd5c66bad5490ac1dd3ab0ad92f8f70f58e205cf8c4fbd1dd1ec",
+      "key": "o06",
+      "kind": "binary",
+      "metric": "roc_auc",
+      "min_class_count": 160,
+      "name": "Houston-area eight-hour ozone exceedance",
+      "notes": "Classify measured eight-hour ozone exceedance days in 1998\u20132004 using the published 72 weather covariates. These consist of wind, temperature, humidity, pressure and precipitation measurements. The published folds mix dates, so this measures classification of held-out days within the collection and does not evaluate future-year forecasting.",
+      "origin": "uci/ozone-level-detection",
+      "origin_reference": "https://archive.ics.uci.edu/dataset/172/ozone+level+detection",
+      "predictors_sha256": "a2c445663567c4cb691c7e9bad3a92cd5f4e74f5cece7b11000ab110f37d1f78",
+      "rows": 2534,
+      "rows_with_missing": 0,
+      "source_features": [
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "V29",
+        "V30",
+        "V31",
+        "V32",
+        "V33",
+        "V34",
+        "V35",
+        "V36",
+        "V37",
+        "V38",
+        "V39",
+        "V40",
+        "V41",
+        "V42",
+        "V43",
+        "V44",
+        "V45",
+        "V46",
+        "V47",
+        "V48",
+        "V49",
+        "V50",
+        "V51",
+        "V52",
+        "V53",
+        "V54",
+        "V55",
+        "V56",
+        "V57",
+        "V58",
+        "V59",
+        "V60",
+        "V61",
+        "V62",
+        "V63",
+        "V64",
+        "V65",
+        "V66",
+        "V67",
+        "V68",
+        "V69",
+        "V70",
+        "V71",
+        "V72"
+      ],
+      "source_rows": 2534,
+      "split_source": "official",
+      "splits_sha256": "ede9566be8de4adcd46935655c47a7724fb067b6a526c730dbd8d0e85d23752e",
+      "splits_url": "https://openml.org/api_splits/get/9978/Task_9978_splits.arff",
+      "target": "Class",
+      "task_id": 9978,
+      "test_rows_with_train_match": 9,
+      "url": "https://www.openml.org/d/1487"
+    },
+    "u01": {
+      "categorical": 13,
+      "classes": 3,
+      "data_sha256": "b150dec5f966ba509e3fce2c5f95e2fe54306babe019b79fac552ff86607aaf7",
+      "data_url": "https://raw.githubusercontent.com/renatopp/arff-datasets/c59f172882592bb58982cc54d2d3c8a2b57e9b73/classification/colic.orig.arff",
+      "duplicate_rows": 3,
+      "exclude": [
+        "surgery",
+        "Hospital Number",
+        "surgical lesion",
+        "site of lesion",
+        "type of lesion",
+        "subtype of lesion",
+        "pathology_cp_data"
+      ],
+      "features": 20,
+      "folds": [
+        {
+          "sha256": "5e5a72140fb8c7e1f509139b7feba351ae601515d71ccdf650fbd7acc389703d",
+          "test": 31,
+          "train": 275
+        },
+        {
+          "sha256": "198d84f9b1f8acb29d5e09463458ca8a379611e460ca60eba8842d81845dcac8",
+          "test": 31,
+          "train": 275
+        },
+        {
+          "sha256": "c948712b75dc70a30e5514b84bd144f5fee8cf0c75ace8d58eb4a0497905ac58",
+          "test": 31,
+          "train": 275
+        },
+        {
+          "sha256": "a8926e316f6b8c952efd8221d7bc6786e60506f9841aa6ef482fd4d577ef59ba",
+          "test": 31,
+          "train": 275
+        },
+        {
+          "sha256": "0d2bf04b6b27dc24ed4ca5701327f68428a4572935f8cd681581b965e207d07d",
+          "test": 31,
+          "train": 275
+        },
+        {
+          "sha256": "1f2b1251d5541b799c022bcb6221ea3e6dfa5f7f21c447f7e176e7244564a349",
+          "test": 31,
+          "train": 275
+        },
+        {
+          "sha256": "20f9af257745a4b90d2dc48209c4080ba6f8d2e1f87c21ae659026756dc7108a",
+          "test": 30,
+          "train": 276
+        },
+        {
+          "sha256": "7f7c85aa7e5d87729057a87242d78f27cc95bae3dd518adcb60ebb1d8dda705b",
+          "test": 30,
+          "train": 276
+        },
+        {
+          "sha256": "ecc65273412898a1fb0b870dc32f70d13f502aad6d924061ee80848fabc3117b",
+          "test": 30,
+          "train": 276
+        },
+        {
+          "sha256": "35b07aea398f596137b19aa6269ed476fce66862d05d12f4e3cbdcc6e87cac4f",
+          "test": 30,
+          "train": 276
+        }
+      ],
+      "group": "uci",
+      "input_sha256": "57d401a5a5eac3e90e3b6acea2e36847f3fb8681f0aa6b81b4d480a3b35b6ab7",
+      "key": "u01",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 46,
+      "name": "Horse Colic Outcome",
+      "notes": "University of Guelph equine hospital records. Predict the recorded lived, died, or euthanized disposition from examination findings. Exclude all encounters that share a hospital number, encounters lacking an outcome, and post-treatment and pathology variables. The LIAC mirror preserves hospital identifiers until the subject check.",
+      "origin": "uci/horse-colic-guelph",
+      "predictors_sha256": "7090e687aebf9cdf0ddfb7bd85e51535818b2994958a1ad2acb1b0744c1bad66",
+      "rows": 306,
+      "rows_with_missing": 302,
+      "source_features": [
+        "Age",
+        "rectal temperature",
+        "pulse",
+        "respiratory rate",
+        "temperature of extremities",
+        "peripheral pulse",
+        "mucous membranes",
+        "capillary refill time",
+        "pain",
+        "peristalsis",
+        "abdominal distension",
+        "nasogastric tube",
+        "nasogastric reflux",
+        "nasogastric reflux PH",
+        "rectal examination - feces",
+        "abdomen",
+        "packed cell volume",
+        "total protein",
+        "abdominocentesis appearance",
+        "abdomcentesis total protein"
+      ],
+      "source_files": [
+        {
+          "filename": "horse.arff",
+          "sha256": "b150dec5f966ba509e3fce2c5f95e2fe54306babe019b79fac552ff86607aaf7",
+          "url": "https://raw.githubusercontent.com/renatopp/arff-datasets/c59f172882592bb58982cc54d2d3c8a2b57e9b73/classification/colic.orig.arff"
+        }
+      ],
+      "split_source": "shuffled-701",
+      "target": "outcome",
+      "test_rows_with_train_match": 3,
+      "url": "https://archive.ics.uci.edu/dataset/47/horse+colic"
+    },
+    "u02": {
+      "categorical": 0,
+      "classes": 5,
+      "data_sha256": "7666478791baf605953d43f670c2d24b6492dd6467b86520db9a93c5fd84c3d1",
+      "data_url": "https://raw.githubusercontent.com/renatopp/arff-datasets/c59f172882592bb58982cc54d2d3c8a2b57e9b73/classification/glass.arff",
+      "duplicate_rows": 2,
+      "exclude": [],
+      "features": 9,
+      "folds": [
+        {
+          "sha256": "12b51735ba8a5541e67e4f42abd2fb87057ef813d168dae563190df583131763",
+          "test": 21,
+          "train": 184
+        },
+        {
+          "sha256": "de4480e9dfe52119f1982ac361d02b1d9b8001b40f37479c7e2c69d18c59fe5c",
+          "test": 21,
+          "train": 184
+        },
+        {
+          "sha256": "8e03920c2333f8968780f0ab6a6ce82de79045edbdd2786b2e416e8fe99f1c0d",
+          "test": 21,
+          "train": 184
+        },
+        {
+          "sha256": "d0d0fd0a888cfe6a48ca6fef12ac3b1ae360b4061a9ac72cbc873be0d121fc89",
+          "test": 21,
+          "train": 184
+        },
+        {
+          "sha256": "6707b0127da7cee01c76df60ab8b1f04e34e8d439c9b6ca8ba7dbb92cc889f81",
+          "test": 21,
+          "train": 184
+        },
+        {
+          "sha256": "cca17b4b1be90a1f4a336141c007b7bb75f5fed1da4c740609ee3212f62b681b",
+          "test": 20,
+          "train": 185
+        },
+        {
+          "sha256": "9ecc9bb77f86f8664f7356dd6a4366a9fd7dfb53ebac8349a2f8b094bd45b156",
+          "test": 20,
+          "train": 185
+        },
+        {
+          "sha256": "20740692a9217651a6e661a97bb0515111dda5a1ec85b2f59cb15cf05665e6a0",
+          "test": 20,
+          "train": 185
+        },
+        {
+          "sha256": "506e5792c486d8dd1535690a00200af4139615321b5d1d16edb987209fc0f581",
+          "test": 20,
+          "train": 185
+        },
+        {
+          "sha256": "d4212b16710070f477a398cfefd133155e1be238e3fd8f80646dc8f4bf2e09cd",
+          "test": 20,
+          "train": 185
+        }
+      ],
+      "group": "uci",
+      "input_sha256": "da7295f2895d4ec165b3bb23109f1e05a71f998764eef27af61cd984d5e5be1e",
+      "key": "u02",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 13,
+      "name": "Forensic Glass Types",
+      "notes": "Evett and Spiehler forensic specimens described by refractive index and chemical composition. Keep the five original types with at least twelve specimens and exclude the nine tableware specimens. The LIAC mirror drops the original specimen serial number. Distinct from the French medieval glass collection.",
+      "origin": "uci/evett-spirie-glass",
+      "predictors_sha256": "0be9023ab7953e4de2e7b9272197f2d673a38db23fbb3079908208e85fe6bccd",
+      "rows": 205,
+      "rows_with_missing": 0,
+      "source_features": [
+        "RI",
+        "Na",
+        "Mg",
+        "Al",
+        "Si",
+        "K",
+        "Ca",
+        "Ba",
+        "Fe"
+      ],
+      "source_files": [
+        {
+          "filename": "glass.arff",
+          "sha256": "7666478791baf605953d43f670c2d24b6492dd6467b86520db9a93c5fd84c3d1",
+          "url": "https://raw.githubusercontent.com/renatopp/arff-datasets/c59f172882592bb58982cc54d2d3c8a2b57e9b73/classification/glass.arff"
+        }
+      ],
+      "split_source": "shuffled-701",
+      "target": "Type",
+      "test_rows_with_train_match": 0,
+      "url": "https://archive.ics.uci.edu/dataset/42/glass+identification"
+    },
+    "u04": {
+      "categorical": 1,
+      "classes": 8,
+      "data_sha256": "cf145317a39d4110dff2060f307de96bec7eb4f42a5c0efe25438682e8a5fcfc",
+      "data_url": "https://raw.githubusercontent.com/renatopp/arff-datasets/c59f172882592bb58982cc54d2d3c8a2b57e9b73/classification/arrhythmia.arff",
+      "duplicate_rows": 0,
+      "exclude": [
+        "chDI_RRwaveExists",
+        "chDI_DD_RRwaveExists",
+        "chDI_RPwaveExists",
+        "chDI_DD_RPwaveExists",
+        "chDI_RTwaveExists",
+        "chDI_DD_RTwaveExists",
+        "chDII_RRwaveExists",
+        "chDII_DD_RRwaveExists",
+        "chDII_RPwaveExists",
+        "chDII_DD_RPwaveExists",
+        "chDII_RTwaveExists",
+        "chDII_DD_RTwaveExists",
+        "chDIII_RRwaveExists",
+        "chDIII_DD_RRwaveExists",
+        "chDIII_RPwaveExists",
+        "chDIII_DD_RPwaveExists",
+        "chDIII_RTwaveExists",
+        "chDIII_DD_RTwaveExists",
+        "chAVR_RRwaveExists",
+        "chAVR_DD_RRwaveExists",
+        "chAVR_RPwaveExists",
+        "chAVR_DD_RPwaveExists",
+        "chAVR_RTwaveExists",
+        "chAVR_DD_RTwaveExists",
+        "chAVL_RRwaveExists",
+        "chAVL_DD_RRwaveExists",
+        "chAVL_RPwaveExists",
+        "chAVL_DD_RPwaveExists",
+        "chAVL_RTwaveExists",
+        "chAVL_DD_RTwaveExists",
+        "chAVF_RRwaveExists",
+        "chAVF_DD_RRwaveExists",
+        "chAVF_RPwaveExists",
+        "chAVF_DD_RPwaveExists",
+        "chAVF_RTwaveExists",
+        "chAVF_DD_RTwaveExists",
+        "chV1_RRwaveExists",
+        "chV1_DD_RRwaveExists",
+        "chV1_RPwaveExists",
+        "chV1_DD_RPwaveExists",
+        "chV1_RTwaveExists",
+        "chV1_DD_RTwaveExists",
+        "chV2_RRwaveExists",
+        "chV2_DD_RRwaveExists",
+        "chV2_RPwaveExists",
+        "chV2_DD_RPwaveExists",
+        "chV2_RTwaveExists",
+        "chV2_DD_RTwaveExists",
+        "chV3_RRwaveExists",
+        "chV3_DD_RRwaveExists",
+        "chV3_RPwaveExists",
+        "chV3_DD_RPwaveExists",
+        "chV3_RTwaveExists",
+        "chV3_DD_RTwaveExists",
+        "chV4_RRwaveExists",
+        "chV4_DD_RRwaveExists",
+        "chV4_RPwaveExists",
+        "chV4_DD_RPwaveExists",
+        "chV4_RTwaveExists",
+        "chV4_DD_RTwaveExists",
+        "chV5_RRwaveExists",
+        "chV5_DD_RRwaveExists",
+        "chV5_RPwaveExists",
+        "chV5_DD_RPwaveExists",
+        "chV5_RTwaveExists",
+        "chV5_DD_RTwaveExists",
+        "chV6_RRwaveExists",
+        "chV6_DD_RRwaveExists",
+        "chV6_RPwaveExists",
+        "chV6_DD_RPwaveExists",
+        "chV6_RTwaveExists",
+        "chV6_DD_RTwaveExists",
+        "chDI_JJwaveAmp",
+        "chDI_QwaveAmp",
+        "chDI_RwaveAmp",
+        "chDI_SwaveAmp",
+        "chDI_RPwaveAmp",
+        "chDI_SPwaveAmp",
+        "chDI_PwaveAmp",
+        "chDI_TwaveAmp",
+        "chDI_QRSA",
+        "chDI_QRSTA",
+        "chDII_JJwaveAmp",
+        "chDII_QwaveAmp",
+        "chDII_RwaveAmp",
+        "chDII_SwaveAmp",
+        "chDII_RPwaveAmp",
+        "chDII_SPwaveAmp",
+        "chDII_PwaveAmp",
+        "chDII_TwaveAmp",
+        "chDII_QRSA",
+        "chDII_QRSTA",
+        "chDIII_JJwaveAmp",
+        "chDIII_QwaveAmp",
+        "chDIII_RwaveAmp",
+        "chDIII_SwaveAmp",
+        "chDIII_RPwaveAmp",
+        "chDIII_SPwaveAmp",
+        "chDIII_PwaveAmp",
+        "chDIII_TwaveAmp",
+        "chDIII_QRSA",
+        "chDIII_QRSTA",
+        "chAVR_JJwaveAmp",
+        "chAVR_QwaveAmp",
+        "chAVR_RwaveAmp",
+        "chAVR_SwaveAmp",
+        "chAVR_RPwaveAmp",
+        "chAVR_SPwaveAmp",
+        "chAVR_PwaveAmp",
+        "chAVR_TwaveAmp",
+        "chAVR_QRSA",
+        "chAVR_QRSTA",
+        "chAVL_JJwaveAmp",
+        "chAVL_QwaveAmp",
+        "chAVL_RwaveAmp",
+        "chAVL_SwaveAmp",
+        "chAVL_RPwaveAmp",
+        "chAVL_SPwaveAmp",
+        "chAVL_PwaveAmp",
+        "chAVL_TwaveAmp",
+        "chAVL_QRSA",
+        "chAVL_QRSTA",
+        "chAVF_JJwaveAmp",
+        "chAVF_QwaveAmp",
+        "chAVF_RwaveAmp",
+        "chAVF_SwaveAmp",
+        "chAVF_RPwaveAmp",
+        "chAVF_SPwaveAmp",
+        "chAVF_PwaveAmp",
+        "chAVF_TwaveAmp",
+        "chAVF_QRSA",
+        "chAVF_QRSTA",
+        "chV1_JJwaveAmp",
+        "chV1_QwaveAmp",
+        "chV1_RwaveAmp",
+        "chV1_SwaveAmp",
+        "chV1_RPwaveAmp",
+        "chV1_SPwaveAmp",
+        "chV1_PwaveAmp",
+        "chV1_TwaveAmp",
+        "chV1_QRSA",
+        "chV1_QRSTA",
+        "chV2_JJwaveAmp",
+        "chV2_QwaveAmp",
+        "chV2_RwaveAmp",
+        "chV2_SwaveAmp",
+        "chV2_RPwaveAmp",
+        "chV2_SPwaveAmp",
+        "chV2_PwaveAmp",
+        "chV2_TwaveAmp",
+        "chV2_QRSA",
+        "chV2_QRSTA",
+        "chV3_JJwaveAmp",
+        "chV3_QwaveAmp",
+        "chV3_RwaveAmp",
+        "chV3_SwaveAmp",
+        "chV3_RPwaveAmp",
+        "chV3_SPwaveAmp",
+        "chV3_PwaveAmp",
+        "chV3_TwaveAmp",
+        "chV3_QRSA",
+        "chV3_QRSTA",
+        "chV4_JJwaveAmp",
+        "chV4_QwaveAmp",
+        "chV4_RwaveAmp",
+        "chV4_SwaveAmp",
+        "chV4_RPwaveAmp",
+        "chV4_SPwaveAmp",
+        "chV4_PwaveAmp",
+        "chV4_TwaveAmp",
+        "chV4_QRSA",
+        "chV4_QRSTA",
+        "chV5_JJwaveAmp",
+        "chV5_QwaveAmp",
+        "chV5_RwaveAmp",
+        "chV5_SwaveAmp",
+        "chV5_RPwaveAmp",
+        "chV5_SPwaveAmp",
+        "chV5_PwaveAmp",
+        "chV5_TwaveAmp",
+        "chV5_QRSA",
+        "chV5_QRSTA",
+        "chV6_JJwaveAmp",
+        "chV6_QwaveAmp",
+        "chV6_RwaveAmp",
+        "chV6_SwaveAmp",
+        "chV6_RPwaveAmp",
+        "chV6_SPwaveAmp",
+        "chV6_PwaveAmp",
+        "chV6_TwaveAmp",
+        "chV6_QRSA",
+        "chV6_QRSTA"
+      ],
+      "features": 87,
+      "folds": [
+        {
+          "sha256": "08a79370cbea9f43bf211794f3150fab7cf6e141a916791f00f01207344f0418",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "d402ec04e58d8ed2558b171223998b9fba27c644250cf1fcac825affbecd25f8",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "6927d4f9472b027639c5fc5dd4f69fce2572c460c826986b80073f99c7417a5e",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "17d1b17d242ff76f9b88039fb19e9d739c42aa98dfbf115b81ecd81c259a5cba",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "a50633493b40ebdc9a5c06b031e5936b509698bb06ed28ec6a7fa58f3a39f615",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "1bf33d568d1fdd8063cdad7211ca8bc646ff3e08c9e42bac64486360b7f3d089",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "dd4c596006b9f0d6db059bb8d86e9c604bbbd974f33d5b69fc7f61a62e6db8df",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "6cad809bafc787589c307e0419cfacb94be2e1e700697cc07fe480a18b4fa199",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "cd6ed23387797496aa052789e33534a0c1120d6caf19281e14d25f528f23cda3",
+          "test": 43,
+          "train": 386
+        },
+        {
+          "sha256": "ba875fe68fbd238208c99b8670b6ba268a1c2d7da3f2cacde08b41328596585c",
+          "test": 42,
+          "train": 387
+        }
+      ],
+      "group": "uci",
+      "input_sha256": "51a91a18a53bfb7b905cd39500bd020f1cfebbc458945ed675d274ce162e511e",
+      "key": "u04",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 13,
+      "name": "Cardiologist ECG Diagnosis",
+      "notes": "Guvenir ECG corpus with one multi-lead recording per patient and the cardiologist diagnosis. Keep the eight original diagnosis labels with at least twelve observations. Retain the patient and whole-ECG summary measurements and the duration and intrinsic-deflection measurements across all twelve leads. Omit the remaining lead blocks. The source does not publish patient identifiers.",
+      "origin": "uci/guvenir-arrhythmia",
+      "predictors_sha256": "c8717284c6828940afa6926362359cebf824d3599e3dcaff4e6d1d127ceca69a",
+      "rows": 429,
+      "rows_with_missing": 372,
+      "source_features": [
+        "age",
+        "sex",
+        "height",
+        "weight",
+        "QRSduration",
+        "PRinterval",
+        "Q-Tinterval",
+        "Tinterval",
+        "Pinterval",
+        "QRS",
+        "T",
+        "P",
+        "QRST",
+        "J",
+        "heartrate",
+        "chDI_Qwave",
+        "chDI_Rwave",
+        "chDI_Swave",
+        "chDI_RPwave",
+        "chDI_SPwave",
+        "chDI_intrinsicReflecttions",
+        "chDII_Qwave",
+        "chDII_Rwave",
+        "chDII_Swave",
+        "chDII_RPwave",
+        "chDII_SPwave",
+        "chDII_intrinsicReflecttions",
+        "chDIII_Qwave",
+        "chDIII_Rwave",
+        "chDIII_Swave",
+        "chDIII_RPwave",
+        "chDIII_SPwave",
+        "chDIII_intrinsicReflecttions",
+        "chAVR_Qwave",
+        "chAVR_Rwave",
+        "chAVR_Swave",
+        "chAVR_RPwave",
+        "chAVR_SPwave",
+        "chAVR_intrinsicReflecttions",
+        "chAVL_Qwave",
+        "chAVL_Rwave",
+        "chAVL_Swave",
+        "chAVL_RPwave",
+        "chAVL_SPwave",
+        "chAVL_intrinsicReflecttions",
+        "chAVF_Qwave",
+        "chAVF_Rwave",
+        "chAVF_Swave",
+        "chAVF_RPwave",
+        "chAVF_SPwave",
+        "chAVF_intrinsicReflecttions",
+        "chV1_Qwave",
+        "chV1_Rwave",
+        "chV1_Swave",
+        "chV1_RPwave",
+        "chV1_SPwave",
+        "chV1_intrinsicReflecttions",
+        "chV2_Qwave",
+        "chV2_Rwave",
+        "chV2_Swave",
+        "chV2_RPwave",
+        "chV2_SPwave",
+        "chV2_intrinsicReflecttions",
+        "chV3_Qwave",
+        "chV3_Rwave",
+        "chV3_Swave",
+        "chV3_RPwave",
+        "chV3_SPwave",
+        "chV3_intrinsicReflecttions",
+        "chV4_Qwave",
+        "chV4_Rwave",
+        "chV4_Swave",
+        "chV4_RPwave",
+        "chV4_SPwave",
+        "chV4_intrinsicReflecttions",
+        "chV5_Qwave",
+        "chV5_Rwave",
+        "chV5_Swave",
+        "chV5_RPwave",
+        "chV5_SPwave",
+        "chV5_intrinsicReflecttions",
+        "chV6_Qwave",
+        "chV6_Rwave",
+        "chV6_Swave",
+        "chV6_RPwave",
+        "chV6_SPwave",
+        "chV6_intrinsicReflecttions"
+      ],
+      "source_files": [
+        {
+          "filename": "arrhythmia.arff",
+          "sha256": "cf145317a39d4110dff2060f307de96bec7eb4f42a5c0efe25438682e8a5fcfc",
+          "url": "https://raw.githubusercontent.com/renatopp/arff-datasets/c59f172882592bb58982cc54d2d3c8a2b57e9b73/classification/arrhythmia.arff"
+        }
+      ],
+      "split_source": "shuffled-701",
+      "target": "class",
+      "test_rows_with_train_match": 0,
+      "url": "https://archive.ics.uci.edu/dataset/5/arrhythmia"
+    },
+    "u05": {
+      "categorical": 1,
+      "classes": 3,
+      "data_sha256": "8a79ac67fd31ebc35879a84ae294bd6009022286376d6c03baec762e8437d024",
+      "data_url": "https://raw.githubusercontent.com/ricardocarvalhods/dpcgan/master/ann-train.data",
+      "duplicate_rows": 178,
+      "exclude": [
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15"
+      ],
+      "features": 7,
+      "folds": [
+        {
+          "sha256": "3d664a224ba43628e3fa01b73cf4a56de66219a380fc72842876ed9ae0c6be16",
+          "test": 720,
+          "train": 6480
+        },
+        {
+          "sha256": "93deac8d0aa21bdaa6740fa1deeaf61adf474537439dc912c48bc287f363f5f2",
+          "test": 720,
+          "train": 6480
+        },
+        {
+          "sha256": "da5bbd629d651d5d858754628f840cb4e76cb94d493dd1f71d57f8e2fb5d0cef",
+          "test": 720,
+          "train": 6480
+        },
+        {
+          "sha256": "6e0a97fd2178e69fe40bfb178de34853c6c60eddf5ea9a623701fd52b02baec9",
+          "test": 720,
+          "train": 6480
+        },
+        {
+          "sha256": "ce3226476334d30713b8234a320052b229deebf03b0d2dcf43883e6479390950",
+          "test": 720,
+          "train": 6480
+        },
+        {
+          "sha256": "aa49a165108f16fcfa6495942c293b1d29c432e1cf1a981947e65507970cd8a0",
+          "test": 720,
+          "train": 6480
+        },
+        {
+          "sha256": "d13c4f1528633b3fea9459dc35e0e029192aa3ae526d0394ef37ff3f9709c63a",
+          "test": 720,
+          "train": 6480
+        },
+        {
+          "sha256": "57e7bf0f74846f5843f737a7441f7cc616a0d02f422bf4316a8ffd5ffb34a26a",
+          "test": 720,
+          "train": 6480
+        },
+        {
+          "sha256": "82bc73ca1b2f44d8cc3cba4419497a81e81d193bd4e112612797f8a95df0b408",
+          "test": 720,
+          "train": 6480
+        },
+        {
+          "sha256": "8f1a2659afd42f778bee86108ece50ac53c91791b513bb1cdb09fff619f11f34",
+          "test": 720,
+          "train": 6480
+        }
+      ],
+      "group": "uci",
+      "input_sha256": "28bf9e1c1428edfec9d90ee2f1df33ac2654e368645ddaf1b71dbe6c471c4197",
+      "key": "u05",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 166,
+      "name": "Garvan Thyroid Function",
+      "notes": "Clinical thyroid-function records from the original ANN train and test files. Preserve the three diagnosis labels. Retain the six continuous intake and assay measurements and sex, and discard the remaining binary history, medication, and referral flags. The released ANN records have no patient identifiers.",
+      "origin": "uci/garvan-ann-thyroid",
+      "predictors_sha256": "3b84982bb7ffcb7ffb41d220cc9f3ca8984dd2cdc34d911d5045af5c1316bf60",
+      "rows": 7200,
+      "rows_with_missing": 0,
+      "source_features": [
+        "f0",
+        "f1",
+        "f16",
+        "f17",
+        "f18",
+        "f19",
+        "f20"
+      ],
+      "source_files": [
+        {
+          "filename": "ann-train.data",
+          "sha256": "3da53a156bda36cb0c97e9f4b6b111c9226c54c4aa00230de5604b787c47e3a6",
+          "url": "https://raw.githubusercontent.com/ricardocarvalhods/dpcgan/master/ann-train.data"
+        },
+        {
+          "filename": "ann-test.data",
+          "sha256": "c649ea19416e78c7996cfaaa2a9e281cb597d4b075aaa68c494fc3e4ee3aa30b",
+          "url": "https://raw.githubusercontent.com/ricardocarvalhods/dpcgan/master/ann-test.data"
+        }
+      ],
+      "split_source": "shuffled-701",
+      "target": "f21",
+      "test_rows_with_train_match": 172,
+      "url": "https://archive.ics.uci.edu/dataset/102/thyroid+disease"
+    },
+    "u06": {
+      "categorical": 0,
+      "classes": 3,
+      "data_sha256": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+      "data_url": "https://raw.githubusercontent.com/ucb-stat-159-s23/project-group25/main/data/diabetes_012_health_indicators_BRFSS2015.csv",
+      "duplicate_rows": 231,
+      "exclude": [],
+      "features": 21,
+      "folds": [
+        {
+          "sha256": "81a95f763df979495f6dd47bf40b59be5a13dc724c56d3bf104677b66f477a6a",
+          "test": 1000,
+          "train": 9000
+        },
+        {
+          "sha256": "7d25912febd776714d7addd831a6b06130d1334c89dac399559819ad96bc43df",
+          "test": 1000,
+          "train": 9000
+        },
+        {
+          "sha256": "8a121825c67b6e1076562094ff5a07b8dfad5d8db0026792dd157ea84d0e3a14",
+          "test": 1000,
+          "train": 9000
+        },
+        {
+          "sha256": "8e1891927bab237e03ac02b6cfeacc7c055da47f69d7c83cbe571ff205720557",
+          "test": 1000,
+          "train": 9000
+        },
+        {
+          "sha256": "dc50693405cfd0f65d67b51a09eddc00a8ea673776939ee5843c29ad59faa066",
+          "test": 1000,
+          "train": 9000
+        },
+        {
+          "sha256": "f6723521171c0bd46178b9ac762caeab7216f91890c7269a89839309e01f4a0f",
+          "test": 1000,
+          "train": 9000
+        },
+        {
+          "sha256": "03a4804aae79040c50e0fbad5c595d32de7c082aad5574e56ea4597e71256e86",
+          "test": 1000,
+          "train": 9000
+        },
+        {
+          "sha256": "d21a7e76295ef0a8827cdc39a0831f3f47b557b5755b4c0e833db4c6a7c31697",
+          "test": 1000,
+          "train": 9000
+        },
+        {
+          "sha256": "2583b0f6d49f545d204c0f0858e1255347988fafbdcf8e0a1149aebca21f42e0",
+          "test": 1000,
+          "train": 9000
+        },
+        {
+          "sha256": "c1bc82b22b004e5e0eb34e40b47b5d5e0f7f73e0265f4de1b46ae41a038c8be9",
+          "test": 1000,
+          "train": 9000
+        }
+      ],
+      "group": "uci",
+      "input_sha256": "20ac8e383efa8749010b9aae96a18ca388830b79e790d23671c611531987cedd",
+      "key": "u06",
+      "kind": "multiclass",
+      "metric": "log_loss",
+      "min_class_count": 170,
+      "name": "BRFSS 2015 Diabetes Status",
+      "notes": "2015 CDC Behavioral Risk Factor Surveillance System telephone survey, distinct from the inpatient Diabetes 130 US hospitals and Pima cohorts. Use the three original self-reported diagnosis categories from the published three-class table. Select 10,000 survey records without labels using the fixed RNG seed 2026. Preserve any exact predictor duplicates for the standard fold-overlap check.",
+      "origin": "uci/cdc-brfss-2015-diabetes-health-indicators",
+      "predictors_sha256": "1880fb9f6776a0eab12a292afa0a79e9b7d73cc6cd40e19dba2b03015230260f",
+      "rows": 10000,
+      "rows_with_missing": 0,
+      "source_features": [
+        "HighBP",
+        "HighChol",
+        "CholCheck",
+        "BMI",
+        "Smoker",
+        "Stroke",
+        "HeartDiseaseorAttack",
+        "PhysActivity",
+        "Fruits",
+        "Veggies",
+        "HvyAlcoholConsump",
+        "AnyHealthcare",
+        "NoDocbcCost",
+        "GenHlth",
+        "MentHlth",
+        "PhysHlth",
+        "DiffWalk",
+        "Sex",
+        "Age",
+        "Education",
+        "Income"
+      ],
+      "source_files": [
+        {
+          "filename": "diabetes.csv",
+          "sha256": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+          "url": "https://raw.githubusercontent.com/ucb-stat-159-s23/project-group25/main/data/diabetes_012_health_indicators_BRFSS2015.csv"
+        }
+      ],
+      "split_source": "shuffled-701",
+      "target": "Diabetes_012",
+      "test_rows_with_train_match": 215,
+      "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators"
+    },
+    "u08": {
+      "categorical": 0,
+      "classes": 2,
+      "data_sha256": "9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912",
+      "data_url": "https://raw.githubusercontent.com/yvmeli/heart_failure_clinical_records/main/heart_failure_clinical_records_dataset.csv",
+      "duplicate_rows": 0,
+      "exclude": [
+        "time"
+      ],
+      "features": 11,
+      "folds": [
+        {
+          "sha256": "2f88ee87c940bb120b8c3304b1d025824702ba3a1e08ab11679d27686d54ef86",
+          "test": 30,
+          "train": 269
+        },
+        {
+          "sha256": "8534f70c7288ec9580f04fce1f76418a42d2f35ca07ffed3e4822d45bf8b37fb",
+          "test": 30,
+          "train": 269
+        },
+        {
+          "sha256": "1b640ba856ace4e91aa58f5ed2851a2174cd5a8ee153638d948e2a149f162a0e",
+          "test": 30,
+          "train": 269
+        },
+        {
+          "sha256": "1ef85f1711b5a67d8ff94795f356186ce78a817d5d8bbeecabd29cfcd0643683",
+          "test": 30,
+          "train": 269
+        },
+        {
+          "sha256": "eadb7d2682b7ffe376bd3390e68c38b31122b87ff071a3a7777b5a2f56ed2128",
+          "test": 30,
+          "train": 269
+        },
+        {
+          "sha256": "e5e591e082a2be59b14726560a0a841b8ae5c6c85e8ce9d6fc426d6fc9bc5eb0",
+          "test": 30,
+          "train": 269
+        },
+        {
+          "sha256": "5f01205e21ac2dea756f2e53f2e57d1b9c00063f0edaad2cd2902b30b0509ac3",
+          "test": 30,
+          "train": 269
+        },
+        {
+          "sha256": "4bfa6d5ab24031800cf9a7fabdd636b40749453b96524c6fd8d1a79d1980522b",
+          "test": 30,
+          "train": 269
+        },
+        {
+          "sha256": "d9001c6d563efa63b13daaf136d0ee35bf2911e51ef764e27a310ac513fc8ca3",
+          "test": 30,
+          "train": 269
+        },
+        {
+          "sha256": "93e87612100c6d6a094070438cfed93d66e446a2dcbfe2ff3992235e8d14fcaa",
+          "test": 29,
+          "train": 270
+        }
+      ],
+      "group": "uci",
+      "input_sha256": "ec74e76fe1eb00c482e53677e848a9127a88f10e405b433e8ca08a3d6a5f1028",
+      "key": "u08",
+      "kind": "binary",
+      "metric": "roc_auc",
+      "min_class_count": 96,
+      "name": "Heart Failure Follow-Up",
+      "notes": "Clinical follow-up of 299 distinct heart-failure patients in Faisalabad, separate from the Cleveland coronary disease data. Predict observed follow-up death from baseline clinical measurements. Exclude follow-up duration, which is not an intake covariate.",
+      "origin": "uci/ahmad-faisalabad-heart-failure",
+      "predictors_sha256": "c6b43e0e188fde198f5714a014feba12b2147138b156780ce5a986d2f876d722",
+      "rows": 299,
+      "rows_with_missing": 0,
+      "source_features": [
+        "age",
+        "anaemia",
+        "creatinine_phosphokinase",
+        "diabetes",
+        "ejection_fraction",
+        "high_blood_pressure",
+        "platelets",
+        "serum_creatinine",
+        "serum_sodium",
+        "sex",
+        "smoking"
+      ],
+      "source_files": [
+        {
+          "filename": "heart.csv",
+          "sha256": "9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912",
+          "url": "https://raw.githubusercontent.com/yvmeli/heart_failure_clinical_records/main/heart_failure_clinical_records_dataset.csv"
+        }
+      ],
+      "split_source": "shuffled-701",
+      "target": "DEATH_EVENT",
+      "test_rows_with_train_match": 0,
+      "url": "https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records"
+    },
+    "u09": {
+      "categorical": 10,
+      "classes": 2,
+      "data_sha256": "147be021a0a1498db9328ed43d485b0755e80501e7541a37ad9dd889da953cbc",
+      "data_url": "https://raw.githubusercontent.com/rajib1346/MLCkd-Source_Code/main/Datasets/kidney_disease.csv",
+      "duplicate_rows": 0,
+      "exclude": [
+        "id",
+        "al",
+        "bu",
+        "sc"
+      ],
+      "features": 21,
+      "folds": [
+        {
+          "sha256": "c31a66b6c805847f36e6d9254fdf01d8a9a0426f1be567b15e24e1cf6a71402a",
+          "test": 40,
+          "train": 360
+        },
+        {
+          "sha256": "fd388a0272f74660614045b8b3bdb609f8f6ddf95487bb7d5d7e13ee6b4fd53c",
+          "test": 40,
+          "train": 360
+        },
+        {
+          "sha256": "dd47a48b2d29d516f9d08ee0740cd2a3de1031069c9bb8e1574698e7905d8253",
+          "test": 40,
+          "train": 360
+        },
+        {
+          "sha256": "cb51acd9623123cfc4f73869dcccf1955ab62a1e2e70ebd1c801834d6b3146b0",
+          "test": 40,
+          "train": 360
+        },
+        {
+          "sha256": "b45a3374b4366a1974a37e73c688c44d616397ea1a892f650eb239b3f9574421",
+          "test": 40,
+          "train": 360
+        },
+        {
+          "sha256": "44dbaabdd60f0e4078240e8cfa79606e6186559acfe1c1c12413cd9bb3f9089e",
+          "test": 40,
+          "train": 360
+        },
+        {
+          "sha256": "a12c3ee412d2cb10ad30ffd155b1e5915fe4591c8c52125734c7472c65b94065",
+          "test": 40,
+          "train": 360
+        },
+        {
+          "sha256": "c46292b0be106e518ecc4d509f8f757e958799c2982b4fc3bb0eb20c9ad81338",
+          "test": 40,
+          "train": 360
+        },
+        {
+          "sha256": "3f701a1b035d75315d7b1d72f65ebde8486df36a889b450a84bb102660f38e7c",
+          "test": 40,
+          "train": 360
+        },
+        {
+          "sha256": "11c23baf482610b1db6a4e0ea2a7b009b2bf30b4d2b2ba6a3b545969e66d0764",
+          "test": 40,
+          "train": 360
+        }
+      ],
+      "group": "uci",
+      "input_sha256": "580b5dea728bdd5d314ed76580b0f9efa050b635109356e69004da9b63c3f8c9",
+      "key": "u09",
+      "kind": "binary",
+      "metric": "roc_auc",
+      "min_class_count": 150,
+      "name": "Chronic Kidney Disease Diagnosis",
+      "notes": "Clinical records from the Apollo Hospital collection in India. Retain the original CKD and non-CKD labels. Drop the row identifier and the renal assays albumin, serum creatinine, and blood urea to reduce direct diagnostic-test leakage. The CSV mirror preserves all 400 released observations and source missing values.",
+      "origin": "uci/rubini-chronic-kidney-disease",
+      "predictors_sha256": "2cb75c157a10c4fc23cf7668e8209620e481a9e4e76a622cd3fa0da059f6b786",
+      "rows": 400,
+      "rows_with_missing": 241,
+      "source_features": [
+        "age",
+        "bp",
+        "sg",
+        "su",
+        "rbc",
+        "pc",
+        "pcc",
+        "ba",
+        "bgr",
+        "sod",
+        "pot",
+        "hemo",
+        "pcv",
+        "wc",
+        "rc",
+        "htn",
+        "dm",
+        "cad",
+        "appet",
+        "pe",
+        "ane"
+      ],
+      "source_files": [
+        {
+          "filename": "kidney.csv",
+          "sha256": "147be021a0a1498db9328ed43d485b0755e80501e7541a37ad9dd889da953cbc",
+          "url": "https://raw.githubusercontent.com/rajib1346/MLCkd-Source_Code/main/Datasets/kidney_disease.csv"
+        }
+      ],
+      "split_source": "shuffled-701",
+      "target": "classification",
+      "test_rows_with_train_match": 0,
+      "url": "https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease"
+    },
+    "u10": {
+      "categorical": 0,
+      "classes": 2,
+      "data_sha256": "33d883a4dadaa7776c84a9e54d2e5d5a382954dc3eb7c9e0f024b170b524b9df",
+      "data_url": "https://raw.githubusercontent.com/AaroNLaU0307/semiconductor-yield-screening/main/data/raw/secom.data",
+      "duplicate_rows": 0,
+      "exclude": [
+        "f96",
+        "f97",
+        "f98",
+        "f99",
+        "f100",
+        "f101",
+        "f102",
+        "f103",
+        "f104",
+        "f105",
+        "f106",
+        "f107",
+        "f108",
+        "f109",
+        "f110",
+        "f111",
+        "f112",
+        "f113",
+        "f114",
+        "f115",
+        "f116",
+        "f117",
+        "f118",
+        "f119",
+        "f120",
+        "f121",
+        "f122",
+        "f123",
+        "f124",
+        "f125",
+        "f126",
+        "f127",
+        "f128",
+        "f129",
+        "f130",
+        "f131",
+        "f132",
+        "f133",
+        "f134",
+        "f135",
+        "f136",
+        "f137",
+        "f138",
+        "f139",
+        "f140",
+        "f141",
+        "f142",
+        "f143",
+        "f144",
+        "f145",
+        "f146",
+        "f147",
+        "f148",
+        "f149",
+        "f150",
+        "f151",
+        "f152",
+        "f153",
+        "f154",
+        "f155",
+        "f156",
+        "f157",
+        "f158",
+        "f159",
+        "f160",
+        "f161",
+        "f162",
+        "f163",
+        "f164",
+        "f165",
+        "f166",
+        "f167",
+        "f168",
+        "f169",
+        "f170",
+        "f171",
+        "f172",
+        "f173",
+        "f174",
+        "f175",
+        "f176",
+        "f177",
+        "f178",
+        "f179",
+        "f180",
+        "f181",
+        "f182",
+        "f183",
+        "f184",
+        "f185",
+        "f186",
+        "f187",
+        "f188",
+        "f189",
+        "f190",
+        "f191",
+        "f192",
+        "f193",
+        "f194",
+        "f195",
+        "f196",
+        "f197",
+        "f198",
+        "f199",
+        "f200",
+        "f201",
+        "f202",
+        "f203",
+        "f204",
+        "f205",
+        "f206",
+        "f207",
+        "f208",
+        "f209",
+        "f210",
+        "f211",
+        "f212",
+        "f213",
+        "f214",
+        "f215",
+        "f216",
+        "f217",
+        "f218",
+        "f219",
+        "f220",
+        "f221",
+        "f222",
+        "f223",
+        "f224",
+        "f225",
+        "f226",
+        "f227",
+        "f228",
+        "f229",
+        "f230",
+        "f231",
+        "f232",
+        "f233",
+        "f234",
+        "f235",
+        "f236",
+        "f237",
+        "f238",
+        "f239",
+        "f240",
+        "f241",
+        "f242",
+        "f243",
+        "f244",
+        "f245",
+        "f246",
+        "f247",
+        "f248",
+        "f249",
+        "f250",
+        "f251",
+        "f252",
+        "f253",
+        "f254",
+        "f255",
+        "f256",
+        "f257",
+        "f258",
+        "f259",
+        "f260",
+        "f261",
+        "f262",
+        "f263",
+        "f264",
+        "f265",
+        "f266",
+        "f267",
+        "f268",
+        "f269",
+        "f270",
+        "f271",
+        "f272",
+        "f273",
+        "f274",
+        "f275",
+        "f276",
+        "f277",
+        "f278",
+        "f279",
+        "f280",
+        "f281",
+        "f282",
+        "f283",
+        "f284",
+        "f285",
+        "f286",
+        "f287",
+        "f288",
+        "f289",
+        "f290",
+        "f291",
+        "f292",
+        "f293",
+        "f294",
+        "f295",
+        "f296",
+        "f297",
+        "f298",
+        "f299",
+        "f300",
+        "f301",
+        "f302",
+        "f303",
+        "f304",
+        "f305",
+        "f306",
+        "f307",
+        "f308",
+        "f309",
+        "f310",
+        "f311",
+        "f312",
+        "f313",
+        "f314",
+        "f315",
+        "f316",
+        "f317",
+        "f318",
+        "f319",
+        "f320",
+        "f321",
+        "f322",
+        "f323",
+        "f324",
+        "f325",
+        "f326",
+        "f327",
+        "f328",
+        "f329",
+        "f330",
+        "f331",
+        "f332",
+        "f333",
+        "f334",
+        "f335",
+        "f336",
+        "f337",
+        "f338",
+        "f339",
+        "f340",
+        "f341",
+        "f342",
+        "f343",
+        "f344",
+        "f345",
+        "f346",
+        "f347",
+        "f348",
+        "f349",
+        "f350",
+        "f351",
+        "f352",
+        "f353",
+        "f354",
+        "f355",
+        "f356",
+        "f357",
+        "f358",
+        "f359",
+        "f360",
+        "f361",
+        "f362",
+        "f363",
+        "f364",
+        "f365",
+        "f366",
+        "f367",
+        "f368",
+        "f369",
+        "f370",
+        "f371",
+        "f372",
+        "f373",
+        "f374",
+        "f375",
+        "f376",
+        "f377",
+        "f378",
+        "f379",
+        "f380",
+        "f381",
+        "f382",
+        "f383",
+        "f384",
+        "f385",
+        "f386",
+        "f387",
+        "f388",
+        "f389",
+        "f390",
+        "f391",
+        "f392",
+        "f393",
+        "f394",
+        "f395",
+        "f396",
+        "f397",
+        "f398",
+        "f399",
+        "f400",
+        "f401",
+        "f402",
+        "f403",
+        "f404",
+        "f405",
+        "f406",
+        "f407",
+        "f408",
+        "f409",
+        "f410",
+        "f411",
+        "f412",
+        "f413",
+        "f414",
+        "f415",
+        "f416",
+        "f417",
+        "f418",
+        "f419",
+        "f420",
+        "f421",
+        "f422",
+        "f423",
+        "f424",
+        "f425",
+        "f426",
+        "f427",
+        "f428",
+        "f429",
+        "f430",
+        "f431",
+        "f432",
+        "f433",
+        "f434",
+        "f435",
+        "f436",
+        "f437",
+        "f438",
+        "f439",
+        "f440",
+        "f441",
+        "f442",
+        "f443",
+        "f444",
+        "f445",
+        "f446",
+        "f447",
+        "f448",
+        "f449",
+        "f450",
+        "f451",
+        "f452",
+        "f453",
+        "f454",
+        "f455",
+        "f456",
+        "f457",
+        "f458",
+        "f459",
+        "f460",
+        "f461",
+        "f462",
+        "f463",
+        "f464",
+        "f465",
+        "f466",
+        "f467",
+        "f468",
+        "f469",
+        "f470",
+        "f471",
+        "f472",
+        "f473",
+        "f474",
+        "f475",
+        "f476",
+        "f477",
+        "f478",
+        "f479",
+        "f480",
+        "f481",
+        "f482",
+        "f483",
+        "f484",
+        "f485",
+        "f486",
+        "f487",
+        "f488",
+        "f489",
+        "f490",
+        "f491",
+        "f492",
+        "f493",
+        "f494",
+        "f495",
+        "f496",
+        "f497",
+        "f498",
+        "f499",
+        "f500",
+        "f501",
+        "f502",
+        "f503",
+        "f504",
+        "f505",
+        "f506",
+        "f507",
+        "f508",
+        "f509",
+        "f510",
+        "f511",
+        "f512",
+        "f513",
+        "f514",
+        "f515",
+        "f516",
+        "f517",
+        "f518",
+        "f519",
+        "f520",
+        "f521",
+        "f522",
+        "f523",
+        "f524",
+        "f525",
+        "f526",
+        "f527",
+        "f528",
+        "f529",
+        "f530",
+        "f531",
+        "f532",
+        "f533",
+        "f534",
+        "f535",
+        "f536",
+        "f537",
+        "f538",
+        "f539",
+        "f540",
+        "f541",
+        "f542",
+        "f543",
+        "f544",
+        "f545",
+        "f546",
+        "f547",
+        "f548",
+        "f549",
+        "f550",
+        "f551",
+        "f552",
+        "f553",
+        "f554",
+        "f555",
+        "f556",
+        "f557",
+        "f558",
+        "f559",
+        "f560",
+        "f561",
+        "f562",
+        "f563",
+        "f564",
+        "f565",
+        "f566",
+        "f567",
+        "f568",
+        "f569",
+        "f570",
+        "f571",
+        "f572",
+        "f573",
+        "f574",
+        "f575",
+        "f576",
+        "f577",
+        "f578",
+        "f579",
+        "f580",
+        "f581",
+        "f582",
+        "f583",
+        "f584",
+        "f585",
+        "f586",
+        "f587",
+        "f588",
+        "f589"
+      ],
+      "features": 96,
+      "folds": [
+        {
+          "sha256": "9da98224c0f4d5707de24db188b745628a7fb70cff2254f2dc971fb0adda60a3",
+          "test": 157,
+          "train": 1410
+        },
+        {
+          "sha256": "142a314fd31880313b1b890e9fa3127ce5a5e41ca6379d2b6524193daad37760",
+          "test": 157,
+          "train": 1410
+        },
+        {
+          "sha256": "85555a1bb997b32ada159d022251cc96cc1a1e4483788438fb90d6e5ef881bd8",
+          "test": 157,
+          "train": 1410
+        },
+        {
+          "sha256": "88fad6448de5c1dbe0aa2d5cb3055acd3139510e0d37adf5e18b67bd80da0093",
+          "test": 157,
+          "train": 1410
+        },
+        {
+          "sha256": "1d720bbb06da03a2ac7fe37b4f5ff29b1d79f9ded83f9b27f1682473b5424c25",
+          "test": 157,
+          "train": 1410
+        },
+        {
+          "sha256": "151c28775a5827c2427c5d3a80bdb36eb1adb1d75abca6ded34a55627384d2ce",
+          "test": 157,
+          "train": 1410
+        },
+        {
+          "sha256": "2eb817541ccbe853683cd52656d01e5f57b3d4b853a013c96db8a45adf060ad9",
+          "test": 157,
+          "train": 1410
+        },
+        {
+          "sha256": "cc0e6ab1c8f3a465e050c945f53d79581a856fa13d8dda4d77690a109874df99",
+          "test": 156,
+          "train": 1411
+        },
+        {
+          "sha256": "b8c9c5efd8fff5098583ea18357426fc07ddc9623c1336aa11ebf0040eefe9a4",
+          "test": 156,
+          "train": 1411
+        },
+        {
+          "sha256": "b5a74658f43a08c2851d0a23336f99bd1ee2cb551f11c7a20c3851eb43458156",
+          "test": 156,
+          "train": 1411
+        }
+      ],
+      "group": "uci",
+      "input_sha256": "d985ec01f89115bd5143050be3512ebc411b079f1b80939d69907ea7a9a1f421",
+      "key": "u10",
+      "kind": "binary",
+      "metric": "roc_auc",
+      "min_class_count": 104,
+      "name": "Semiconductor Manufacturing Yield",
+      "notes": "SECOM semiconductor manufacturing records with observed individual-product pass or fail labels. Read the corresponding labels file but omit its timestamps. Keep the first 96 sensors in original order to keep dimensionality bounded without outcome-aware selection. The folds compare classification within this released period, rather than future production.",
+      "origin": "uci/secom-semiconductor-process",
+      "predictors_sha256": "0ea1bcef76a25c2eaf318d3e7eca62cb42d54dfebd830ba0d8a0350cd41c154e",
+      "rows": 1567,
+      "rows_with_missing": 1507,
+      "source_features": [
+        "f0",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f17",
+        "f18",
+        "f19",
+        "f20",
+        "f21",
+        "f22",
+        "f23",
+        "f24",
+        "f25",
+        "f26",
+        "f27",
+        "f28",
+        "f29",
+        "f30",
+        "f31",
+        "f32",
+        "f33",
+        "f34",
+        "f35",
+        "f36",
+        "f37",
+        "f38",
+        "f39",
+        "f40",
+        "f41",
+        "f42",
+        "f43",
+        "f44",
+        "f45",
+        "f46",
+        "f47",
+        "f48",
+        "f49",
+        "f50",
+        "f51",
+        "f52",
+        "f53",
+        "f54",
+        "f55",
+        "f56",
+        "f57",
+        "f58",
+        "f59",
+        "f60",
+        "f61",
+        "f62",
+        "f63",
+        "f64",
+        "f65",
+        "f66",
+        "f67",
+        "f68",
+        "f69",
+        "f70",
+        "f71",
+        "f72",
+        "f73",
+        "f74",
+        "f75",
+        "f76",
+        "f77",
+        "f78",
+        "f79",
+        "f80",
+        "f81",
+        "f82",
+        "f83",
+        "f84",
+        "f85",
+        "f86",
+        "f87",
+        "f88",
+        "f89",
+        "f90",
+        "f91",
+        "f92",
+        "f93",
+        "f94",
+        "f95"
+      ],
+      "source_files": [
+        {
+          "filename": "secom.data",
+          "sha256": "20f0e7ee434f7dcbae0eea9ffff009a2b57f42d6b0dc9a5bd4f00782c0a3374c",
+          "url": "https://raw.githubusercontent.com/AaroNLaU0307/semiconductor-yield-screening/main/data/raw/secom.data"
+        },
+        {
+          "filename": "secom_labels.data",
+          "sha256": "126884cf453705c9e61a903fe906f0665a3b45ce3639e621edc5c93c89627e03",
+          "url": "https://raw.githubusercontent.com/AaroNLaU0307/semiconductor-yield-screening/main/data/raw/secom_labels.data"
+        }
+      ],
+      "split_source": "shuffled-701",
+      "target": "result",
+      "test_rows_with_train_match": 0,
+      "url": "https://archive.ics.uci.edu/dataset/179/secom"
+    }
+  },
+  "prior": {
+    "146818": "d5e6968171ec146a46c0aea00f2b19ff7222d8d1cb13ada84478e9e6df521c8e",
+    "146820": "38d1cd76f744af4b68fd6954ecb0a2de1ec199f883f451f7898aa91af769ae09",
+    "167210": "f2b4deb18c7c797b7d9d2e390cd79ed8f3f682d46703adb931f03b8b6caab28c",
+    "168350": "e1b46082683ceef9316d87a4389a6cc88294df819b41042d9daa00134fb5ddc1",
+    "168757": "c7989755b04d4c28cc30d0ac5c945d458a26c4f481d1a2b4e63f77233f16143e",
+    "168784": "5d1a85abd779719519f0c52eb536c3fd3e75093cf7c67738af3d47f9ea9827e2",
+    "190146": "cabe6c622bc2fde5322b9113a5e9a529264e971c2918fb1aeb5014718484dfe8",
+    "2073": "2589adb429f0ac320a7b5a0878b4168defe7b8d2a74a83c95f42ac478958cc03",
+    "233211": "047d77389ba5f09ea200e918b7d09b98488e4f59d5ae3f7861f1d44640e18597",
+    "233215": "2a59dcb8d0e5734cebed1bc47432a795b43299c71a0f1df6072cc948b65d9875",
+    "359930": "a705f8df6ad71e32b7379e44f0ab387243374a8362b0bcaf0627e95da7ca0346",
+    "359931": "34cec4773b8e083ee8e258f734d51f22d0e8278932523ca16de0ee0544f08d32",
+    "359932": "5e236c245e5106fe84e054624ec6f2452118a5bfd00d263f866662cd70be2d1d",
+    "359933": "6292b7aabc2d2ad11f97597d32983b1b9c71f7f97fc4b4af9b591505ed9a12c1",
+    "359935": "9fa81c381aaab110e5d912ec8af7ab5cc662cc342e514ad5f3dfaf470575c54b",
+    "359936": "c6e8f3ca476ffd21fb8d76887c3d5b565bf2293d5a644d22bcfca3a69a78eb00",
+    "359938": "cf809c8a034864267dbe2cc71e422386dbcb6f583fe52d0d72d5e2f28b17912d",
+    "359942": "9db5753220d74c2681ff98100f4ca608da5e1bc1a9631b25c569310c41c9d314",
+    "359944": "d7dcbe05eb4de71100eba270c7eeccbbaeb7d61cffa0a62a5395141f0ed79f53",
+    "359945": "1f641bd5e53531cd8fca27e36fd6f190e78525fbf9e9d7a457186649dd57979d",
+    "359949": "1bccce91afcbf9b3a36c5a668ef4cca6e0f69fb2ee9739fc946c858c82b6f3ca",
+    "359950": "43599381552795b9643dc4e8b0ce88f7094261f917b68a68acdfe0ce00290f94",
+    "359951": "fe1d03bd8bc4a7f2480ab2d199123f7738f63ccd6672d0d86508ecc7b77a5639",
+    "359954": "32814e94978658c664951a19d6076abb82d8571096db67982a0352c254775929",
+    "359955": "47003e40a377d5a0c17dc8d3b2185bde9f28779d6d880702500680a7e809dd72",
+    "359956": "acd4a871bdcf4dc70e558e65d554b9e2f27721956f7750d67a615c5d9d725726",
+    "359957": "067c3e940b727185548875ed885336e557f3e9aab7961b15b6a0e501f73d3b82",
+    "359958": "0516b3d9acb710c179d1aea720349ad7facdae09ce1744f07f232eaaeea27ef8",
+    "359959": "80dd52bdbf60eae787e39811f68d0b4495f2ace704180cd50ea38e50eef38ea4",
+    "359960": "903cf038a1d43e6a5ca7973455bb2d14a8acd8652330044a4c9217ae1f637c27",
+    "359961": "7ec43aa7f794d0c4b0c8137d174c85c0f356cdb1bd9d0dfd3f64695c8f3237e6",
+    "359963": "798ddb482f0d324d645e47020b9e4dceb8c4ead48425fa1b3811c54141d744e9",
+    "359965": "70c0f0c64ab2d30c0d578c4d3961cdaee216db8fff379d6ec3c0e39794c01149",
+    "359966": "9c15748769733d37c7e4e72fcc901b1beb8e1ec0112f28bc3d240b04a5ef7d37",
+    "359969": "8b758304fe7fceb550fe98abf3d8790cbc078b04ad280d14006ca415c9a3d0f0",
+    "359970": "8a7e20fa03aab38140bbf9953c4d16dbfc5682603d982bf08fb440b903a4c43d",
+    "359971": "ee3bdc2058c7518465c2c6d481001e20460151c8841e8e7e415b1ca9867c75fb",
+    "359975": "4e92d4b7bc7cce5867594cf101a9cfdf95a6ffcadd3b1c56ea997253ea432494",
+    "359977": "e396251b2c4b2857214487a8bac1a8602661dd3785dacb6bcfd435dd7c886b20",
+    "359981": "382df558d5ec35fd8e9e06d798a255d89b3f6619b750dbce4ba82e6591ecfef4",
+    "359982": "826c6b76646f2165b20399130c474df07fe0ba245b1ecc805c379094bff95683",
+    "359983": "a9465182bb85c544cdd4934ee478e331e529585fdf6ea27ca4154b4d46071fa3",
+    "359991": "2c2eed852e66dafaf5ab67a61e34583047cf0c504e83bc6ca1c2059cae968aee",
+    "359993": "dfea5acb16c63b995f63a3e205ac395a5ac04cf2c9ba7be0e53634a8b617564a",
+    "b01": "4f7e65c811bdf485b39158e9fb34a16bcde6b50370e72f5a7195350293a325e5",
+    "b02": "acea36b873fe5d8549a671b7651ddb548dadfe72d02ece1da8d2e791f807690f",
+    "b03": "a94d6ccd56df1aa56c7028da7cc0206c77ce1ab148aaf13b47e2a3f7d1d0a724",
+    "b04": "fb36a6bb241b3100bbed69dacf4d58d434c1d664d3cba546038985de12ab029e",
+    "b05": "5adbfd58c17b71e9a3de99c99c8d3872cb60e2bd4044e91b9253c9ef9fa9f24b",
+    "b06": "1321783240fd3747be182860e0d1f59d36e9b38da8045a40f97a7dd316890034",
+    "b07": "9f013540c1062dff1752eff8e3224759fe2849ed9f9625ca56aa0a4fc8a624e9",
+    "b08": "9ef3ee40662b2c08f8b0e6483b26679b0703edf047a5ceaeb82d5fcfbb095838",
+    "b09": "481676d1fb3bb2bbf96cb344814d7e7918d34e59546ad0b3a0888199c6a18209",
+    "b10": "82d7dedcdaa716606f53a0626b6a6085a1620163a34e5dd21077d0857d46b70c",
+    "b11": "e2bbc5ec80d6fa5066e167afcfa3d4c4e519b8cf648ff6b40bb3fa18f90fefa7",
+    "b12": "899e34aeec88b142b770ee341060b3f22ece2a01fccea22ec08d7e8e5dae436a",
+    "b13": "5eab93cf558b01b29e2f1bc43f93d9f7085907bceced6c0d1aa7546d4c18e80b",
+    "b14": "a7c74d58caa2f7ae7d40a32f27f2fe91094688731ea18c9e8e5a0f434d48fe7c",
+    "b15": "0b4c8fc9f1ce6ad39d359895f01bad3f1cc6522ddb298668c0b86dee425ec328",
+    "b16": "6f2c3b2608fd169b26b25e83efccceb4eb894a13876d56fd3875102cf4be13d7",
+    "b17": "a270e7082ac74f53550720e6719aaa40767f252ef2f0f1a8df7da2883988220b",
+    "b18": "cd6dfd7534d9d8c42071beaadb62d6e98c543d255536bfbb671b79e283abb517",
+    "b19": "51dda6dd9594f1f946c3c0b9cd0e4259dc618ebfd8e8f828b8d12d8b12b694d4",
+    "b20": "cac9d1b3bc3a67bc1ef3259886bd14fc0868430bcf927c87db9f7095e40697a4",
+    "lb1": "8177f02680bcdd9537090e4b31fc08d46e450867c726742bc59c21ca10ccf4d1",
+    "lb2": "f23dfe12dd82172db6686db2cc180278de4dada6d02202059baa1455054f6184",
+    "lb3": "806e007d7a99d7e384c2c2180901e4f1b11bd669831480f5c3508e1541e32208",
+    "lm1": "690caa8530abe099f6a6885d61e493f7ac3417fb5eadfb8c46396531ad42a66b",
+    "lm2": "47d39e73d11782b1531f342df5fbf8cbc2f05aa164a5e009fd25c11e431a9f58",
+    "lm3": "e786cbbbe953f77c4842bfd9f41410a3a92d6dd6ee11c5767f17764f008b5ca7",
+    "lr1": "01f29ec6ac159609b8c99c1aede31e74cac018313278f05cd5e6772f7f7c1f23",
+    "lr2": "83b33e7662fe5664cf570a7c08caf813d19a585a8ada5f5fc3870ff480353c5e",
+    "lr3": "70ba468577a7fffdee62340f9ad6a3ace2f4e4055a8be23ef264361e80535e08",
+    "m01": "46cd243553448e1c50b77d120a9a89393d7a0f0a3a2b90c620d644494723ddbc",
+    "m02": "65c94ffac9289699d65078b59d93402d4c846d3d96d0e6476193310636f2f448",
+    "m03": "4db32b94ed95b6c7fce1f6627168f030e67941d0d9d85840f4b5c6cc758467ac",
+    "m04": "55010c896f2d38a648c9036a36592739952f28228887c1c8c3f89e7d8934ca02",
+    "m05": "7cd0e5c9d2b9f02c314d3c4a053bda53dceac5347a687d32d9087ec2f0c4c471",
+    "m06": "b861887621a98d2a60086eda1ce6c8a3f8a5fd73652532ea017fe95958006f45",
+    "m07": "6909c78049a56cf07a8d7502845f058cc30fddcbfbfa4e24ad32954c55378770",
+    "m08": "016741c95a45bda4ec8e81e369511aee2dc980629645659c47ec72251798fe6c",
+    "m09": "adb5ee124192017e5012168f712840527a993a14c0fac28823c9bd22a65472aa",
+    "m10": "0757b05d4b26b68224d18d500854851bcaf34ef877c388834ad22203552b38c0",
+    "m11": "42d9e1516807f0a4e1f3cc7ff30c781ddc84e1414dd45baf97219e018921c304",
+    "m12": "9a61d3a81124acbe5ad3a0b87f160f5a5bea078c4cbffd6e707a1ddf04e22afa",
+    "m13": "8f98ac2796f5bfc9db7d0206c5947745dd8bd452d1343679772119d232209908",
+    "m14": "05358e6564f50710be1b2b3857f97060a44913202f5ea031d6a6c072583c6e0a",
+    "m15": "e2631b3d072d08c0f3401c956b9c8c10d44a0725b2f186f44033a9cc29da5f09",
+    "m16": "fd3dfdacb22592f708f3197bc17eaacffe9d6f31b3dbaf7d933d1728c2db820e",
+    "m17": "3853e5e1e944146bea8ea21df6f010ccc43ad6c78b72c407be88a74952e7da32",
+    "m18": "c5cf217f3952c268a81cc3c18da912333a7ff4f7e1cb352b1b16d1088bfa19d1",
+    "m19": "0616d99477a5170ab699a4ca11eec068b391513bf6abee005736c03a1b159d89",
+    "m20": "1f6b219a2f30508e914cad1c8efb9bf1691480a96c24ac32a61ab9478ceac749",
+    "r01": "9acf14793af67af98742aec40b97e1c286868d5e8db1430ca8254a7d1f5bfc9f",
+    "r02": "088d104177e5c800a2939cd68f0e3db0bd7c5d013fe626e7876353d95786625b",
+    "r03": "2eab6eb4250f133500e9b3c4a97d49d8673f6d06d57a249c05ded6951e46f724",
+    "r04": "3d461df0f10e3353e3f907c0003338ebf768e46d3f1138c33f234097a46f2164",
+    "r05": "8ed863fe1a263614b708baa056f1b040b8bf8c0571b090e1d78c761f2ffbb938",
+    "r06": "1f875854e86ac8dfd7278a699e3c47097fd279c60d3800b7dcda060a2dd5eb31",
+    "r07": "56a45f1382fcb23da5b74c19c911f970e4cd153b50d87e7cbf0bfb4c4a99d252",
+    "r08": "d1b4da9d50555d45e4c00ae00970320c701e3492c0c9f433f06eb013aaa07c6b",
+    "r09": "002283482ffa3cc889724b33184d10426e69ebc17f2964d7744c01acb577a6cf",
+    "r10": "29dd7dd4a35dbfc3b5f4bc03e32aafbac65f3fbd54f712efc0aab01b5a072cb0",
+    "r11": "035cff40803682a43da119250e852f89420363f546b490eb22c2c52d5afabd8b",
+    "r12": "9c2f2f5cf8c84fa4e62bf331c8abde32e4f8c34d1490697c8f35fd0ef52fb560",
+    "r13": "7566ff75da40034d1a01881f20bc1694429107e5931cf7c4301928a21acfdc42",
+    "r14": "c1235017d37b4a6b3feedc4b61c221a3128e55f1774aa021ea8c124c6d64fc21",
+    "r15": "cd446c93bc0cd3c45ba49dd59b333cc3ea0b4375ec943516ff32f45be41d7b4c",
+    "r16": "3b20d29d45f732ae7e4ee6574aba37ce5b6683316eae00339d1b047ecea987a2",
+    "r17": "1d8ddb9aa25d4a8be0f5fa5499adc3a049cf009301438e6b2d8814e47c610069",
+    "r18": "a05a4a7363d54ad4a8f20502866180aefe72e6f61bc8a21569ac31190ee9bb50",
+    "r19": "89489ed65aa6e430f848cd12d43ebda2ce23a08380f60ae42054e0e25da90d23",
+    "r20": "ce6ce62ccbd8b3a6bb2f886bc7fa1efd762e9efbd6d2b5722ed251b232d37f35"
+  },
+  "screen": {
+    "d01": "a7debf4608b1f694768d03a2c26b8346357e8e4db1564c9f0ca9fb7b6fb513d3",
+    "d02": "0aafed8936f57b9b8cb0817a95a622328b634c2e58f85b65f56f33442d00aa4f",
+    "d03": "5e1f34ca46788b69fc3823d71ebd591b1668263cec6f56a453d69c1b10fafb28",
+    "d04": "5d1231858e5f9848d5e3fbf26c21303c74b5fb35d284e837cc8370579cc36a33",
+    "d05": "6e5a9f028911f9afd3cedc2cd8a48b3242f310b4069e2ed7943e0b13df0d8685",
+    "d06": "3074459c8075e57f4277916450310d2653560911d6fd84f9f1fb70d3778a5339",
+    "d07": "cf21047f72f2f878520f68af22e85f4727ce7b025a1c59cb8c873b2e7066cc5b",
+    "d08": "74355408ec0eccfea2ad6bbb4160b3cdf26f88f8cbf162f9e3f259835ff56827",
+    "d09": "e6d1ef79582236dc065196f0f4cef4d83f556153aa896f802e4ac9aa4d57ec1e",
+    "d10": "aa465efb0b1fa78378dd7c05e180ccd1d1af624dc95e0129036924e691ea9354",
+    "d11": "e91c75c5685827b449957ea631a1412d33276253195bd2b422e41865eda541b3",
+    "d12": "0e8c46f1b9c76ce3fd0e7fc830fd3725ca67d8fa40b7b60cbdfeb2b0c68ad545",
+    "d13": "fd4a8596e7b2e6b60786607efb93daac69592ea5d72a4e0601e69f799f28bcd4",
+    "d14": "856981008baf0ffb8f1cbe665e6312c39cbc083215d3a939f679d0b53cca7728",
+    "d15": "a71dd05e80470ebccd11d3f0291486620018f04ced3dc97c250b643a0dfb1669",
+    "d16": "8dba40177f0dbe1ed542413a320ac22bcc730d30b1bf9866fc5f84eb09a60362",
+    "d17": "edf5557a318b9f2bcfbfc3be535d091cef2081d89e91c081598d8308cbd2b92f",
+    "d18": "e21547b242d10e7308fa13aad83aeba0a41484cd8500e5363023a4e067941835",
+    "d19": "625dbd3322d9918246ff358a5ceecdfdfd7dea01a36d1e44f54092b9d781fc46",
+    "d20": "90979e9b6e9e86810c271f43732e9076589c9ceb9a52a8c26b0cfdbc8f1a8689",
+    "d21": "65c203c8a0eaa14a01b9d9580dc48627de3dbafe7cf39a243271a35e2152b05f",
+    "d22": "f26fbb1d7534efb2965ac3de1cabbda63cfcf8ba10ce3ca55f04a78b7548baed",
+    "o01": "002149bb60473ccd91ca02f76b720ee6cd261fc1471f56c7fca56bfe149103fc",
+    "o02": "5cbf7dc0764db56d5b7031ecb654d1e91b36b7c3b9c5b9cdf8add44d39d1c777",
+    "o03": "8ab4e5c47405955572c0bdde2c91ee13cd0e89efc705c40b94fef330307b3765",
+    "o04": "f0b38743c5d6772ecc4219e2f53d92947f47f4003deb43e335ddf306bdc5c82d",
+    "o05": "dacc35d09f10c29f7d694d089a03f3d06eff00a510cc7092bf7ab946f53b0bb1",
+    "o06": "2e71c5cbd47797179a65ade9dac6e06e6885c7fda2a75d7df4d3b19a5c827aea",
+    "u01": "2888e1810023d271812c5f74d9801a0c6de17fe9b65ae442498dd93df1daacf5",
+    "u02": "dda3fdbc569b7eab3a536ded5642885af73109495f9c7644667f1f3f9cc8d82a",
+    "u04": "c493aa7a6fc522d806102a7e4ea30c78dbe497a26652be3c7aa79cb14075e6e4",
+    "u05": "900bc732ab5f57287b88475379440a001fb7b5e3b95bbd7bb04371c3f1c4e855",
+    "u06": "0162a2eadf73088caf6fdc9e20bc4c6e5f74478b5c64eb29c344a0203031245e",
+    "u08": "e3cb61382671ef3be8b659d915cde9f8fb4a3748fd9a64efe3c2187fbfc363d3",
+    "u09": "b6e663cc49c2674d72a34e75ab44477e465754cff4ed64b5f534ac0c11b59c18",
+    "u10": "5aececb83978b99eb6bfabb59ecc87aa8bb5e54eb2edf1a8c4183e10fd43375f"
+  }
+}
