@@ -23,11 +23,12 @@ Keep the original `results/independent/frozen.json`, `results/independent/screen
 
 ```bash
 python -m benchmarks.study69.collect fixed
+python -m benchmarks.study69.preflight
 python -m benchmarks.study69.collect time
 python -m benchmarks.study69.archive --pack --out .cache/study69/new-results
 ```
 
-The first command trains the 15-trial comparison. The second runs the additional time calibration fits for every method except the native stack, which supplies the time allowance. Both commands use four processes and one numerical thread per process. Each fixed-trial job runs all methods on one split and seed in a reproducibly shuffled order. Each time job handles all six cases of one dataset and method. Larger input tables are scheduled first. Avoid concurrent compute-intensive jobs on the machine. Hardware and system load affect elapsed seconds and can change which configurations fit the time allowance.
+The first command trains the 15-trial comparison. The preflight checks completed trial counts, starts, paired stack searches and exact vote equivalence across the whole panel. The time command runs the additional calibration fits for every method except the native stack, which supplies the time allowance. Both commands use four processes and one numerical thread per process. Each fixed-trial job runs all methods on one split and seed in a reproducibly shuffled order. Each time job handles all six cases of one dataset and method. Larger input tables are scheduled first. Avoid concurrent compute-intensive jobs on the machine. Hardware and system load affect elapsed seconds and can change which configurations fit the time allowance.
 
 Completed fits are saved atomically under a fingerprint of package and fitting code, software versions, data manifests and thread settings. Repeating an interrupted command resumes from the local cache. If you change the matching rule, use a fresh experiment directory as the fitting fingerprint intentionally excludes the separate analysis and allocation modules. The option `--keys b17 m07 r12` on the two collection commands limits a smoke run to those three tasks. The archive requires the full panel.
 
