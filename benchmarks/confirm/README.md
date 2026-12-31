@@ -13,6 +13,7 @@ export NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONHASHSEED=0
 python -m benchmarks.confirm.verify
 python -m benchmarks.confirm.analysis
 python -m benchmarks.confirm.resources
+python -m benchmarks.confirm.details
 python -m benchmarks.confirm.explore
 python -m pytest -q tests/test_confirm*.py
 ```
@@ -36,6 +37,7 @@ python -m benchmarks.confirm.runner train
 python -m benchmarks.confirm.runner score
 python -m benchmarks.confirm.verify --probabilities .cache/confirm/fits/*/selected.npz
 python -m benchmarks.confirm.resources
+python -m benchmarks.confirm.details
 python -m benchmarks.confirm.explore
 ```
 
