@@ -451,6 +451,16 @@ The vote had the lowest average loss, helped considerably by its performance on 
 
 **For a multiclass application, include accelerated voting in the comparison with native stacking.** The results support keeping the choice open. None of the four comparisons met all the requirements we set for claiming a general advantage. On the nine binary datasets the vote recorded five wins, one tie and three losses against each stack under each budget, using ROC AUC to measure how well the methods ranked positive cases. This smaller group gives limited evidence. We did not test regression or compare against a single model in this study.
 
+### Can better weights stop a vote from losing to the best single model?
+
+We revisited all [105 datasets](results/study105/sources.csv) from the two studies above. A vote can lose for two different reasons. The search may have missed a useful combination, or a combination that looked reliable on the validation records may work less well on new records. Giving the optimizer finer control over the weights addresses the first problem. Evaluating each proposed configuration on two additional partitions of the training data gives us more evidence about the second.
+
+With 15 configurations, learning continuous weights improved on the original vote on four datasets, tied on 101 and lost on none by our practical thresholds. Keeping the original selection rule and repeating validation instead produced 39 wins, 54 ties and 12 losses. The repeated vote also beat the best single model on 71 datasets, tied on 27 and lost on seven. The best single model here is the one selected using validation. We never choose a model by looking at the test answers.
+
+The additional checks take time. With the same total training time across six fits per dataset, the repeated vote tried about 12 configurations per fit. The accelerated vote with one validation partition tried about 32. The repeated vote then won on 24 datasets, tied on 42 and lost on 39 against the accelerated vote. For a short training window we would keep accelerated Caruana as the first voting option to try. If the set of configurations is fixed and more training time is available, repeated validation is worth testing.
+
+The [105-dataset report](results/study105/REPORT.md) explains when returning to a single model helped, when it hurt and what happened against native stacking. The [complete tables](results/study105/TABLES.md) and [interactive explorer](results/study105/explore.html) include all 13 procedures. These experiments use previously studied datasets and remain in the benchmark code.
+
 ## Technical reference
 
 The [adapter](flaml_ensemble/automl.py) records predictions while FLAML is training. A saved single model alone lacks the other trial predictions needed to reconstruct a vote. The extension supports dense tables supplied as pandas data frames or NumPy arrays with one target value per row. It trains locally, one trial at a time.
