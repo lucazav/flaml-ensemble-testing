@@ -1,0 +1,34 @@
+# Adaptive screening by complementary errors
+
+## Hypothesis and frozen panel
+
+Can a preliminary vote identify configurations that help on different validation records, and can measured search costs guide how many of them to check again? Compare this approach with the 18 procedures from the [previous study](../shortlist/PROTOCOL.md). The design was motivated by their results and reuses the same 105 datasets. This is a development experiment.
+
+Keep the previous library and configuration fingerprints, FLAML 3.1.0, three starting points, CFO, inner 20% holdout, stored trial times, original outer folds 0 and 5, and seeds 42, 137 and 2026 on each fold. Reuse the earlier 18 control measurements, searches, final training and prediction arrays when the work is identical. New screening uses only first-holdout predictions, corresponding labels, losses and elapsed search times for the available prefix. The additional validation splits never influence who qualifies. Seal all allocation choices before using outer scores for the new methods.
+
+## Primary method
+
+1. Build the usual accelerated Caruana vote on the original search holdout. Rank candidates by decreasing vote weight, then lower individual validation loss, then earlier trial. Reserve three places for the first three in this order. A candidate with zero weight can fill a vacant place. All trials in the prefix remain eligible for the remaining places.
+2. Measure the pilot vote's error on each validation record. For regression use squared residuals. For multiclass classification use negative log probability of the true class. For binary ranking use the fraction of incorrectly ordered opposite-class comparisons involving the record, giving half credit for ties. Give each class half of the total mass for binary ranking. Use equal record weights otherwise.
+3. Identify the worst quarter of pilot errors, within each class separately for binary ranking, dividing weight fairly at the cutoff when errors tie. Put half the screening weight on all records and half on this difficult quarter. For each candidate, try a hypothetical mix of 75% pilot and 25% candidate. Record the positive part of the improvement in each record's error relative to the pilot, scaled by the pilot's mean error. These numbers measure opportunities. They do not predict the eventual improvement of the ensemble.
+4. For a selected set, take the best opportunity seen for each record and average with the screening weights. A candidate's marginal gain is the additional coverage it provides beyond those already included. Divide this gain by the square root of the candidate's cost relative to the median. Estimate cost from the elapsed search increments, replacing the first increment, which includes preparation, with the median of later increments for the same learner in the round-robin sequence, or the median of all later increments if necessary. Clip relative costs to the range 0.25 to 4. Break ties by the pilot ranking. This price is a proxy available before doing any extra fits.
+5. Starting from the three reserved places, stop as soon as the list covers 90% of the additional opportunity available beyond those three, or when it reaches ten candidates or the end of the search. If there is no further opportunity, retain just the core. Freeze exact numerical tolerances in the selection source before measuring. The cap, mixture and coverage target are design choices, not estimates of optimal values.
+6. Refit only the retained candidates on each of the two additional training partitions from the previous study, independently preparing the features on each partition. Rebuild the accelerated vote on the retained candidates in original trial order, with equal influence for all three validation partitions and up to 15 picks with replacement, capped at the original search length. Refit each distinct final configuration once on all outer training rows. No record-specific weighting is used at prediction time.
+
+## Ablations
+
+| Code | Decision changed from the primary procedure |
+| --- | --- |
+| adaptive | Primary procedure above |
+| no_cost | Rank extra candidates by unadjusted marginal coverage and keep the same stopping rule |
+| uniform | Give the regular row weights all the mass, dropping the extra emphasis on the difficult quarter |
+| fixed5 | Use the same cost-adjusted order, always taking five or the entire prefix if shorter, filling even when further gain is zero |
+| same_size | Compute the primary list length, then use that many candidates in pilot vote order. Charge the cost of computing the length. This isolates membership at equal trial counts. |
+
+Also compare fixed5 with Vote 5 from the earlier study and examine which members from unrestricted repeated validation were missed. These are descriptive comparisons. No tuning on this study's outer scores is planned.
+
+## Two budgets and interpretation
+
+Use 15 completed trials per case for fixed trials. For matched training time target the sum of the six native 15-trial stack fit times for each dataset. The previous timing scheduler receives only clocks. Permit whole prefixes from three trials to the available library length. Measure screening including the pilot, repeated validation including split preparation, final selection, the original prefix search and all distinct full-data vote refits. Share identical fits across probes while charging each method its own full cost. Exclude unused probes, data downloads, test prediction, scoring and evidence storage. Verify all overlapping validation fits against the earlier archived predictions. Report the comparison of clocks on shared fits. A dataset pair qualifies at a time spread of at most 5%, pooled comparisons at 2%, using the larger total divided by the smaller minus one. This is a replay of measured stages. Individual fits have no time guarantee.
+
+Average the six test scores per dataset. Practical wins require an AUC improvement above 0.001 or a reduction above 1% in log loss or RMSE relative to the comparator. Use the same opposite margins for losses and count smaller changes as ties. Compare each new method with all other procedures. The ten primary tests compare adaptive with the best single, accelerated Caruana, native FLAML stacking, unrestricted repeated validation and Vote 5, under both budgets. Use the previous two-sided paired Wilcoxon procedure on practical margin units and Holm adjustment over the ten tests. Report 95% net win intervals from 10,000 bootstrap samples of datasets stratified by metric with seed 2026. A claim of improvement requires complete qualifying coverage, positive lower interval bound and adjusted p below 0.05. All other analyses are descriptive. Summarize outcomes by task and seed, list lengths, screening and validation costs and final ensemble sizes.
