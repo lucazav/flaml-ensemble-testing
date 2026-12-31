@@ -171,7 +171,9 @@ def main():
     if not (OUT / "lock.json").exists():
         data = sources()
         with (OUT / "sources.csv").open("w", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in data.values() for k in r)))
+            w = csv.DictWriter(
+                f, lineterminator="\n", fieldnames=list(dict.fromkeys(k for r in data.values() for k in r))
+            )
             w.writeheader()
             w.writerows(data.values())
         with gzip.GzipFile(filename=PLANS, mode="wb", mtime=0, compresslevel=5) as f:

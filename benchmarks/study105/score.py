@@ -116,7 +116,7 @@ def main():
     require(len(results) == 16380, "Incomplete grid")
     np.savez_compressed(OUT / "selected.npz", **arrays)
     with (OUT / "runs.csv").open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(results[0]))
+        writer = csv.DictWriter(f, lineterminator="\n", fieldnames=list(results[0]))
         writer.writeheader()
         writer.writerows(results)
     print(f"{len(results)} scores, {len(arrays)} distinct prediction arrays")
