@@ -1,6 +1,6 @@
 # When does combining models improve FLAML predictions?
 
-[Choosing a setting](#what-should-i-configure) · [A worked example](#a-real-example-of-the-result-that-prompted-this-project) · [How Azure inspired the vote](#why-azure-machine-learning-led-me-to-caruana-selection) · [Results on 60 datasets](#what-happened-on-60-new-datasets) · [Choosing a portfolio](#which-configurations-should-flaml-try-first) · [Running the examples](#run-the-examples-locally)
+[Choosing a setting](#what-should-i-configure) · [A worked example](#a-real-example-of-the-result-that-prompted-this-project) · [How Azure inspired the vote](#why-azure-machine-learning-led-me-to-caruana-selection) · [Results on 60 datasets](#what-happened-on-60-new-datasets) · [Choosing a portfolio](#which-configurations-should-flaml-try-first) · [New classification results](#did-the-multiclass-result-hold-up-on-new-datasets) · [Running the examples](#run-the-examples-locally)
 
 ## Why I started this project
 
@@ -410,7 +410,7 @@ Other options change what the vote learns. For example, the search can favor a m
 
 The choice of stacking configuration mattered. The standard stack emitted a convergence warning in nine of twelve classification runs. In a separate check, we standardized the inputs of its final logistic regression and allowed more iterations. The warnings disappeared. Across four classification datasets, the bootstrap vote went from four wins against the standard stack to one win, one tie and two losses against this adjusted stack.
 
-All these options are off by default. The [pilot results](results/improvements/REPORT.md) show which datasets benefited, which lost accuracy and how the votes compared with stacking. These datasets were already known to us. We held the number of trials constant and measured the time taken by each method. A separate comparison with a common time limit on new datasets is needed before recommending a different default.
+All these options are off by default. The [pilot results](results/improvements/REPORT.md) show which datasets benefited, which lost accuracy and how the votes compared with stacking. These datasets were already known to us. We held the number of trials constant and measured the time taken by each method. The independent classification study below follows up on the accelerated vote and the two stacking controls.
 
 ### What happened when we repeated the comparison on all 69 datasets?
 
@@ -421,6 +421,27 @@ At 15 trials the accelerated vote reproduced the predictions of the original vot
 The larger experiment also changed our view of bootstrap voting. It helped on 18 datasets and hurt on 12 when both votes had 15 trials. When both received the same total training time, bootstrap voting helped on 11 and hurt on 25. The repeated selection and extra training left less time to explore new models.
 
 For binary classification, include stacking in the comparison. For multiclass problems, the accelerated vote was particularly competitive. For regression, try both on the outcome you care about. No voting variant established a consistent advantage over stacking in the adjusted statistical tests. The panel was already familiar to us, so the results guide further experiments.
+
+### Did the multiclass result hold up on new datasets?
+
+We repeated the comparison on [36 previously unused classification datasets](results/confirm/REPORT.md), including 27 with three to twelve possible outcomes and nine with two outcomes. We chose the rules before training and checked the inputs against 113 earlier datasets. The [dataset register](results/confirm/DETAILS.md) explains what each prediction means. The [interactive explorer](results/confirm/explore.html) lets you compare the three methods on any of these tasks.
+
+We wanted to know whether the extra time needed to train an ensemble improves the probabilities it gives us. Each method started with the same three configurations. For every dataset we used two test partitions and three random seeds. First we gave each method 15 attempts to find useful model settings. Then we let each use approximately the same total training time across its six fits.
+
+At 15 trials the accelerated vote used about half the training time of native stacking. At the same total training time, the vote could evaluate about 33 configurations per fit on average across the 36 datasets. Native stacking evaluated 15. The time was balanced across six fits together. An individual fit could take longer or finish sooner.
+
+The table below concerns the **27 multiclass datasets**. We measured how much probability each method gave to the outcome that actually happened. The measure is called log loss. Lower values are better. The vote won when it reduced a stack's loss by more than 1% and lost when it increased that loss by more than 1%. Smaller differences counted as ties.
+
+| Budget | Comparison | Vote won | Tied | Stack won |
+| --- | --- | ---: | ---: | ---: |
+| 15 trials | Vote vs native stacking | 12 | 7 | 8 |
+| 15 trials | Vote vs stacking with standardized logistic regression | 11 | 9 | 7 |
+| Same total fit time | Vote vs native stacking | 14 | 6 | 7 |
+| Same total fit time | Vote vs stacking with standardized logistic regression | 14 | 7 | 6 |
+
+The vote had the lowest average loss, helped considerably by its performance on the ECG diagnosis dataset. On leaf species identification both stacks were better. At matched time the vote beat both stacks on 12 of the 27 datasets. The two sets of 14 wins in the table overlap only partly.
+
+**For a multiclass application, include accelerated voting in the comparison with native stacking.** The results support keeping the choice open. None of the four comparisons met all the requirements we set for claiming a general advantage. On the nine binary datasets the vote recorded five wins, one tie and three losses against each stack under each budget, using ROC AUC to measure how well the methods ranked positive cases. This smaller group gives limited evidence. We did not test regression or compare against a single model in this study.
 
 ## Technical reference
 

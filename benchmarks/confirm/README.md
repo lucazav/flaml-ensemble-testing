@@ -22,7 +22,7 @@ These checks work without downloading the datasets. The first command after the 
 
 To check the inputs as well, run `python -m benchmarks.confirm.panel`. It downloads the pinned source files into `.cache/confirm` and checks their contents and every split against the lock. The data sources are public and have their own terms of use. This repository does not redistribute their raw data.
 
-The optional probability archive provides an additional level of verification. Supply it with `python -m benchmarks.confirm.verify --probabilities /path/to/selected.npz`. This requires the original datasets. It reconstructs the labels using a training-only encoder, checks the digest of each prediction array and recomputes every selected score with scikit-learn. The compressed archive contains class probabilities without predictor values or test labels.
+The attached [probability archive](../../results/confirm/selected.npz) provides an additional level of verification. Supply it with `python -m benchmarks.confirm.verify --probabilities results/confirm/selected.npz`. This requires the original datasets. It reconstructs the labels using a training-only encoder, checks the digest of each prediction array and recomputes every selected score with scikit-learn. The compressed archive contains class probabilities without predictor values or test labels.
 
 ## Fit all models from scratch
 
