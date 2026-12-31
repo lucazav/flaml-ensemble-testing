@@ -128,7 +128,14 @@ def path_for(job):
 def measure(job):
     path = path_for(job)
     if path.exists():
-        return read(path)
+        cached = read(path)
+        if (
+            identity(cached) != job
+            or prediction_digest(np.load(path.with_suffix(".npy"), allow_pickle=False))
+            != cached["predictions"]
+        ):
+            raise ValueError(f"Unusable checkpoint for {job}")
+        return cached
     key, fold, seed, arm, n = job
     meta, frame, target, splits = PANEL[key]
     train, test = splits[fold]
@@ -230,8 +237,11 @@ def seal():
     for path in sorted(STORAGE.glob("*.json")):
         row = read(path)
         key = identity(row)
-        if path_for(key) != path:
-            raise ValueError("Bad checkpoint path")
+        if (
+            path_for(key) != path
+            or prediction_digest(np.load(path.with_suffix(".npy"), allow_pickle=False)) != row["predictions"]
+        ):
+            raise ValueError(f"Checkpoint identity or prediction mismatch at {path}")
         rows[key] = row
     plans = reconstruct(rows, read(LOCK)["manifest"], STORAGE.name)
     raw = "".join(json.dumps(r, sort_keys=True, allow_nan=False) + "\n" for r in rows.values())

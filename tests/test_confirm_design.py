@@ -99,6 +99,8 @@ def test_timing_miss_excludes_superiority():
 def test_seal_binds_allocation_to_clocks(tmp_path, monkeypatch):
     import json
 
+    import numpy as np
+
     from benchmarks.confirm.panel import sha
 
     records, manifest = clocks()
@@ -111,7 +113,11 @@ def test_seal_binds_allocation_to_clocks(tmp_path, monkeypatch):
     monkeypatch.setattr(runner, "SCHEDULE", tmp_path / "plan.json")
     monkeypatch.setattr(runner, "STORAGE", storage)
     for job, row in records.items():
-        runner.path_for(job).write_text(json.dumps(row | {"version": storage.name}))
+        pred = np.array([[0.2, 0.8]])
+        np.save(runner.path_for(job).with_suffix(".npy"), pred, allow_pickle=False)
+        runner.path_for(job).write_text(
+            json.dumps(row | {"version": storage.name, "predictions": runner.prediction_digest(pred)})
+        )
     runner.seal()
     plans, measured = runner.audit()
     assert len(measured) == 18 and {k for _, k in runner.selected(plans)} == records.keys()
