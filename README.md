@@ -471,6 +471,16 @@ With the same total training time, checking five candidates allowed the search t
 
 There is also a way to choose the five candidates by their contribution to a preliminary vote. A model can be helpful in combination even when its individual score is modest. This alternative won more often than ranking by individual score under both budgets. The [full tables](results/shortlist/TABLES.md) and [interactive explorer](results/shortlist/explore.html) show the results for all 18 procedures. These shortlist methods remain research options in the benchmark.
 
+### Can a weaker individual model help on the records that the first vote gets wrong?
+
+We tested [adaptive screening on the same 105 datasets](results/adaptive/REPORT.md). It starts with a preliminary accelerated Caruana vote, reserves three places for the candidates with the highest weights and looks for additional models that improve predictions on different validation records. The procedure gives extra attention to the quarter of records with the largest errors and takes the observed cost of each trial into account. It checks between three and ten candidates on two additional partitions. The final vote has one set of weights for all future records.
+
+With 15 proposals, the adaptive method chose 6.81 candidates on average and saved 28.1% of the training time required to repeat validation on all 15. It beat the ordinary accelerated vote on 34 datasets, tied on 57 and lost on 14. It lost more often than it won against checking every candidate again.
+
+At matched training time, the adaptive vote won on 50 datasets, tied on 25 and lost on 30 against native FLAML stacking. It won on 35, tied on 50 and lost on 20 against unrestricted repeated validation. Both comparisons met the prespecified statistical criteria, although the stacking result was sensitive to individual datasets. Against the ordinary accelerated vote it recorded 26 wins, 46 ties and 33 losses. We would still try the ordinary accelerated vote first under a tight time limit.
+
+The [complete tables](results/adaptive/TABLES.md) and [interactive explorer](results/adaptive/explore.html) include 23 methods. The adaptive procedures are research code. The comparison with a list of the same size chosen by the first vote's weights did not show a clear predictive advantage for the error-based rule at 15 trials. A new dataset panel would be needed to confirm its value.
+
 ## Technical reference
 
 The [adapter](flaml_ensemble/automl.py) records predictions while FLAML is training. A saved single model alone lacks the other trial predictions needed to reconstruct a vote. The extension supports dense tables supplied as pandas data frames or NumPy arrays with one target value per row. It trains locally, one trial at a time.
