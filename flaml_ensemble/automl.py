@@ -12,8 +12,9 @@ from flaml.automl.state import AutoMLState
 from sklearn.exceptions import NotFittedError
 
 from ._capture import ValidationMetric
+from ._pipeline import select_vote
 from ._starts import LEARNERS, matches_start, starting_points
-from .selection import select_ensemble
+from .options import EnsembleOptions
 from .voting import WeightedVote
 
 
@@ -24,10 +25,14 @@ class _Trial:
     config: dict
     loss: float
     predictions: np.ndarray
+    profile: dict | None = None
 
 
 class _TrialSearch(AutoML):
-    """The two private FLAML hooks used here are specific to version 3.1.0."""
+    """The private FLAML hooks used here are specific to version 3.1.0."""
+
+    ensemble_options = EnsembleOptions()
+    selection_seed = 42
 
     def _log_trial(self, search_state, estimator):
         # log_type='all' calls this after SearchState.update has recorded the
@@ -37,10 +42,18 @@ class _TrialSearch(AutoML):
         self.n_trials += 1
         loss = search_state.val_loss
         predictions = self._state.metric.finish_trial(np.isfinite(loss))
+        profile = (
+            self._state.metric.finish_profile(search_state.trial_time)
+            if self.ensemble_options.cost_policy
+            else None
+        )
         if predictions is None:
             return
         config = deepcopy(AutoMLState.sanitize(search_state.config))
-        self.pool.append(_Trial(trial_id, estimator, config, float(loss), predictions))
+        self.pool.append(_Trial(trial_id, estimator, config, float(loss), predictions, profile))
+        self._trim_pool()
+
+    def _trim_pool(self):
         self.pool.sort(key=lambda t: (t.loss, t.trial_id))
         del self.pool[self.max_candidates :]
 
@@ -58,14 +71,18 @@ class _TrialSearch(AutoML):
         if winner.learner != self.best_estimator or winner.loss != self.best_loss:
             raise RuntimeError("Candidate library disagrees with FLAML's best trial.")
         started = perf_counter()
-        self.selection = select_ensemble(
-            np.stack([t.predictions for t in self.pool]),
-            metric.score,
-            maximize=metric.maximize,
+        self.selection, self.gate, self.diagnostics = select_vote(
+            self.pool,
+            metric,
+            options=self.ensemble_options,
             iterations=self.iterations,
-            max_candidates=self.max_candidates,
-            classification=metric.classes is not None,
+            cap=self.max_candidates,
+            seed=self.selection_seed,
+            training_x=self._state.X_train if self.ensemble_options.conditional else None,
         )
+        if self.ensemble_options.search_objective != "individual":
+            self.diagnostics["guidance"] = self.guidance_log
+            self.diagnostics["search"] = self.guidance_summary
         self.selection_seconds = perf_counter() - started
         self.trajectory = [self.pool[i].trial_id for i in self.selection.trajectory]
         self.members = []
@@ -98,10 +115,15 @@ class _TrialSearch(AutoML):
                 }
             )
         self.vote = WeightedVote(models, self.selection.weights, classes=metric.classes)
+        if self.gate is not None:
+            from ._conditional import ConditionalVote
+
+            self.vote = ConditionalVote(self.vote, self.gate)
         self.refit_seconds = perf_counter() - started
         self.n_candidates = len(self.pool)
         self.pool.clear()
         metric.folds.clear()
+        metric.features.clear()
         self._state.metric = metric.metric
 
 
@@ -169,13 +191,17 @@ class CaruanaAutoML:
     portfolio=None keeps FLAML's standard initialization. 'cost-three' and
     'cost-six' spend the first three or six trials on task-specific starts
     before CFO proposes further configurations in the same search.
+    Pass EnsembleOptions to try an opt-in change to learning or inference.
+    diagnostics_ describes the fitted stages in candidate_trial_ids order.
+    trajectory_ and count always refer to the unmodified greedy path.
     """
 
-    def __init__(self, *, strategy="vote", iterations=None, max_candidates=50, portfolio=None):
+    def __init__(self, *, strategy="vote", iterations=None, max_candidates=50, portfolio=None, options=None):
         self.strategy = strategy
         self.iterations = iterations
         self.max_candidates = max_candidates
         self.portfolio = portfolio
+        self.options = options
 
     def fit(
         self,
@@ -284,16 +310,34 @@ class CaruanaAutoML:
         options.update(settings)
         if estimator_list is None:
             estimator_list = list(LEARNERS)
-        scorer = ValidationMetric(metric, classes, n_splits if eval_method == "cv" else 1)
+        choices = self.options if self.options is not None else EnsembleOptions()
+        if not isinstance(choices, EnsembleOptions):
+            raise TypeError("options must be an EnsembleOptions instance or None")
+        choices.check_fit(metric, options, self.strategy)
+        scorer = ValidationMetric(
+            metric,
+            classes,
+            n_splits if eval_method == "cv" else 1,
+            profile=choices.cost_policy is not None,
+            capture_features=choices.conditional,
+        )
+        standard, warm = _TrialSearch, _WarmStartSearch
+        if choices.search_objective != "individual":
+            from ._directed import DirectedSearch, DirectedWarmStartSearch
+
+            standard, warm = DirectedSearch, DirectedWarmStartSearch
+            options["hpo_method"] = "cfo"
         if self.portfolio is None:
-            search = _TrialSearch()
+            search = standard()
         else:
             kind = "regression" if classes is None else "binary" if len(classes) == 2 else "multiclass"
-            search = _WarmStartSearch()
+            search = warm()
             search.starts = starting_points(self.portfolio, kind, max_iter, estimator_list, options)
             estimator_list = list(LEARNERS)
             options["starting_points"] = deepcopy(search.starts)
             options["hpo_method"] = "cfo"
+        search.ensemble_options = choices
+        search.selection_seed = options["seed"]
         search.max_candidates = self.max_candidates
         search.iterations = iterations
         search.started = perf_counter()
@@ -309,7 +353,14 @@ class CaruanaAutoML:
             estimator_list=estimator_list,
             **options,
         )
+        # FLAML 3.1.0 drops the partitions on return but can retain both
+        # row-weight arrays. Neither is needed by these fitted predictors.
+        for key in ("weight_val", "sample_weight_all"):
+            vars(search._state).pop(key, None)
         self.automl_ = search
+        self.options_ = choices
+        self.last_early_exit_ = None
+        self.diagnostics_ = search.diagnostics
         self.best_estimator = search.best_estimator
         self.metric_ = metric
         self.single_score_ = scorer.natural(search.best_loss)
@@ -350,10 +401,28 @@ class CaruanaAutoML:
         """Predict in the original label space using raw input features."""
         if not self._use_vote(strategy):
             return self.automl_.predict(X)
-        pred = self.automl_.vote.predict(self.automl_.preprocess(X))
+        transformed = self.automl_.preprocess(X)
+        if self.classes_ is not None and getattr(getattr(self, "options_", None), "early_exit", False):
+            from ._early import predict_early
+
+            pred, self.last_early_exit_ = predict_early(self.automl_.vote, transformed)
+        else:
+            pred = self.automl_.vote.predict(transformed)
         if self.classes_ is None:
             return pred
         return self.automl_.label_transformer.inverse_transform(pred)
+
+    def predict_weights(self, X):
+        """Return one row of mixture weights per input in members_ order.
+
+        This describes the vote even if strategy='single' is selected.
+        """
+        self._use_vote("vote")
+        vote = self.automl_.vote
+        if hasattr(vote, "row_weights"):
+            return vote.row_weights(self.automl_.preprocess(X))
+        rows = X.shape[0] if hasattr(X, "shape") else len(X)
+        return np.broadcast_to(vote.weights, (rows, len(vote.weights))).copy()
 
     def predict_proba(self, X, *, strategy=None):
         """Return probabilities in classes_ order."""

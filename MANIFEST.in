@@ -4,3 +4,6 @@ include benchmark-constraints.txt verify_stacking.py examples/compare_stacking.p
 prune tests
 include tests/test_automl.py tests/test_selection.py tests/test_trial_capture.py tests/test_voting.py
 include tests/test_warm_starts.py
+include tests/test_corrective.py tests/test_bootstrap_vote.py tests/test_conditional.py tests/test_cost_vote.py
+include tests/test_early_vote.py tests/test_ensemble_options.py tests/test_fast.py tests/test_guided.py
+include docs/ensemble-options.md

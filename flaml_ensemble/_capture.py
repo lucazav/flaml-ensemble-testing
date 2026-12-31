@@ -1,7 +1,9 @@
 """Capture FLAML's validation predictions before each fitted learner is released."""
 
 import logging
+import pickle
 from dataclasses import dataclass
+from statistics import median
 from time import perf_counter
 
 import numpy as np
@@ -27,13 +29,48 @@ class ValidationMetric:
     Classification labels have already been encoded by its DataTransformer.
     """
 
-    def __init__(self, metric, classes, n_folds):
+    def __init__(self, metric, classes, n_folds, *, profile=False, capture_features=False):
         self.metric = metric
         self.classes = classes
         self.n_folds = n_folds
         self.maximize = metric in {"roc_auc", "accuracy", "r2", "macro_f1", "micro_f1", "ap"}
         self.folds = []
         self.pending = []
+        self.profile = profile
+        self.capture_features = capture_features
+        self.features = []
+        self.profile_samples = []
+
+    def _profile_member(self, estimator, X, started):
+        """One warm row, measured on the fitted validation estimator before cleanup."""
+        row = X.iloc[:1] if hasattr(X, "iloc") else X[:1]
+
+        def predict():
+            if self.classes is None:
+                return estimator.predict(row)
+            return aligned_proba(estimator, row, self.classes)
+
+        predict()
+        durations = []
+        for _ in range(3):
+            start = perf_counter()
+            predict()
+            durations.append(perf_counter() - start)
+        size = len(pickle.dumps(estimator, protocol=5))
+        self.profile_samples.append((1000 * median(durations), size, perf_counter() - started))
+
+    def finish_profile(self, trial_time):
+        """A per-fold estimate, independent of how many validation folds were requested."""
+        samples, self.profile_samples = self.profile_samples, []
+        if not self.profile or len(samples) != self.n_folds:
+            return None
+        return {
+            "latency_ms": float(median(x[0] for x in samples)),
+            "bytes": int(max(x[1] for x in samples)),
+            # Remove scoring and profiling from the trial clock. Fold setup
+            # and FLAML scheduling can still contribute to this estimate.
+            "refit_seconds": float(max(0.0, trial_time - sum(x[2] for x in samples)) / self.n_folds),
+        }
 
     def natural(self, loss):
         return float(1 - loss if self.maximize else loss)
@@ -71,6 +108,8 @@ class ValidationMetric:
         )
         if position == len(self.folds):
             self.folds.append(fold)
+            if self.capture_features:
+                self.features.append(X_val)
         else:
             reference = self.folds[position]
             if not (
@@ -106,6 +145,8 @@ class ValidationMetric:
             _LOGGER.warning("Discarding invalid trial for %s: %s", type(estimator).__name__, error)
             elapsed = perf_counter() - started
             pred, loss = None, np.inf
+        if self.profile and pred is not None:
+            self._profile_member(estimator, X_val, started)
         self.pending.append(pred)
         return float(loss), {"pred_time": elapsed / len(fold.target)}
 
