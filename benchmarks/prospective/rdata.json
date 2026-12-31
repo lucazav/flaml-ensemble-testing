@@ -585,5 +585,21 @@
     "features": 6,
     "classes": 3,
     "min_class_count": 44
+  },
+  {
+    "kind": "binary",
+    "name": "UK Lung Nodule Malignancy",
+    "origin": "OncoDataSets/LungNodulesDetected_df",
+    "target": "malignant",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/doc/OncoDataSets/LungNodulesDetected_df.html",
+    "data_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/OncoDataSets/LungNodulesDetected_df.csv",
+    "filename": "OncoDataSets--LungNodulesDetected_df.csv",
+    "exclude": [],
+    "notes": "Estimate malignancy in the sample of small lung nodules from three UK academic centers using the recorded patient and scan characteristics. The table lacks patient identifiers, so record-level splitting cannot ensure separation by patient.",
+    "data_sha256": "598ed0778ef9bd85c327ac393af8b42f1236687d15f30b9ab59d5d62b474b12f",
+    "rows": 999,
+    "features": 7,
+    "classes": 2,
+    "min_class_count": 224
   }
 ]

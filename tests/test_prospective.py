@@ -135,3 +135,20 @@ def test_protocol_preserves_the_original_control_and_screening_sources():
     assert "benchmarks/adaptive/select.py" in files
     assert "benchmarks/study105/selection.py" in files
     assert fingerprint(files) == {name: old[name] for name in files}
+
+
+def test_outer_categories_are_learned_from_training_rows_only():
+    import numpy as np
+    import pandas as pd
+    from flaml.automl.data import DataTransformer
+    from flaml.automl.task.factory import task_factory
+
+    from benchmarks.prospective.panel import raw_categories
+
+    frame = pd.DataFrame({"x": pd.Categorical(["a", "c", "a", "c", None, "b"])})
+    x = raw_categories(frame).iloc[:5].copy()
+    y = np.array([0, 1, 1, 0, 1])
+    transformer = DataTransformer()
+    transformer.fit_transform(x, y, task_factory("classification", x, y))
+    assert "b" not in transformer._ordinal_encoder.categories_[0]
+    assert set(frame.x.cat.categories) == {"a", "b", "c"}

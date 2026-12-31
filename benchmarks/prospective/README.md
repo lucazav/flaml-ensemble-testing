@@ -44,6 +44,8 @@ python -m benchmarks.prospective.archive
 
 The first command preserves the published files. The panel command checks the 50 sources and 149 historical fingerprints before recording a new manifest. Training can resume after interruption with the same manifest. A different software environment, data source, selection procedure or protocol invalidates the cache.
 
+The input adapters preserve category values as raw strings at the split boundary. This prevents a category present only on test rows from influencing the ordinal codes used during training. FLAML builds its vocabulary on each outer training set, with the usual internal search preprocessing. Each additional validation split fits its own transformer on its training subset.
+
 The search recorder traces every learner, configuration and elapsed time. It checks that native stacking, the standardized stack where applicable and the voting library agree on their shared prefix. It refits every distinct candidate once for offline replay. The measured cost of that refit enters a method's budget only when the method actually uses the model. The same principle applies to repeated validation on the two additional training partitions.
 
 The scheduler receives elapsed times. With full stacks it measures each requested prefix by fitting FLAML. For votes it combines measured search, validation, selection and refit times. It selects a whole number of trials for each case to match the total of six native stack fits for a dataset. It never uses the outer scores. Machine load can change both the scheduled prefixes and the cost adjustment inside adaptive selection. Fresh measurements can therefore change results even at 15 trials.

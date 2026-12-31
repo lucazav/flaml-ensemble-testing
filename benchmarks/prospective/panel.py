@@ -45,6 +45,14 @@ def identity():
     return details
 
 
+def raw_categories(frame):
+    """Do not carry a vocabulary learned on all rows across an outer split."""
+    result = frame.copy()
+    for col in result.select_dtypes(include="category"):
+        result[col] = result[col].astype("string")
+    return result
+
+
 def prepare(groups):
     prior = read(PRIOR)
     known = prior["prior"] | prior["screen"]
@@ -56,7 +64,9 @@ def prepare(groups):
         folder.mkdir(parents=True, exist_ok=True)
         for i, (meta, x, y, splits) in enumerate(source.build(folder), 1):
             key = f"{GROUPS[group]}{i:02d}"
-            item = independent_data.prepare(key, meta["kind"], meta | {"group": group}, x, y, splits)
+            item = independent_data.prepare(
+                key, meta["kind"], meta | {"group": group}, raw_categories(x), y, splits
+            )
             m = item[0]
             if m["kind"] != "regression":
                 require(

@@ -108,7 +108,10 @@ def probe_fit(row, replay, arm, n):
     if arm == "repeated":
         blocks, seconds = replay.get(range(n))
         extra = {"blocks": blocks, "times": {n - 1: seconds}}
-    return measure(row, extra, arm, n)
+    result = measure(row, extra, arm, n)
+    # Use the same addition order as the shared clock verifier.
+    result["seconds"] = sum([result[k] for k in ("search", "selection", "repeat", "post")])
+    return result
 
 
 def projected(arm, times, fixed):

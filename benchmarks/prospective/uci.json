@@ -1,0 +1,284 @@
+[
+  {
+    "key": "automobile-price",
+    "kind": "regression",
+    "name": "1985 Ward’s Automobile Price",
+    "origin": "uci/wards-automobile-1985",
+    "url": "https://archive.ics.uci.edu/dataset/10/automobile",
+    "target": "price",
+    "format": "csv",
+    "raw_rows": 205,
+    "rows": 201,
+    "features": 23,
+    "source": {
+      "filename": "automobile.data",
+      "url": "https://raw.githubusercontent.com/JosueAfouda/Prix-Voiture/c90f840c344f9b24298d0d77facd1463d0290838/imports-85.data",
+      "sha256": "125db8bd36a84801f7223faf54071d15f85f26c13a9a7aee63375ac46098fb7f"
+    },
+    "exclude": [
+      "symboling",
+      "normalized-losses"
+    ],
+    "notes": "One vehicle configuration from the 1985 Ward’s Automotive Yearbook and associated industry sources per row. Predict listed price from vehicle specifications. Omit the insurance risk score, which incorporates price, the insurance loss measure, and four records with an unknown price.",
+    "read_csv": {
+      "header": null,
+      "names": [
+        "symboling",
+        "normalized-losses",
+        "make",
+        "fuel-type",
+        "aspiration",
+        "num-of-doors",
+        "body-style",
+        "drive-wheels",
+        "engine-location",
+        "wheel-base",
+        "length",
+        "width",
+        "height",
+        "curb-weight",
+        "engine-type",
+        "num-of-cylinders",
+        "engine-size",
+        "fuel-system",
+        "bore",
+        "stroke",
+        "compression-ratio",
+        "horsepower",
+        "peak-rpm",
+        "city-mpg",
+        "highway-mpg",
+        "price"
+      ]
+    }
+  },
+  {
+    "key": "forest-fires",
+    "kind": "regression",
+    "name": "Montesinho Forest Fire Burned Area",
+    "origin": "uci/cortez-morais-montesinho-fires",
+    "url": "https://archive.ics.uci.edu/dataset/162/forest+fires",
+    "target": "area",
+    "format": "csv",
+    "raw_rows": 517,
+    "rows": 517,
+    "features": 12,
+    "source": {
+      "filename": "forestfires.csv",
+      "url": "https://raw.githubusercontent.com/jpdol/ForestFires/3d9f6b41a95b4a28d3db23571396e3ee45d6df39/forestfires.csv",
+      "sha256": "0d6586a1fa52f55bef48578aef14eb97273f1e9330e1a53423df497a77065253"
+    },
+    "exclude": [],
+    "notes": "Recorded fire occurrences in Montesinho Natural Park, Portugal. Predict burned hectares on the original scale from weather, fire weather indices, season and map cells. The folds measure interpolation among records from this park."
+  },
+  {
+    "key": "bupa-alcohol-intake",
+    "kind": "regression",
+    "name": "BUPA Blood Tests and Reported Alcohol Intake",
+    "origin": "uci/bupa-liver-disorders",
+    "url": "https://archive.ics.uci.edu/dataset/60/liver+disorders",
+    "target": "drinks",
+    "format": "csv",
+    "raw_rows": 345,
+    "rows": 345,
+    "features": 5,
+    "source": {
+      "filename": "bupa.data",
+      "url": "https://raw.githubusercontent.com/Nezar01/liver-disorders-ML/ce790a9f1ae1b10a5252fa5045d974e8b0eb43b6/bupa.data",
+      "sha256": "a166a3e7a6f4dc41aaaedc59a107e57d8adcaeb8821f0873d756982f1ea74c92"
+    },
+    "exclude": [
+      "selector"
+    ],
+    "notes": "The BUPA Medical Research study gives one row per male participant. Predict reported daily alcohol intake from five blood tests. The documented analysis partition selector is excluded.",
+    "read_csv": {
+      "header": null,
+      "names": [
+        "mcv",
+        "alkphos",
+        "sgpt",
+        "sgot",
+        "gammagt",
+        "drinks",
+        "selector"
+      ]
+    }
+  },
+  {
+    "key": "daphnia-toxicity",
+    "kind": "regression",
+    "name": "Daphnia Acute Aquatic Toxicity",
+    "origin": "uci/cassotti-daphnia-aquatic-toxicity",
+    "url": "https://archive.ics.uci.edu/dataset/505/qsar+aquatic+toxicity",
+    "target": "LC50",
+    "format": "csv",
+    "raw_rows": 546,
+    "rows": 546,
+    "features": 8,
+    "source": {
+      "filename": "aquatic.csv",
+      "url": "https://raw.githubusercontent.com/chilaact/predict_aquatic_toxity/7b4c73ac98450c24545656a5791af91d7eaf079f/qsar_aquatic_toxicity.csv",
+      "sha256": "cee55fadc4b021d3ff1567612a7ac32d7e212845a4ca9eb3ef983b78e0c17856"
+    },
+    "exclude": [],
+    "notes": "Cassotti and colleagues’ Daphnia magna aquatic toxicity data. Predict the published quantitative 48-hour endpoint from eight molecular descriptors for each compound.",
+    "read_csv": {
+      "header": null,
+      "sep": ";",
+      "names": [
+        "TPSA(Tot)",
+        "SAacc",
+        "H-050",
+        "MLOGP",
+        "RDCHI",
+        "GATS1p",
+        "nN",
+        "C-040",
+        "LC50"
+      ]
+    }
+  },
+  {
+    "key": "taipei-property-price",
+    "kind": "regression",
+    "name": "New Taipei Property Transaction Price",
+    "origin": "uci/yeh-sindian-real-estate",
+    "url": "https://archive.ics.uci.edu/dataset/477/real+estate+valuation+data+set",
+    "target": "Y house price of unit area",
+    "format": "xlsx",
+    "raw_rows": 414,
+    "rows": 414,
+    "features": 6,
+    "source": {
+      "filename": "real-estate.xlsx",
+      "url": "https://raw.githubusercontent.com/OLAMIDE100/House_Price_Prediction/6c565c19fc820c409d82203c174b8192baa6e76e/Real%20estate%20valuation%20data%20set.xlsx",
+      "sha256": "a8c45b4c4daa13d33d2a49949c09ab726cc6f9b94f09993221bf010d2487d245"
+    },
+    "exclude": [],
+    "notes": "I-Cheng Yeh’s transactions in the Xindian district of New Taipei City. Predict price per unit area conditional on the known transaction period, house age and location. The mirror omits the original row number. Random folds estimate interpolation during the observed period."
+  },
+  {
+    "key": "german-hcv-stage",
+    "kind": "multiclass",
+    "name": "German HCV Donor and Patient Stage",
+    "origin": "uci/hoffmann-bietenbeck-hcv-laboratory",
+    "url": "https://archive.ics.uci.edu/dataset/571/hcv+data",
+    "target": "Category",
+    "format": "csv",
+    "raw_rows": 615,
+    "rows": 608,
+    "features": 12,
+    "source": {
+      "filename": "hcv.csv",
+      "url": "https://raw.githubusercontent.com/Fredase/HCVDATA/94395bbfa55921f57638232190cd67b2fbe36daa/hcvdat0.csv",
+      "sha256": "1b62c8453b7098b695c549b19cfe070458ce6b909f0e990b6cfce7ab3c44c273"
+    },
+    "exclude": [
+      "Unnamed: 0"
+    ],
+    "notes": "Diagnostic measurements from German blood donors and patients with hepatitis C. Retain the four recorded donor, hepatitis, fibrosis and cirrhosis categories. The seven suspected donor records provide insufficient class support. Remove the row number.",
+    "classes": 4,
+    "classes_kept": [
+      "0=Blood Donor",
+      "1=Hepatitis",
+      "2=Fibrosis",
+      "3=Cirrhosis"
+    ]
+  },
+  {
+    "key": "wifi-room",
+    "kind": "multiclass",
+    "name": "Indoor Wi-Fi Room Localization",
+    "origin": "uci/rohani-wifi-localization",
+    "url": "https://archive.ics.uci.edu/dataset/422/wireless+indoor+localization",
+    "target": "room",
+    "format": "csv",
+    "raw_rows": 2000,
+    "rows": 2000,
+    "features": 7,
+    "source": {
+      "filename": "wifi.txt",
+      "url": "https://raw.githubusercontent.com/joachimvalente/decision-tree-cart/fa6eb90a0746e59c730209f73a6237cc4326da96/wifi_localization.txt",
+      "sha256": "76121abf412b961f474e72baa8a802241f3032e85590c6680dd5280b1af8e0ab"
+    },
+    "exclude": [],
+    "notes": "Measured signal strengths for seven access points visible to a smartphone. Predict one of four rooms in the recorded building. The source supplies room labels and signal strengths. The comparison measures localization within that building.",
+    "read_csv": {
+      "header": null,
+      "sep": "\\s+",
+      "names": [
+        "wifi_1",
+        "wifi_2",
+        "wifi_3",
+        "wifi_4",
+        "wifi_5",
+        "wifi_6",
+        "wifi_7",
+        "room"
+      ]
+    },
+    "classes": 4
+  },
+  {
+    "key": "actg175-event",
+    "kind": "binary",
+    "name": "ACTG 175 Recorded Trial Endpoint",
+    "origin": "uci/hammer-actg175",
+    "url": "https://archive.ics.uci.edu/dataset/890/aids+clinical+trials+group+study+175",
+    "target": "infected",
+    "format": "csv",
+    "raw_rows": 2139,
+    "rows": 2139,
+    "features": 18,
+    "source": {
+      "filename": "actg175.csv",
+      "url": "https://raw.githubusercontent.com/sayande01/AIDS_INFECTION_PREDICTION_MACHINE_LEARNING/67624903d66f3f3e5cd7eacfb71224427396afa7/AIDS_Classification.csv",
+      "sha256": "0f23c1a05bad19802d2d0134c7d9fac3ef8fb4808fbe341ee3774e5545c39a39"
+    },
+    "exclude": [
+      "time",
+      "offtrt",
+      "cd420",
+      "cd820"
+    ],
+    "notes": "One participant per record in the ACTG 175 randomized treatment trial. The mirror labels the recorded failure or censoring indicator as infected and omits the patient number. Predict recorded trial failure from baseline patient data and treatment assignment. Remove follow-up time, treatment discontinuation, and post-baseline CD4 and CD8 counts.",
+    "classes": 2,
+    "categorical": [
+      "trt",
+      "hemo",
+      "homo",
+      "drugs",
+      "oprior",
+      "z30",
+      "race",
+      "gender",
+      "str2",
+      "strat",
+      "symptom",
+      "treat"
+    ]
+  },
+  {
+    "key": "debrecen-retinopathy",
+    "kind": "binary",
+    "name": "Debrecen Messidor Retinal Grading",
+    "origin": "uci/antal-hajdu-messidor",
+    "url": "https://archive.ics.uci.edu/dataset/329/diabetic+retinopathy+debrecen",
+    "target": "Class",
+    "format": "arff",
+    "raw_rows": 1151,
+    "rows": 1151,
+    "features": 17,
+    "source": {
+      "filename": "messidor.arff",
+      "url": "https://raw.githubusercontent.com/DavidRady/ML-Classification/fadbef114f92753425b8526217555346c692f008/data/messidor_features.arff",
+      "sha256": "b83485dd519127ac1ba06a95da5f1d12d4bde2a362eb32d7d353bdcabfa08a93"
+    },
+    "exclude": [
+      "1",
+      "18"
+    ],
+    "notes": "Antal and Hajdu’s image-derived Messidor table. Predict the reference retinopathy grade as recorded in the source. Omit the binary abnormality pre-screen and AM/FM classifier output, keeping image quality, lesion counts and anatomical descriptors. Patient and hospital identifiers are unavailable in the tabular source.",
+    "classes": 2
+  }
+]

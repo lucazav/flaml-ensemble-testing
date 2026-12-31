@@ -10,7 +10,7 @@ from .panel import FROZEN, read
 from .stats import groups
 
 NAMES = LABELS | {"adaptive": "Adaptive validation", "scaled": "Stack with standardized logistic regression"}
-COLLECTIONS = {"openml": "OpenML", "rdata": "Rdatasets", "uci": "UCI"}
+COLLECTIONS = {"openml": "OpenML and other public sources", "rdata": "Rdatasets", "uci": "UCI"}
 
 
 def payload(rows, inventory):
