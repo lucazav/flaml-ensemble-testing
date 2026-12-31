@@ -152,3 +152,11 @@ def test_outer_categories_are_learned_from_training_rows_only():
     transformer.fit_transform(x, y, task_factory("classification", x, y))
     assert "b" not in transformer._ordinal_encoder.categories_[0]
     assert set(frame.x.cat.categories) == {"a", "b", "c"}
+
+
+def test_rank_direction_can_differ_from_practical_win_direction():
+    from benchmarks.prospective.stats import rank_balance
+
+    points = [{"margin_units": v} for v in [1.25] * 7 + [-0.75] * 43 + [0.0]]
+    assert rank_balance(points) == 329 - 946
+    assert rank_balance([{"margin_units": 0}]) == 0

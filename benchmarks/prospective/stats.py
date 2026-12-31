@@ -5,6 +5,8 @@ from itertools import permutations
 from math import fsum, isclose, isfinite
 from statistics import mean, median
 
+from scipy.stats import rankdata
+
 from ..study69 import stats as paired
 from ..study105 import stats as base
 from ..study105.archive import require
@@ -80,6 +82,13 @@ def contrast(grouped, inventory, regime, arm, comparator):
     return pairs, seeds
 
 
+def rank_balance(points):
+    """Positive minus negative rank sums for the two-sided signed-rank test."""
+    diffs = [p["margin_units"] for p in points if p["margin_units"]]
+    ranks = rankdata([abs(d) for d in diffs], method="average")
+    return fsum(rank if diff > 0 else -rank for rank, diff in zip(ranks, diffs, strict=True))
+
+
 def comparisons(points):
     for scope in SCOPES:
         cohort = [p for p in points if eligible(scope, p["metric"])]
@@ -101,6 +110,7 @@ def comparisons(points):
             "datasets_within_5pct": sum(p["time_spread"] <= 0.05 for p in cohort),
             "qualified": qualified,
             "primary": primary,
+            "signed_rank_balance": rank_balance(cohort) if primary else None,
             "wilcoxon_p": paired._wilcoxon_p(cohort) if primary else None,
             "holm_p": None,
             "holm_family_size": None,
@@ -151,7 +161,12 @@ def summarize(rows, inventory):
     require(len(primary) == 10, "Wrong comparison family")
     paired._holm(primary)
     for r in primary:
-        r["improvement"] = r["qualified"] and r["net_win_rate_ci95_low"] > 0 and r["holm_p"] < 0.05
+        r["improvement"] = (
+            r["qualified"]
+            and r["signed_rank_balance"] > 0
+            and r["net_win_rate_ci95_low"] > 0
+            and r["holm_p"] < 0.05
+        )
     return {
         "comparisons": summaries,
         "datasets": datasets,
