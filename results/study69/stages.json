@@ -1,0 +1,56 @@
+{
+  "time": {
+    "bootstrap_oob": 8252,
+    "bootstrap_valid": 8280,
+    "combined_kept_final": 19,
+    "combined_oob": 8252,
+    "combined_singletons": 255,
+    "combined_valid": 8280,
+    "cost_kept_final": 81,
+    "cost_singletons": 247,
+    "diversity_bonus_trials": 827,
+    "diversity_trials": 4364,
+    "eligible_labels": 276,
+    "gates": {
+      "a conditional vote needs at least two active members": 24,
+      "accepted": 81,
+      "insufficient validation rows for a cross-fitted gate": 42,
+      "no measurable cross-fitted validation gain": 267
+    },
+    "possible": 575860,
+    "scaled_convergence": {},
+    "skipped": 247764,
+    "stack_convergence": {
+      "log_loss": 81,
+      "roc_auc": 37
+    }
+  },
+  "trials": {
+    "bootstrap_oob": 8252,
+    "bootstrap_valid": 8280,
+    "combined_kept_final": 3,
+    "combined_oob": 8252,
+    "combined_singletons": 255,
+    "combined_valid": 8280,
+    "cost_kept_final": 89,
+    "cost_singletons": 259,
+    "diversity_bonus_trials": 544,
+    "diversity_changed_dispatch": 4,
+    "diversity_changed_predictions": 3,
+    "diversity_trials": 2484,
+    "eligible_labels": 276,
+    "gates": {
+      "a conditional vote needs at least two active members": 28,
+      "accepted": 100,
+      "insufficient validation rows for a cross-fitted gate": 41,
+      "no measurable cross-fitted validation gain": 245
+    },
+    "possible": 467925,
+    "scaled_convergence": {},
+    "skipped": 217235,
+    "stack_convergence": {
+      "log_loss": 81,
+      "roc_auc": 37
+    }
+  }
+}

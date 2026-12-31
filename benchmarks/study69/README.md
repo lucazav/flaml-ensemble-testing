@@ -57,3 +57,7 @@ Use the 5% per-dataset criterion separately for each pair of methods. The final 
 ### Supplementary breakdowns
 
 The descriptive file `subgroups.csv` separates the original 60 datasets from the additional nine larger tasks. It also groups classification results by whether at least one of the six fixed-trial native stack fits emitted a convergence warning. Both regimes use the same warning groups. These additional breakdowns were chosen after the fixed-trial phase. They use no further hypothesis tests. They describe the observed data and should be checked prospectively before being used as decision rules.
+
+### Reproduce the separate allowance check
+
+The [supplemental design](SUPPLEMENT.md) was added after the two minimum-trial timing misses were known. The primary schedules remain unchanged. After the archive command, run `python -m benchmarks.study69.supplement` to verify the additional 30-trial stack schedules from the saved evidence. The `supplement` folder contains the additional raw fits, schedule decisions, replacement rows for both affected tasks and a separate comparison table for the entire panel. To repeat training from scratch with a newly packed primary archive at `results/study69`, run `python -m benchmarks.study69.supplement --train`. This intentionally repeats the same two task keys. The identity of any timing misses in a fresh run could differ.

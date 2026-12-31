@@ -1,0 +1,47 @@
+{
+  "hash_seed": "0",
+  "hashes": {
+    "benchmarks/improvements/pilot.py": "38f3592fd99fd77a7d9413ea9c5e3da3f5ed9c0fa1996d055088c2a809b90d1d",
+    "benchmarks/portfolio_run.py": "5dd4dc180396039c96ab53590d263427f7d7f70d8bf5bd2d37c1c77f3df8c61d",
+    "benchmarks/run.py": "c91862d1b50d071a26b892193d5717ea296895d692ae5c9b1a0691fa1a55cd3e",
+    "benchmarks/specialists/collect.py": "ab1040507170498b615ec271c0386d62f1fce8358ce1d6cc580d47d553d506d7",
+    "benchmarks/study69/PROTOCOL.md": "dad7a7a553a8168edc935f25db25d4aba67af920e1bbaf6624b9d385d87cfb5f",
+    "benchmarks/study69/collect.py": "cf2c3a1575cb8141626d56d83cb6ac4297b9440a791b387839492d78445cae9a",
+    "benchmarks/study69/fit.py": "b7ab3bffa72fd7de9bca019c81194760d18298fe2dfb4205bf668cb1065bba99",
+    "flaml_ensemble/__init__.py": "6d55fb84bf3fa7739178805a64f8ed323d57ec3bdffe27dbdf04c50414e6178c",
+    "flaml_ensemble/_bootstrap.py": "af88686047f2e8e0abd9d3030da1674286c82c44a7d9cf7e28a3ce8117f8bb8a",
+    "flaml_ensemble/_capture.py": "56bda05259dfde0f35d26ea34228aed6027a15ec1e6ec01aa542ab9daa4b6f43",
+    "flaml_ensemble/_conditional.py": "f2e5fb740285eaa71a777156f5ac1f9effe925d3ca54e9a94648baffd9c69340",
+    "flaml_ensemble/_corrective.py": "5b2a21c624a88b4c1d1f1d273f6af00f44718b34803802fe5675be0827e23391",
+    "flaml_ensemble/_cost.py": "e3f154f99ab70c9c13a20c5d629a88a3aea8a120cb613b349432417cae132fe2",
+    "flaml_ensemble/_directed.py": "1b3ea274ad0c4351226861f6db2e4c0cb7909852256c1d7b9708b4ebfa013312",
+    "flaml_ensemble/_early.py": "dd8d86579c2e183013e850896222ee1c0668da8d93354b5789c4cae71c0afa3d",
+    "flaml_ensemble/_fast.py": "fd51c693255361900f60c2b03907b55474758be8a39ef51bda3820d87ecb773a",
+    "flaml_ensemble/_guided.py": "3cb2eeebb94290fa4b74dc5de4e20f4c73d672ab64d906c0eeb5c523573af3ef",
+    "flaml_ensemble/_pipeline.py": "d15f2acf0a944b387d96b41c61a99c2ee137d67014dd00c5ca9dc46202c81412",
+    "flaml_ensemble/_starts.py": "6bf414dcde2bde1afa7f6e12def46eaa0bb5785257490312e6abe4217910232b",
+    "flaml_ensemble/automl.py": "cd440ca3b5b7c31743b8b7287a95a2bc1da8a55116a12f5af6706c60a8ad1c67",
+    "flaml_ensemble/diagnostics.py": "69fae8af873bc81a941fc49021ac71f72f66e42eb52859bce836574353e67d99",
+    "flaml_ensemble/options.py": "c3daf8a8862ebea016bd4cf9b27300dc61cbdd62b4d9003cccceaace3126d20d",
+    "flaml_ensemble/selection.py": "983ebfddeb078559124b9fa4e612fd722d041a050e83a2ae6e02e7d8124344f2",
+    "flaml_ensemble/voting.py": "306a9b45e4434f0290e4328af03d7fedbd357746f3306412f5be0c42245a1885",
+    "results/independent/frozen.json": "d4b8d7c60453e115cda9d65dd0f1ad98110995c3f0c02b18d80eef966e50d30f",
+    "results/specialists/large.json": "252b4904f0d1ebceda9fd636c84e41443e026821aa406ba2e91509313edae3f9"
+  },
+  "packages": {
+    "flaml": "3.1.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  },
+  "python": "3.12.14",
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

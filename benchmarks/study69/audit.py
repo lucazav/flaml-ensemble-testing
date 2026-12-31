@@ -361,7 +361,7 @@ def _vote(diagnostics, arm, metric, trials, members, test_rows):
         _conditional(diagnostics["conditional"], metric, validation)
 
 
-def _raw(row, manifest, version, expected):
+def _raw(row, manifest, version, expected, *, stack_limit=15):
     key, fold, seed, arm, trials = _fit_id(row)
     _need(
         _integer(fold, 0, 5) and _integer(seed, 42, 2026) and (key, fold, seed, arm) in expected,
@@ -378,7 +378,7 @@ def _raw(row, manifest, version, expected):
         row["input"] == meta["input_sha256"] and row["split"] == meta["folds"][fold]["sha256"],
         "wrong input or split fingerprint",
     )
-    _need(_integer(trials, 3, 96) and (arm != "stack" or trials == 15), "invalid trial count")
+    _need(_integer(trials, 3, 96) and (arm != "stack" or trials == stack_limit), "invalid trial count")
     _need(_integer(row["members"], 1, min(trials, 50)), "invalid physical member count")
     _need(
         type(row["warnings"]) is int and row["warnings"] >= 0 and _score(row["score"], metric),

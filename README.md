@@ -412,6 +412,16 @@ The choice of stacking configuration mattered. The standard stack emitted a conv
 
 All these options are off by default. The [pilot results](results/improvements/REPORT.md) show which datasets benefited, which lost accuracy and how the votes compared with stacking. These datasets were already known to us. We held the number of trials constant and measured the time taken by each method. A separate comparison with a common time limit on new datasets is needed before recommending a different default.
 
+### What happened when we repeated the comparison on all 69 datasets?
+
+The [69-dataset ablation](results/study69/REPORT.md) repeated the experiment with two test partitions and three seeds per dataset. We gave every method the same three starting configurations. First we held the search at 15 trials. Then we matched the total training time across the six fits of each dataset. The [interactive explorer](results/study69/explore.html) lets you compare the results by task and inspect individual datasets.
+
+At 15 trials the accelerated vote reproduced the predictions of the original vote in all 414 comparisons and reduced total training time by 20.8%. With a common time allowance it could evaluate 31.7 configurations on average, compared with 23.1 for the original vote. In that time comparison it beat native stacking on 31 datasets, tied on 15 and lost on 23. Compared with a stack that standardized the inputs of its final logistic regression and allowed more iterations, the accelerated vote won 21 of 46 classification tasks, tied on 11 and lost on 14.
+
+The larger experiment also changed our view of bootstrap voting. It helped on 18 datasets and hurt on 12 when both votes had 15 trials. When both received the same total training time, bootstrap voting helped on 11 and hurt on 25. The repeated selection and extra training left less time to explore new models.
+
+For binary classification, include stacking in the comparison. For multiclass problems, the accelerated vote was particularly competitive. For regression, try both on the outcome you care about. No voting variant established a consistent advantage over stacking in the adjusted statistical tests. The panel was already familiar to us, so the results guide further experiments.
+
 ## Technical reference
 
 The [adapter](flaml_ensemble/automl.py) records predictions while FLAML is training. A saved single model alone lacks the other trial predictions needed to reconstruct a vote. The extension supports dense tables supplied as pandas data frames or NumPy arrays with one target value per row. It trains locally, one trial at a time.
