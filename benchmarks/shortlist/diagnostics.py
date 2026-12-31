@@ -18,7 +18,7 @@ def diagnostic(table, old, r, prior, arm, rows):
     kept = set(short["shortlist"])
     missed = {i: w for i, w in base["weights"] if i not in kept}
     first = min(range(15), key=r["losses"].__getitem__)
-    winner = max(base["weights"], key=lambda item: item[1])[0]
+    highest = max(w for _, w in base["weights"])
     result = rows[key, fold, seed, arm]
     comparator = rows[key, fold, seed, "repeated"]
     return {
@@ -33,7 +33,7 @@ def diagnostic(table, old, r, prior, arm, rows):
         "repeated_members": len(base["weights"]),
         "missed_members": len(missed),
         "missed_weight": sum(missed.values()),
-        "largest_weight_member_kept": winner in kept,
+        "largest_weight_member_kept": any(i in kept and w == highest for i, w in base["weights"]),
         "identical_predictions": result["predictions"] == comparator["predictions"],
         "score": result["score"],
         "repeated_score": comparator["score"],

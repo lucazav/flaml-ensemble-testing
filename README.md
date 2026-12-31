@@ -461,6 +461,16 @@ The additional checks take time. With the same total training time across six fi
 
 The [105-dataset report](results/study105/REPORT.md) explains when returning to a single model helped, when it hurt and what happened against native stacking. The [complete tables](results/study105/TABLES.md) and [interactive explorer](results/study105/explore.html) include all 13 procedures. These experiments use previously studied datasets and remain in the benchmark code.
 
+### Can we save time by checking only the most promising configurations again?
+
+We tested [five ways to narrow the list](results/shortlist/REPORT.md) on the same 105 datasets. In the main experiment, FLAML completed its usual search. We ranked the proposed configurations by how well each performed on the first validation sample. Only the five highest-ranked candidates were trained again on two additional partitions. Caruana then chose a vote from that smaller group using all three validation results.
+
+With 15 search trials this saved 35.2% of total training time compared with checking every candidate again. Restricting the list came at a cost. The five-candidate procedure won on nine datasets, tied on 60 and lost on 36 against repeated validation of all candidates. In 515 of the 630 individual fits, it excluded at least one model that the unrestricted vote would have used.
+
+With the same total training time, checking five candidates allowed the search to try 21.35 configurations per fit on average, compared with 11.75 for checking all of them and 32.30 for accelerated Caruana on the original validation sample. Against accelerated Caruana, the five-candidate method won on 23 datasets, tied on 47 and lost on 35. We would keep accelerated Caruana as the first vote to try for a short training window.
+
+There is also a way to choose the five candidates by their contribution to a preliminary vote. A model can be helpful in combination even when its individual score is modest. This alternative won more often than ranking by individual score under both budgets. The [full tables](results/shortlist/TABLES.md) and [interactive explorer](results/shortlist/explore.html) show the results for all 18 procedures. These shortlist methods remain research options in the benchmark.
+
 ## Technical reference
 
 The [adapter](flaml_ensemble/automl.py) records predictions while FLAML is training. A saved single model alone lacks the other trial predictions needed to reconstruct a vote. The extension supports dense tables supplied as pandas data frames or NumPy arrays with one target value per row. It trains locally, one trial at a time.
